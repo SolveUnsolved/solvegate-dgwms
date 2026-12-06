@@ -1143,3 +1143,8 @@ class handler(BaseHTTPRequestHandler):
         self.send_header("Access-Control-Allow-Origin", "*")
         self.end_headers()
         self.wfile.write(body)
+
+# Expose Vercel serverless function entrypoint handlers
+app = handler
+application = handler
+
