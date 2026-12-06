@@ -1,0 +1,112 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:padding="16dp"
+    android:background="#F5F7FA">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical">
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="FACTORY WORKFORCE MOVEMENT KIOSK"
+            android:textSize="18sp"
+            android:textStyle="bold"
+            android:textColor="#17365D"
+            android:layout_marginBottom="4dp"/>
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Device: Gate 1 - Site 1  ● ONLINE"
+            android:textColor="#385723"
+            android:textStyle="bold"
+            android:textSize="13sp"
+            android:layout_marginBottom="16dp"/>
+
+        <!-- Input Employee ID / Scan -->
+        <com.google.android.material.textfield.TextInputLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:hint="Scan / Enter Person ID (e.g. E1027)"
+            android:layout_marginBottom="16dp"
+            style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox">
+            <com.google.android.material.textfield.TextInputEditText
+                android:id="@+id/etPersonId"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:inputType="textCapCharacters"
+                android:text="E1027"/>
+        </com.google.android.material.textfield.TextInputLayout>
+
+        <!-- Movement Classification Grid -->
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Select Movement Classification"
+            android:textSize="14sp"
+            android:textStyle="bold"
+            android:textColor="#17365D"
+            android:layout_marginBottom="8dp"/>
+
+        <GridLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:columnCount="2"
+            android:rowCount="3"
+            android:useDefaultMargins="true">
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnInterSite"
+                android:layout_width="0dp"
+                android:layout_columnWeight="1"
+                android:text="INTER-SITE (SITE 1 -> SITE 2)"
+                android:backgroundTint="#2F75B5"/>
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnOfficial"
+                android:layout_width="0dp"
+                android:layout_columnWeight="1"
+                android:text="OFFICIAL WORK"
+                android:backgroundTint="#2F75B5"/>
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnMeal"
+                android:layout_width="0dp"
+                android:layout_columnWeight="1"
+                android:text="MEAL BREAK"
+                android:backgroundTint="#ED7D31"/>
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnPersonal"
+                android:layout_width="0dp"
+                android:layout_columnWeight="1"
+                android:text="PERSONAL EXIT"
+                android:backgroundTint="#ED7D31"/>
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnEmergency"
+                android:layout_width="0dp"
+                android:layout_columnWeight="1"
+                android:text="MEDICAL / EMERGENCY"
+                android:backgroundTint="#C00000"/>
+        </GridLayout>
+
+        <!-- Confirmation Result -->
+        <TextView
+            android:id="@+id/tvKioskStatus"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="16dp"
+            android:textSize="14sp"
+            android:textStyle="bold"
+            android:textColor="#385723"
+            android:visibility="gone"/>
+
+    </LinearLayout>
+</ScrollView>

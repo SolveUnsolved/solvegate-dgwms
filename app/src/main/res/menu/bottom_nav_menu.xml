@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<menu xmlns:android="http://schemas.android.com/apk/res/android">
+    <item
+        android:id="@+id/nav_tower"
+        android:icon="@android:drawable/ic_dialog_info"
+        android:title="Control Tower" />
+    <item
+        android:id="@+id/nav_kiosk"
+        android:icon="@android:drawable/ic_menu_camera"
+        android:title="Kiosk" />
+    <item
+        android:id="@+id/nav_visitor"
+        android:icon="@android:drawable/ic_menu_myplaces"
+        android:title="Visitors" />
+    <item
+        android:id="@+id/nav_passes"
+        android:icon="@android:drawable/ic_menu_agenda"
+        android:title="Passes" />
+    <item
+        android:id="@+id/nav_material"
+        android:icon="@android:drawable/ic_menu_manage"
+        android:title="Material" />
+</menu>

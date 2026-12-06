@@ -1,0 +1,2504 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>SolveGate™ Enterprise - SolveUnsolved LLP</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🛡️</text></svg>">
+<style>
+:root{--navy:#17365d;--blue:#2f75b5;--lt:#eef5fb;--green:#70ad47;--amber:#ed7d31;--red:#c00000;--ink:#1f2937;--muted:#64748b;--line:#dbe3ec;--bg:#f5f7fa;--white:#fff}
+*{box-sizing:border-box} body{margin:0;font-family:Segoe UI,Arial,sans-serif;background:var(--bg);color:var(--ink)}
+.shell{display:grid;grid-template-columns:250px 1fr;min-height:100vh}
+.side{background:var(--navy);color:white;padding:18px 14px;position:sticky;top:0;height:100vh;overflow:auto;transition:background 0.3s ease}
+.brand{font-weight:800;font-size:18px;line-height:1.15;margin:4px 8px 16px}.sub{font-size:11px;color:#cbd8e6;margin:0 8px 18px}
+.user-badge-side{background:#ffffff15;border:1px solid #ffffff25;border-radius:8px;padding:10px;margin-bottom:16px;font-size:12px}
+.user-badge-side .uname{font-weight:700;color:#fff;font-size:13px}
+.user-badge-side .urole{color:#a4c2e6;font-size:11px;margin-top:2px}
+.user-badge-side .uscope{color:#94a3b8;font-size:10px;margin-top:4px}
+.nav button{width:100%;text-align:left;border:0;background:transparent;color:#e6eef7;padding:10px 12px;border-radius:8px;margin:3px 0;cursor:pointer;font-size:13px;display:flex;align-items:center;justify-content:space-between;transition:all 0.15s ease}
+.nav button:hover,.nav button.active{background:var(--blue);color:white;box-shadow:0 2px 4px rgba(0,0,0,0.15)}
+.main{padding:20px 24px 40px}
+.top{display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;background:white;padding:14px 20px;border-radius:12px;border:1px solid var(--line);box-shadow:0 1px 3px rgba(0,0,0,0.04)}
+.title h1{margin:0;font-size:22px;color:var(--navy)}.title p{margin:4px 0 0;color:var(--muted);font-size:12px}
+.top-actions{display:flex;align-items:center;gap:12px}
+.pill{padding:6px 12px;border-radius:999px;background:#e2f0d9;color:#385723;font-weight:700;font-size:12px}
+.btn-logout,.btn-reset{background:#f1f5f9;border:1px solid #cbd5e1;color:#334155;padding:6px 12px;border-radius:6px;font-size:12px;cursor:pointer;font-weight:700}
+.btn-logout:hover,.btn-reset:hover{background:#e2e8f0}
+.screen{display:none}.screen.active{display:block}
+.cards{display:grid;grid-template-columns:repeat(4,minmax(150px,1fr));gap:12px;margin:15px 0}
+.card,.panel{background:white;border:1px solid var(--line);border-radius:12px;box-shadow:0 2px 5px #0000000b}.card{padding:15px}
+.card .k{font-size:12px;color:var(--muted);text-transform:uppercase}.card .v{font-size:26px;font-weight:800;color:var(--navy);margin-top:5px}
+.panel{padding:18px;margin:14px 0}.panel h2{font-size:16px;margin:0 0 12px;color:var(--navy)}
+table{width:100%;border-collapse:collapse;font-size:13px}th{background:#edf3f8;text-align:left;color:var(--navy)}th,td{padding:10px 12px;border-bottom:1px solid var(--line)}
+.status{font-weight:700}.ok{color:#39761d}.warn{color:#9c5700}.bad{color:var(--red)}
+.btn{border:0;border-radius:8px;padding:9px 14px;background:var(--blue);color:white;font-weight:700;cursor:pointer;transition:all 0.15s ease}
+.btn:hover{filter:brightness(1.08);}
+.formrow{display:grid;grid-template-columns:180px 1fr;gap:10px;align-items:center;margin:9px 0}
+input,select,textarea{padding:9px 12px;border:1px solid #cbd5e1;border-radius:7px;background:white;font:inherit}
+.alert-box{padding:10px 14px;background:#e2f0d9;color:#385723;border-radius:8px;font-weight:bold;margin-bottom:12px;display:none}
+
+/* Sub-Tab Nav Styling */
+.vsub-btn{background:transparent;border:0;padding:10px 16px;border-radius:8px;font-size:13px;font-weight:700;color:var(--muted);cursor:pointer;transition:all 0.15s ease;}
+.vsub-btn.active,.vsub-btn:hover{background:var(--navy);color:white;}
+
+/* Modal Overlay Styling */
+.modal-overlay{position:fixed;top:0;left:0;right:0;bottom:0;background:rgba(15,23,42,0.85);display:flex;align-items:center;justify-content:center;z-index:9999;backdrop-filter:blur(4px)}
+#loginModal{z-index:100000 !important}
+.login-card{background:white;border-radius:16px;padding:32px;width:100%;max-width:480px;box-shadow:0 20px 25px -5px rgba(0,0,0,0.3);position:relative;z-index:100001}
+.login-card h2{margin:0 0 6px;color:var(--navy);font-size:22px}
+.login-card p{margin:0 0 20px;color:var(--muted);font-size:13px}
+.role-select-box{margin:16px 0}
+.role-option{padding:12px;border:2px solid #e2e8f0;border-radius:10px;margin:8px 0;cursor:pointer;transition:all 0.2s;display:flex;align-items:center;justify-content:space-between;user-select:none;position:relative;z-index:100002}
+.role-option *{pointer-events:none}
+.role-option:hover,.role-option.selected{border-color:var(--blue);background:#f0f7ff;box-shadow:0 2px 8px rgba(47,117,181,0.2);}
+.role-option .rtitle{font-weight:700;color:var(--navy);font-size:14px}
+.role-option .rsub{font-size:11px;color:var(--muted)}
+</style>
+</head>
+<body>
+
+<!-- Login Modal -->
+<div id="loginModal" class="modal-overlay">
+  <div class="login-card">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
+      <h2 style="margin:0;" id="loginTitle">SolveGate™ Enterprise</h2>
+      <span class="pill" style="font-size:10px;background:#eef5fb;color:var(--navy);">SolveUnsolved LLP</span>
+    </div>
+    <p style="margin:0 0 16px;color:var(--muted);font-size:12px;" id="loginSub">Select a user role account to test Role-Based Access Control (RBAC):</p>
+
+    <div class="role-select-box">
+      <div class="role-option selected" id="opt-SEC-101" onclick="selectRoleAccount('SEC-101', this)">
+        <div><div class="rtitle">Suresh Guard</div><div class="rsub">Role: Security Guard • Gate 1 Main</div></div>
+        <span class="status ok">SEC-101</span>
+      </div>
+
+      <div class="role-option" id="opt-SEC-201" onclick="selectRoleAccount('SEC-201', this)">
+        <div><div class="rtitle">Vikram In-Charge</div><div class="rsub">Role: Shift In-Charge • Gate Operations</div></div>
+        <span class="status ok">SEC-201</span>
+      </div>
+
+      <div class="role-option" id="opt-MGR-301" onclick="selectRoleAccount('MGR-301', this)">
+        <div><div class="rtitle">Amit Varma HOD</div><div class="rsub">Role: Department Manager • Pass Approvals</div></div>
+        <span class="status ok">MGR-301</span>
+      </div>
+
+      <div class="role-option" id="opt-EHS-401" onclick="selectRoleAccount('EHS-401', this)">
+        <div><div class="rtitle">Priya Safety</div><div class="rsub">Role: EHS Safety Officer • Alcohol Audits</div></div>
+        <span class="status ok">EHS-401</span>
+      </div>
+
+      <div class="role-option" id="opt-ADM-001" onclick="selectRoleAccount('ADM-001', this)">
+        <div><div class="rtitle">System Admin</div><div class="rsub">Role: System Administrator • Full Governance</div></div>
+        <span class="status ok">ADM-001</span>
+      </div>
+    </div>
+
+    <!-- Security Password / PIN Verification Box -->
+    <div style="background:#f8fafc;padding:12px;border-radius:10px;border:1px solid #cbd5e1;margin-top:10px;margin-bottom:12px;">
+      <div class="formrow" style="margin:0 0 6px 0;">
+        <label style="font-weight:bold;color:var(--navy);font-size:12px;">Security PIN / Password *</label>
+        <input type="password" id="loginPassword" value="1234" placeholder="Enter PIN" style="font-weight:bold;letter-spacing:2px;padding:8px 12px;">
+      </div>
+      <div style="font-size:11px;color:var(--muted);line-height:1.3;">
+        🔑 <b>Demo Credentials:</b> Enter PIN <b style="color:var(--navy);">1234</b> for Staff/Guards or <b style="color:var(--navy);">admin123</b> for System Admin (`ADM-001`).
+      </div>
+    </div>
+
+    <button class="btn" style="width:100%;padding:12px;font-size:15px;background:var(--blue);" onclick="performLogin()">LOGIN TO PORTAL 🚀</button>
+  </div>
+</div>
+
+<!-- Telephonic Override Modal -->
+<div id="telephonicModal" class="modal-overlay" style="display:none;">
+  <div class="login-card">
+    <h2>📞 Telephonic Call Fallback Override</h2>
+    <p>Use when primary approver is unreachable or system/network is unaccessible:</p>
+
+    <div class="formrow"><label>Pass ID</label><input id="phonePassId" disabled style="background:#eef5fb;font-weight:bold;"></div>
+    <div class="formrow"><label>Confirmed With *</label><input id="phoneConfirmedBy" value="Amit Varma HOD (Manager)" placeholder="Name & Designation of Approver called"></div>
+    <div class="formrow"><label>Fallback Reason *</label>
+      <select id="phoneReason">
+        <option value="Primary Approver Unreachable / Phone Call Confirmed">Primary Approver Unreachable / Phone Call Confirmed</option>
+        <option value="System / Network Connection Unavailable">System / Network Connection Unavailable</option>
+        <option value="Urgent Operational / Production Emergency">Urgent Operational / Production Emergency</option>
+        <option value="After-Hours Shift Telephonic Verbal Approval">After-Hours Shift Telephonic Verbal Approval</option>
+      </select>
+    </div>
+
+    <div style="display:flex;gap:10px;margin-top:20px;">
+      <button class="btn" style="background:#c00000;flex:1;" onclick="submitTelephonicOverride()">CONFIRM TELEPHONIC OVERRIDE & ACTIVATE</button>
+      <button class="btn-reset" style="padding:10px 16px;" onclick="closeTelephonicModal()">Cancel</button>
+    </div>
+  </div>
+</div>
+
+<!-- Visitor Mobile Self-Registration QR Modal -->
+<div id="selfRegModal" class="modal-overlay" style="display:none;">
+  <div class="login-card" style="max-width:500px;">
+    <h2>📱 Visitor Mobile Self-Registration</h2>
+    <p style="font-size:12px;color:var(--muted);">Simulates what a visitor sees on their smartphone after scanning the Plant Gate QR Code:</p>
+
+    <div class="formrow"><label>Your Full Name *</label><input id="selfName" value="Amit Sharma" placeholder="Full Name"></div>
+    <div class="formrow"><label>Mobile Number *</label><input id="selfContact" value="9876001122" placeholder="10-Digit Mobile Number"></div>
+    <div class="formrow"><label>Your Organization</label><input id="selfCompany" value="L&T Electricals" placeholder="Company / Vendor Name"></div>
+    <div class="formrow"><label>Host Employee ID *</label><input id="selfHost" value="E1005" placeholder="Host Staff Employee ID (e.g. E1005)"></div>
+    <div class="formrow"><label>Purpose of Visit *</label><input id="selfPurpose" value="Substation Equipment Inspection" placeholder="Reason for Visit"></div>
+
+    <div id="selfPassBadge" style="display:none;margin-top:14px;padding:12px;background:#e2f0d9;color:#385723;border-radius:8px;text-align:center;font-weight:bold;">
+      <div style="font-size:16px;">✓ Registration Submitted Successfully!</div>
+      <div style="font-size:13px;margin-top:4px;">Your Gate Pass Code: <span id="selfTokenCode" style="font-size:20px;color:var(--navy);">SELF-8021</span></div>
+      <div style="font-size:11px;color:#64748b;margin-top:4px;">Show this Pass Code to the Security Guard at Gate 1 for instant express entry.</div>
+    </div>
+
+    <div id="selfBlockedBadge" style="display:none;margin-top:14px;padding:12px;background:#fce8e6;color:#c00000;border-radius:8px;text-align:center;font-weight:bold;font-size:13px;">
+      ⚠️ Notice: No visiting slots currently available for this plant site today. Please contact host directly to reschedule. (Ref Code: <span id="selfStealthCode">ERR-SLOT-409</span>)
+    </div>
+
+    <div style="display:flex;gap:10px;margin-top:20px;">
+      <button class="btn" id="btnSubmitSelfReg" style="flex:1;padding:12px;font-size:14px;" onclick="submitSelfRegistration()">SUBMIT & GENERATE PASS CODE 🚀</button>
+      <button class="btn-reset" style="padding:10px 16px;" onclick="closeSelfRegModal()">Close</button>
+    </div>
+  </div>
+</div>
+
+<!-- Visitor Full Details Inspector Modal -->
+<div id="visitorDetailModal" class="modal-overlay" style="display:none;">
+  <div class="login-card" style="max-width:540px;">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;border-bottom:1px solid #e2e8f0;padding-bottom:10px;">
+      <h2 style="margin:0;color:var(--navy);font-size:20px;">📋 Visitor Full Details Inspector</h2>
+      <span class="pill" id="detStatusBadge">PRE-APPROVED ✓</span>
+    </div>
+
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;font-size:13px;margin-bottom:16px;">
+      <div><span style="color:var(--muted);font-size:11px;display:block;">PASS / TOKEN CODE</span><b style="font-size:16px;color:var(--navy);" id="detTokenId">VP-7041</b></div>
+      <div><span style="color:var(--muted);font-size:11px;display:block;">VISITOR FULL NAME</span><b style="font-size:15px;color:var(--navy);" id="detVisitorName">Sanjay Agarwal</b></div>
+      <div><span style="color:var(--muted);font-size:11px;display:block;">CONTACT MOBILE</span><b id="detContact">9876500112</b></div>
+      <div><span style="color:var(--muted);font-size:11px;display:block;">ORGANIZATION / FIRM</span><b id="detCompany">Siemens India</b></div>
+      <div><span style="color:var(--muted);font-size:11px;display:block;">HOST EMPLOYEE</span><b id="detHost">E1005 (Amit Varma HOD)</b></div>
+      <div><span style="color:var(--muted);font-size:11px;display:block;">EXPECTED SCHEDULE</span><b id="detExpected">Tomorrow 09:00 AM</b></div>
+    </div>
+
+    <div style="background:#f8fafc;padding:12px;border-radius:8px;border:1px solid #e2e8f0;margin-bottom:16px;font-size:12px;">
+      <span style="color:var(--muted);font-size:11px;display:block;margin-bottom:3px;">PURPOSE OF PLANT VISIT</span>
+      <b style="color:var(--navy);font-size:13px;" id="detPurpose">Turbine Servicing & Audit</b>
+    </div>
+
+    <div style="display:flex;gap:10px;">
+      <button class="btn" id="btnDetExpressCheckin" style="flex:1;padding:12px;background:#385723;font-size:14px;" onclick="expressCheckinFromDetail()">EXPRESS CHECK-IN VISITOR 🚀</button>
+      <button class="btn-reset" style="padding:10px 16px;" onclick="closeVisitorDetailModal()">Close</button>
+    </div>
+  </div>
+</div>
+
+<!-- License / Evaluation Expired Lockout Modal -->
+<div id="licenseExpiredModal" class="modal-overlay" style="display:none;z-index:99999;">
+  <div class="login-card" style="max-width:520px;text-align:center;padding:40px;">
+    <div style="font-size:48px;margin-bottom:10px;">🔒</div>
+    <h2 style="color:var(--red);font-size:24px;margin-bottom:8px;">POC Evaluation Period Completed</h2>
+    <p style="color:var(--navy);font-weight:bold;font-size:14px;margin-bottom:16px;" id="licenseExpiredMsg">
+      The 15-Day POC Evaluation Trial for BFCL has expired or been deactivated.
+    </p>
+    <div style="background:#f8fafc;border:1px solid #cbd5e1;border-radius:10px;padding:16px;text-align:left;font-size:12px;margin-bottom:20px;color:var(--muted);">
+      <div><b>Product:</b> SolveGate™ Enterprise Access & Gate Control System</div>
+      <div><b>Developer:</b> SolveUnsolved LLP</div>
+      <div><b>Support / Licensing Email:</b> contact@solveunsolved.com</div>
+      <div style="margin-top:8px;color:var(--navy);font-weight:bold;">To convert this trial into a full production enterprise license, please contact your SolveUnsolved representative.</div>
+    </div>
+    <button class="btn" style="width:100%;padding:12px;font-size:14px;background:var(--blue);" onclick="dismissLicenseModal()">CONTINUE EVALUATION / LOGIN 🚀</button>
+  </div>
+</div>
+
+<!-- Edit User & RBAC Permissions Modal -->
+<div id="editUserModal" class="modal-overlay" style="display:none;z-index:9999;">
+  <div class="login-card" style="max-width:500px;">
+    <h2>✏️ Modify User Role & Permissions</h2>
+    <p style="font-size:12px;color:var(--muted);">Update assigned role, access scope, or status for this account:</p>
+
+    <div class="formrow"><label>User ID</label><input id="editUserId" disabled style="background:#f8fafc;font-weight:bold;"></div>
+    <div class="formrow"><label>Full Name *</label><input id="editUserName" placeholder="Full Name"></div>
+    <div class="formrow"><label>Assign Role *</label>
+      <select id="editUserRole">
+        <option value="Security Guard">Security Guard (Frontline Gate Operations)</option>
+        <option value="Security Shift In-Charge">Security Shift In-Charge (Alerts & Gate Approvals)</option>
+        <option value="Department Manager">Department Manager / HOD (Pass & RGP Approvals)</option>
+        <option value="EHS Safety Officer">EHS Safety Officer (Breathalyzer & Audits)</option>
+        <option value="System Administrator">System Administrator (Full IT Governance)</option>
+      </select>
+    </div>
+    <div class="formrow"><label>Assigned Scope *</label>
+      <select id="editUserScope">
+        <option value="Site 1 - Gate 1 (Main Entrance)">Site 1 - Gate 1 (Main Entrance)</option>
+        <option value="Site 1 - Gate 2 (Material Gate)">Site 1 - Gate 2 (Material Gate)</option>
+        <option value="Site 2 - Gate 1 (Main Entrance)">Site 2 - Gate 1 (Main Entrance)</option>
+        <option value="Site 2 - Gate 2 (Material Gate)">Site 2 - Gate 2 (Material Gate)</option>
+        <option value="Site 3 - Future Site Gate">Site 3 - Future Site Gate</option>
+        <option value="All Sites & Gates (Enterprise-wide)">All Sites & Gates (Enterprise-wide)</option>
+      </select>
+    </div>
+    <div class="formrow"><label>Account Status *</label>
+      <select id="editUserStatus">
+        <option value="Active">Active (Access Granted)</option>
+        <option value="Suspended">Suspended / Deactivated (Access Denied)</option>
+      </select>
+    </div>
+
+    <div style="display:flex;gap:10px;margin-top:20px;">
+      <button class="btn" style="flex:1;padding:12px;" onclick="saveUserEdit()">SAVE CHANGES ✏️</button>
+      <button class="btn-reset" style="padding:10px 16px;" onclick="closeEditUserModal()">Cancel</button>
+    </div>
+  </div>
+</div>
+
+<div class="shell">
+<aside class="side">
+  <div class="brand" id="sidebarBrand">SolveGate™<br><small style="font-size:10px;font-weight:normal;opacity:0.85;">BFCL Enterprise Edition</small></div>
+  <div class="sub" id="sidebarSub">BFCL Factory Operations • Gate System</div>
+
+  <div class="user-badge-side" id="sideUserBadge">
+    <div class="uname" id="sideUname">Suresh Guard</div>
+    <div class="urole" id="sideUrole">Security Guard</div>
+    <div class="uscope" id="sideUscope">Scope: Site 1 - Gate 1</div>
+  </div>
+
+  <div class="nav" id="navContainer">
+    <button id="nav-tower" class="active" onclick="switchTab('tower')">Security Control Tower</button>
+    <button id="nav-kiosk" onclick="switchTab('kiosk')">Worker Kiosk</button>
+    <button id="nav-visitors" onclick="switchTab('visitors')">Visitor Management</button>
+    <button id="nav-passes" onclick="switchTab('passes')">Pass Authorizations</button>
+    <button id="nav-materials" onclick="switchTab('materials')">Material Gate Pass</button>
+    <button id="nav-bac" onclick="switchTab('bac')">EHS Alcohol (BAC) Check</button>
+    <button id="nav-rbac" onclick="switchTab('rbac')">User & RBAC Admin</button>
+  </div>
+</aside>
+
+<main class="main">
+ <div class="top">
+   <div class="title"><h1 id="screenTitle">Security Control Tower</h1><p id="topSubtitle">BFCL Factory Operations • Real-Time Gate System</p></div>
+   <div class="top-actions">
+     <!-- Configurable Subscriber Switcher Widget -->
+     <div style="display:flex;align-items:center;gap:6px;background:#f8fafc;padding:4px 8px;border-radius:8px;border:1px solid #cbd5e1;font-size:11px;font-weight:bold;">
+       <span>🎨 Subscriber:</span>
+       <select id="tenantSelect" style="padding:4px 8px;font-size:11px;border:1px solid #cbd5e1;border-radius:6px;font-weight:bold;color:var(--navy);" onchange="switchTenantBranding(this.value)">
+         <option value="BFCL">Bihar Foundry & Castings Ltd (BFCL)</option>
+         <option value="TATA_STEEL">Tata Steel Industrial Division</option>
+         <option value="SOLVEUNSOLVED">SolveUnsolved SaaS Platform (Default)</option>
+       </select>
+     </div>
+     <div class="pill" id="licensePill" style="background:#fff3cd;color:#856404;font-size:11px;">POC Active (15 Days)</div>
+     <div class="pill" id="statusPill">Backend: Connected ●</div>
+     <button class="btn" style="padding:6px 12px;font-size:11px;background:#385723;" onclick="playAutoDemoTour()" title="Record Hands-Free Website Video Demo">🎬 Record Demo Tour 🎥</button>
+     <button class="btn-reset" onclick="clearPocData()" title="Clear local testing data">Clear Test Data 🧹</button>
+     <button class="btn-logout" onclick="openLoginModal()">Switch Role 🔄</button>
+   </div>
+ </div>
+
+ <div id="alertBox" class="alert-box"></div>
+
+ <!-- Silent Watchlist Alert Banner for Guards -->
+ <div id="watchlistAlertBanner" style="display:none;padding:12px 16px;background:#fce8e6;border:2px solid var(--red);color:var(--red);border-radius:10px;font-weight:bold;margin-bottom:16px;font-size:13px;">
+   🚨 RED-FLAG WATCHLIST BREACH DETECTED: <span id="alertWatchlistName">Ramesh Rogue</span> (<span id="alertWatchlistMobile">9988776655</span>) - Reason: <span id="alertWatchlistReason">EHS Violation</span> | Stealth Code: <span id="alertWatchlistCode">ERR-SLOT-409</span> (Silent Audit Attempt Logged)
+ </div>
+
+ <!-- 1. Security Control Tower Screen -->
+ <section id="tab-tower" class="screen active">
+  <div class="cards">
+    <div class="card"><div class="k">Site 1 • Headcount</div><div class="v" id="valSite1">1,245</div></div>
+    <div class="card"><div class="k">Site 2 • Headcount</div><div class="v" id="valSite2">684</div></div>
+    <div class="card"><div class="k">Between Sites</div><div class="v ok" id="valInTransit">18</div></div>
+    <div class="card"><div class="k">Outside Premises</div><div class="v" id="valOutside">63</div></div>
+  </div>
+  <div class="cards">
+    <div class="card"><div class="k">Warnings</div><div class="v warn" id="valWarnings">8</div></div>
+    <div class="card"><div class="k">Exceptions</div><div class="v bad" id="valExceptions">7</div></div>
+    <div class="card"><div class="k">Open RGP</div><div class="v" id="valOpenRgp">42</div></div>
+    <div class="card"><div class="k">System Health</div><div class="v ok">HEALTHY</div></div>
+  </div>
+  <div class="panel">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+      <h2>Live Movements (Real-Time Ingest Stream & 1-Click Return)</h2>
+      <input id="searchInput" placeholder="🔍 Instant Search ID / Name / Movement..." onkeyup="filterMovements()" style="width:280px;padding:6px 12px;">
+    </div>
+    <table>
+      <thead><tr><th>Person ID</th><th>Category</th><th>Movement</th><th>From</th><th>To</th><th>OUT Time</th><th>Elapsed Time</th><th>Status</th><th>Action</th></tr></thead>
+      <tbody id="tableMovements"></tbody>
+    </table>
+  </div>
+ </section>
+
+ <!-- 2. Worker Kiosk Screen -->
+ <section id="tab-kiosk" class="screen">
+  <div class="panel">
+    <h2>Worker Movement Ingestion Kiosk</h2>
+    <div class="formrow"><label>Scan / Person ID *</label><input id="kioskPersonId" value="E1027" placeholder="Enter Person ID" oninput="autoPopulateKiosk()"></div>
+
+    <!-- Active Green Pass Verification Banner -->
+    <div id="kioskGreenPassBadge" style="display:none;padding:12px;background:#e2f0d9;color:#385723;border-radius:8px;font-weight:bold;margin-bottom:12px;font-size:13px;border:1px solid #70ad47;">
+      🟢 ACTIVE GREEN PASS VERIFIED (<span id="kpPassId">GP1001</span>) — Multi-Site Scope: <span id="kpSites">Site 1, Site 2</span> (Valid until <span id="kpValid">31-Dec-26</span>)
+      <div style="font-size:11px;color:#2d5718;margin-top:2px;">✓ Immediate Gate Clearance Authorized • No Shift Approval Needed!</div>
+    </div>
+
+    <div class="formrow"><label>Worker Name</label><input id="kioskName" value="Rajesh Kumar" disabled style="background:#eef5fb;font-weight:bold;"></div>
+    <div class="formrow"><label>Department</label><input id="kioskDept" value="IT & Automation" disabled style="background:#eef5fb;font-weight:bold;"></div>
+    <div class="formrow"><label>Mobile No.</label><input id="kioskMobile" value="9876543210" disabled style="background:#eef5fb;font-weight:bold;"></div>
+    <div class="formrow"><label>Movement Type</label>
+      <select id="kioskType" onchange="updateKioskDest()">
+        <option value="Inter-site">INTER-SITE (SITE 1 -> SITE 2)</option>
+        <option value="Official">OFFICIAL WORK</option>
+        <option value="Meal break">MEAL BREAK</option>
+        <option value="Personal Exit">PERSONAL EXIT</option>
+        <option value="Medical / Emergency">MEDICAL / EMERGENCY</option>
+      </select>
+    </div>
+    <div class="formrow"><label>Source Site</label><select id="kioskSource"><option>Site 1</option><option>Site 2</option></select></div>
+    <div class="formrow"><label>Destination</label><input id="kioskDest" value="Site 2"></div>
+    <button class="btn" onclick="submitPunch()">RECORD MOVEMENT PUNCH</button>
+  </div>
+ </section>
+
+ <!-- 3. Visitor Management Screen -->
+ <section id="tab-visitors" class="screen">
+
+  <!-- Visitor Action Sub-Tabs Navigation Bar -->
+  <div style="display:flex;gap:8px;margin-bottom:16px;background:white;padding:8px;border-radius:10px;border:1px solid var(--line);box-shadow:0 1px 3px rgba(0,0,0,0.04);">
+    <button class="vsub-btn active" id="vsub-express" onclick="switchVisitorSubtab('express')">🚀 Express Gate Entry & Tokens</button>
+    <button class="vsub-btn" id="vsub-walkin" onclick="switchVisitorSubtab('walkin')">📝 Walk-In / New Check-In</button>
+    <button class="vsub-btn" id="vsub-preapprove" onclick="switchVisitorSubtab('preapprove')">🔑 Host Pre-Approve Visitor</button>
+    <button class="vsub-btn" id="vsub-qrcode" onclick="switchVisitorSubtab('qrcode')">📱 Gate QR Poster</button>
+    <button class="vsub-btn" id="vsub-watchlist" onclick="switchVisitorSubtab('watchlist')">🚨 Watchlist & Audit</button>
+  </div>
+
+  <!-- SUB-TAB 1: Express Gate Entry & Expected Queue (Guard Default View) -->
+  <div id="vsub-tab-express" class="vsub-screen">
+    <!-- Express Verification Bar -->
+    <div class="panel" style="border:2px solid var(--blue);background:#f0f7ff;">
+      <h2 style="color:var(--navy);">🚀 Express Gate Entry Code Verification</h2>
+      <p style="margin:0 0 12px;font-size:12px;color:var(--muted);">Scan or type Pass Code (e.g. <b>VP-7041</b> or <b>SELF-8021</b>) or Mobile No. for 1-tap express gate check-in:</p>
+      <div class="formrow">
+        <label>Pass Code / Mobile *</label>
+        <div style="display:flex;gap:8px;">
+          <input id="expressTokenCode" placeholder="Enter Token Code (e.g. VP-7041 or SELF-8021) or Mobile No." value="VP-7041" style="flex:1;font-weight:bold;">
+          <button class="btn" onclick="verifyPreApprovedToken()">VERIFY CODE 🔍</button>
+        </div>
+      </div>
+      <div id="expressResultCard" style="display:none;margin-top:12px;padding:14px;background:white;border-radius:8px;border:1px solid #cbd5e1;">
+        <div style="display:flex;justify-content:space-between;align-items:center;">
+          <div>
+            <div style="font-weight:bold;font-size:16px;color:var(--navy);" id="expVisName">Sanjay Agarwal</div>
+            <div style="font-size:12px;color:var(--muted);" id="expVisMeta">Company: Siemens India | Contact: 9876500112 | Host: E1005 (Amit Varma)</div>
+            <div style="font-size:11px;color:#385723;margin-top:4px;font-weight:bold;" id="expVisPurpose">Purpose: Turbine Servicing & Audit • Schedule: Tomorrow 09:00 AM (Code: VP-7041)</div>
+          </div>
+          <span class="pill" id="expVisBadge">PRE-APPROVED ✓</span>
+        </div>
+        <div style="margin-top:12px;display:flex;gap:10px;align-items:center;">
+          <button class="btn" style="background:#385723;padding:10px 16px;" onclick="submitExpressCheckin()">EXPRESS CHECK-IN VISITOR 🚀</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Expected Pre-Approved & Self-Registered Visitors Queue -->
+    <div class="panel" style="border:2px solid #70ad47;">
+      <h2 style="color:#2d5718;">📋 Expected Pre-Approved & Self-Registered Visitors Queue</h2>
+      <p style="margin:0 0 12px;font-size:12px;color:var(--muted);">Security Guards can click <b>VIEW DETAILS 🔍</b> to inspect host, purpose & contact details, or click <b>EXPRESS TAG-IN 🚀</b> for 1-tap entry:</p>
+      <table>
+        <thead><tr><th>Pass Code</th><th>Visitor Name</th><th>Contact Mobile</th><th>Organization</th><th>Host Staff</th><th>Expected Schedule / Source</th><th>Actions</th></tr></thead>
+        <tbody id="tablePreapprovedVisitors"></tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- SUB-TAB 2: Walk-In / New Visitor Check-In -->
+  <div id="vsub-tab-walkin" class="vsub-screen" style="display:none;">
+    <div class="panel">
+      <h2>Walk-In Visitor Registration (10-Digit Mobile Auto-Population)</h2>
+      <div class="formrow"><label>Contact Mobile *</label><input id="visContact" placeholder="Enter Mobile Number (e.g. 9876543210)" oninput="autoPopulateVisitor()"></div>
+      <div id="visRecognizedBadge" style="display:none;padding:8px 12px;background:#e2f0d9;color:#385723;border-radius:6px;font-weight:bold;margin-bottom:10px;font-size:12px;"></div>
+      <div class="formrow"><label>Visitor Name *</label><input id="visName" placeholder="Enter Visitor Name"></div>
+      <div class="formrow"><label>Organization / Vendor</label><input id="visCompany" placeholder="Company / Vendor Name"></div>
+      <div class="formrow"><label>Host Employee ID *</label><input id="visHost" value="E1005" placeholder="Host ID"></div>
+      <div class="formrow"><label>PPE Issued</label><input id="visPpe" value="Helmet 1, Shoes 1, Vest 1"></div>
+      <button class="btn" onclick="submitVisitor()">CHECK IN VISITOR</button>
+    </div>
+
+    <div class="panel">
+      <h2>Master Visitor Registry (Quick 1-Click Returning Vendor Selection)</h2>
+      <table>
+        <thead><tr><th>Mobile No</th><th>Visitor Name</th><th>Organization / Company</th><th>Action</th></tr></thead>
+        <tbody id="tableMasterVisitors"></tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- SUB-TAB 3: Host Pre-Approve Visitor -->
+  <div id="vsub-tab-preapprove" class="vsub-screen" style="display:none;">
+    <div class="panel" id="panelHostPreApprove">
+      <h2>Host Pre-Approve Visitor (Advance Pass Token Generation)</h2>
+      <p style="margin:0 0 12px;font-size:12px;color:var(--muted);">Managers and Host Staff can pre-approve expected visits and send shareable token codes to visitors in advance:</p>
+      <div class="formrow"><label>Visitor Full Name *</label><input id="preName" value="Sanjay Agarwal" placeholder="Visitor Name"></div>
+      <div class="formrow"><label>Contact Mobile *</label><input id="preContact" value="9876500112" placeholder="10-Digit Mobile Number"></div>
+      <div class="formrow"><label>Organization / Vendor</label><input id="preCompany" value="Siemens India" placeholder="Company Name"></div>
+      <div class="formrow"><label>Host Employee ID *</label><input id="preHost" value="E1005" placeholder="Host Employee ID"></div>
+      <div class="formrow"><label>Purpose of Visit *</label><input id="prePurpose" value="Turbine Servicing & Audit" placeholder="Reason for Visit"></div>
+      <div class="formrow"><label>Expected Date & Time *</label><input id="preExpected" value="Tomorrow 09:00 AM" placeholder="e.g. Tomorrow 09:00 AM"></div>
+      <button class="btn" onclick="submitPreApproval()">PRE-APPROVE VISITOR & GENERATE TOKEN CODE 🔑</button>
+    </div>
+  </div>
+
+  <!-- SUB-TAB 4: Gate QR Poster & Self-Service Simulator -->
+  <div id="vsub-tab-qrcode" class="vsub-screen" style="display:none;">
+    <div class="panel" style="background:#edf3f8;border:2px dashed var(--blue);">
+      <div style="display:flex;justify-content:space-between;align-items:center;">
+        <div style="display:flex;gap:16px;align-items:center;">
+          <div style="background:white;padding:12px;border-radius:10px;border:1px solid #cbd5e1;text-align:center;">
+            <svg width="100" height="100" viewBox="0 0 100 100">
+              <rect width="100" height="100" fill="white"/>
+              <path d="M10,10 h30 v30 h-30 z M15,15 h20 v20 h-20 z M22,22 h6 v6 h-6 z" fill="#17365d"/>
+              <path d="M60,10 h30 v30 h-30 z M65,15 h20 v20 h-20 z M72,22 h6 v6 h-6 z" fill="#17365d"/>
+              <path d="M10,60 h30 v30 h-30 z M15,65 h20 v20 h-20 z M22,72 h6 v6 h-6 z" fill="#17365d"/>
+              <rect x="50" y="50" width="12" height="12" fill="#17365d"/>
+              <rect x="70" y="50" width="10" height="20" fill="#17365d"/>
+              <rect x="50" y="70" width="20" height="10" fill="#17365d"/>
+              <rect x="80" y="80" width="10" height="10" fill="#17365d"/>
+            </svg>
+            <div style="font-size:10px;font-weight:bold;color:var(--navy);margin-top:4px;">PLANT GATE 1 QR</div>
+          </div>
+          <div>
+            <h2 style="margin:0 0 6px;color:var(--navy);">📱 Visitor Self-Registration Gate QR Code Poster Banner</h2>
+            <p style="margin:0;font-size:12px;color:var(--muted);">Arriving visitors scan this poster QR code at Gate 1 or Gate 2 to fill their registration details on their own mobile phone.</p>
+            <div style="margin-top:10px;font-size:12px;color:#334155;">Target Mobile URL: <b>https://dgwms.bfcl.com/self-register</b></div>
+          </div>
+        </div>
+        <button class="btn" style="padding:12px 18px;background:#385723;font-size:14px;" onclick="openSelfRegModal()">📱 TEST VISITOR MOBILE FORM 🚀</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- SUB-TAB 5: Red-Flag Watchlist & Breach Audit Logs -->
+  <div id="vsub-tab-watchlist" class="vsub-screen" style="display:none;">
+    <div class="panel" style="border:2px solid var(--red);">
+      <h2 style="color:var(--red);">🚨 Red-Flagged Visitor Watchlist & Security Blacklist</h2>
+      <p style="margin:0 0 12px;font-size:12px;color:var(--muted);">Manage policy-breaching individuals. Blocked visitors see a discrete capacity error (<b>ERR-SLOT-409</b>), while Security receives a silent breach alert:</p>
+
+      <div id="panelAddWatchlistForm">
+        <div class="formrow"><label>Contact Mobile *</label><input id="watchContact" value="9988776655" placeholder="10-Digit Mobile Number to Block"></div>
+        <div class="formrow"><label>Visitor Full Name *</label><input id="watchName" value="Ramesh Rogue" placeholder="Full Name"></div>
+        <div class="formrow"><label>Company / Firm</label><input id="watchCompany" value="Blacklisted Subcontractor" placeholder="Company Name"></div>
+        <div class="formrow"><label>Block Reason *</label><input id="watchReason" value="EHS Safety Violation - Refused Helmet & Aggressive Behavior" placeholder="Specific Reason for Red-Flagging"></div>
+        <button class="btn" style="background:var(--red);" onclick="submitAddToWatchlist()">ADD TO RED-FLAG WATCHLIST 🚫</button>
+      </div>
+
+      <div style="margin-top:20px;">
+        <h3 style="font-size:14px;color:var(--navy);margin-bottom:8px;">Active Red-Flagged Visitor Watchlist</h3>
+        <table>
+          <thead><tr><th>Mobile No</th><th>Name</th><th>Company</th><th>Block Reason</th><th>Covert Stealth Code</th><th>Flagged By</th></tr></thead>
+          <tbody id="tableWatchlist"></tbody>
+        </table>
+      </div>
+
+      <div style="margin-top:20px;">
+        <h3 style="font-size:14px;color:var(--red);margin-bottom:8px;">Silent Watchlist Breach Attempt Logs (Audit)</h3>
+        <table>
+          <thead><tr><th>Attempt ID</th><th>Mobile No</th><th>Name</th><th>Attempt Time</th><th>Gate ID</th><th>Stealth Code Shown</th><th>Block Reason</th></tr></thead>
+          <tbody id="tableWatchlistAttempts"></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <!-- Always Visible at Bottom: Visitors Currently Inside Plant Premises -->
+  <div class="panel">
+    <h2>Visitors Currently Inside Plant Premises (1-Click Exit Checkout)</h2>
+    <table>
+      <thead><tr><th>ID</th><th>Visitor</th><th>Contact</th><th>Host</th><th>Company</th><th>IN Time</th><th>PPE / Badge</th><th>Checkout Action</th></tr></thead>
+      <tbody id="tableVisitors"></tbody>
+    </table>
+  </div>
+
+ </section>
+
+ <!-- 4. Pass Authorizations Screen -->
+ <section id="tab-passes" class="screen">
+  <div class="panel">
+    <h2>Pass Authorization Request</h2>
+    <div class="formrow"><label>Pass Category *</label>
+      <select id="passTypeSelect" onchange="renderPassForm()">
+        <option value="Green Pass">Green Pass (Frequent Multi-Site Staff)</option>
+        <option value="Gate Pass">Gate Pass (External Exit Pass)</option>
+        <option value="Missing ID">Missing ID Card / Temporary Access</option>
+      </select>
+    </div>
+
+    <!-- Dynamic Form Container -->
+    <div id="passFormContainer"></div>
+
+    <div style="margin-top:12px;">
+      <button class="btn" onclick="submitPassRequest()">SUBMIT FOR APPROVAL</button>
+    </div>
+  </div>
+
+  <!-- Approval Inbox Panel -->
+  <div class="panel">
+    <h2>Approval Inbox (Pending Requests with Delegate & Telephonic Fallback)</h2>
+    <table>
+      <thead><tr><th>Request ID</th><th>Person ID</th><th>Type</th><th>Primary Approver</th><th>Delegate Approver</th><th>Status</th><th>Actions & Fallback Options</th></tr></thead>
+      <tbody id="tablePendingPasses"></tbody>
+    </table>
+  </div>
+
+  <div class="panel">
+    <h2>Active & Approved Authorizations Registry</h2>
+    <table>
+      <thead><tr><th>Pass ID</th><th>Person ID</th><th>Type</th><th>Primary & Delegate Approvers</th><th>Approval Method / Override Audit</th><th>Status</th></tr></thead>
+      <tbody id="tablePasses"></tbody>
+    </table>
+  </div>
+ </section>
+
+ <!-- 5. Material Gate Pass Screen -->
+ <section id="tab-materials" class="screen">
+  <div class="panel">
+    <h2>Create Material Gate Pass (RGP / NRGP)</h2>
+    <div class="formrow"><label>Pass Type</label><select id="matType"><option value="RGP">RGP (Returnable)</option><option value="NRGP">NRGP (Non-Returnable)</option></select></div>
+    <div class="formrow"><label>Requester Name *</label><input id="matRequester" value="Suresh Officer"></div>
+    <div class="formrow"><label>Material Description *</label><input id="matDesc" value="Test Instrument Set"></div>
+    <div class="formrow"><label>Quantity & UOM</label><input id="matQty" value="1 Unit"></div>
+    <button class="btn" onclick="submitMaterial()">CREATE MATERIAL PASS</button>
+  </div>
+  <div class="panel">
+    <h2>Open Material Passes (1-Click Material Return)</h2>
+    <table>
+      <thead><tr><th>Pass No</th><th>Type</th><th>Material</th><th>Qty</th><th>Responsible</th><th>Out Date</th><th>Status / Return Action</th></tr></thead>
+      <tbody id="tableMaterials"></tbody>
+    </table>
+  </div>
+ </section>
+
+ <!-- 6. EHS Alcohol (BAC) Check Screen -->
+ <section id="tab-bac" class="screen">
+  <div class="panel">
+    <h2>BFCL Official Alcohol (BAC) Policy Matrix</h2>
+    <div class="formrow"><label>Person ID *</label><input id="bacPersonId" value="E1027" placeholder="Enter Employee / Worker ID"></div>
+    <div class="formrow"><label>Measured BAC (%)</label><input id="bacValue" type="number" step="0.001" value="0.015" placeholder="e.g. 0.015" oninput="calculateBacDecision()"></div>
+    <div class="formrow"><label>Level (mg/100 ml)</label><input id="bacLevel" value="11-19 mg/100 ml" disabled style="background:#eef5fb;font-weight:bold;"></div>
+    <div class="formrow"><label>Effect on Person</label><input id="bacEffect" value="Very mild impairment possible" disabled style="background:#eef5fb;font-weight:bold;"></div>
+    <div class="formrow"><label>Industrial Status</label><input id="bacStatus" value="Caution" disabled style="background:#fff2cc;font-weight:bold;color:#9c5700;"></div>
+    <div class="formrow"><label>Decision Action</label><input id="bacAction" value="Retest after 30-60 min" disabled style="background:#fff2cc;font-weight:bold;color:#9c5700;"></div>
+    <button class="btn" onclick="recordBacTest()">RECORD EHS CLEARANCE CHECK</button>
+  </div>
+  <div class="panel">
+    <h2>BFCL Policy Reference Table (Typical Effects at BAC Levels)</h2>
+    <table>
+      <thead><tr><th>BAC (%)</th><th>Level (mg/100 ml)</th><th>Effect on Person</th><th>Industrial Status</th><th>Decision Action</th></tr></thead>
+      <tbody>
+        <tr><td><b>0.000 - 0.010</b></td><td>0 - 10 mg/100 ml</td><td>Normal; no effect</td><td class="status ok">Fit for duty</td><td>Allow Entry</td></tr>
+        <tr><td><b>0.011 - 0.019</b></td><td>11 - 19 mg/100 ml</td><td>Very mild impairment possible</td><td class="status warn">Caution</td><td>Retest after 30–60 min</td></tr>
+        <tr><td><b>0.020 - 0.049</b></td><td>20 - 49 mg/100 ml</td><td>Mild relaxation, slower reaction time</td><td class="status bad">Not fit</td><td>Deny Entry</td></tr>
+        <tr><td><b>0.050 - 0.099</b></td><td>50 - 99 mg/100 ml</td><td>Noticeable impairment; unsafe</td><td class="status bad">Not fit</td><td>Deny Entry & Escalate</td></tr>
+        <tr><td><b>≥ 0.100</b></td><td>≥ 100 mg/100 ml</td><td>Major impairment</td><td class="status bad">Not fit</td><td>Disciplinary action</td></tr>
+      </tbody>
+    </table>
+  </div>
+ </section>
+
+ <!-- 7. User & RBAC Administration Screen + SolveGate White-Label Configurator -->
+ <section id="tab-rbac" class="screen">
+  <!-- White-Label Subscriber Configurator Panel -->
+  <div class="panel" style="border:2px solid var(--blue);background:#f0f7ff;">
+    <h2>🎨 SolveGate™ White-Label Subscriber Branding Customizer</h2>
+    <p style="margin:0 0 12px;font-size:12px;color:var(--muted);">Configure subscriber corporate branding, theme colors, and portal titles for any enterprise client:</p>
+
+    <div class="formrow"><label>Subscriber Company Name *</label><input id="cfgCompanyName" value="Bihar Foundry & Castings Limited"></div>
+    <div class="formrow"><label>Product Edition Title *</label><input id="cfgProductTitle" value="SolveGate™ Enterprise"></div>
+    <div class="formrow"><label>Portal Subtitle / Scope *</label><input id="cfgSubTitle" value="BFCL Factory Operations • Real-Time Gate & Access System"></div>
+    <div class="formrow"><label>Approver Notification Email *</label><input id="cfgApproverEmail" value="hod.operations@bfcl.com" placeholder="Recipient email for pass approvals"></div>
+    <div class="formrow"><label>Primary Corporate Color</label><input id="cfgPrimaryNavy" type="color" value="#17365d"></div>
+    <div class="formrow"><label>Accent Secondary Color</label><input id="cfgAccentBlue" type="color" value="#2f75b5"></div>
+    <div class="formrow"><label>Powered By Line</label><input id="cfgPoweredBy" value="Powered by SolveUnsolved LLP"></div>
+
+    <button class="btn" style="margin-top:10px;" onclick="applyCustomBranding()">SAVE & APPLY SUBSCRIBER BRANDING 🎨</button>
+  </div>
+
+  <div class="panel">
+    <h2>User & Role-Based Access Control (RBAC) Management</h2>
+    <div class="formrow"><label>Full Name *</label><input id="rbacName" value="Sunil Guard"></div>
+    <div class="formrow"><label>User / Employee ID *</label><input id="rbacUserId" value="SEC-108"></div>
+    <div class="formrow"><label>Assign Role *</label>
+      <select id="rbacRole">
+        <option value="Security Guard">Security Guard (Frontline Gate Operations)</option>
+        <option value="Security Shift In-Charge">Security Shift In-Charge (Alerts & Gate Approvals)</option>
+        <option value="Department Manager">Department Manager / HOD (Pass & RGP Approvals)</option>
+        <option value="EHS Safety Officer">EHS Safety Officer (Breathalyzer & Audits)</option>
+        <option value="System Administrator">System Administrator (Full IT Governance)</option>
+      </select>
+    </div>
+    <div class="formrow"><label>Site / Gate Scope *</label>
+      <select id="rbacScope">
+        <option value="Site 1 - Gate 1 (Main Entrance)">Site 1 - Gate 1 (Main Entrance)</option>
+        <option value="Site 1 - Gate 2 (Material Gate)">Site 1 - Gate 2 (Material Gate)</option>
+        <option value="Site 2 - Gate 1 (Main Entrance)">Site 2 - Gate 1 (Main Entrance)</option>
+        <option value="Site 2 - Gate 2 (Material Gate)">Site 2 - Gate 2 (Material Gate)</option>
+        <option value="Site 3 - Future Site Gate">Site 3 - Future Site Gate</option>
+        <option value="All Sites & Gates (Enterprise-wide)">All Sites & Gates (Enterprise-wide)</option>
+      </select>
+    </div>
+    <button class="btn" onclick="submitCreateUser()">SAVE USER & ASSIGN ROLE</button>
+  </div>
+
+  <div class="panel">
+    <h2>Active System Users & Role Permissions</h2>
+    <table>
+      <thead><tr><th>User ID</th><th>Name</th><th>Role</th><th>Assigned Scope</th><th>Status</th><th>Actions</th></tr></thead>
+      <tbody id="tableUsers"></tbody>
+    </table>
+  </div>
+
+  <div class="panel" style="border:2px solid var(--navy);background:#f8fafc;">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+      <h2 style="margin:0;">⚙️ Customizable RBAC Role Permission Matrix</h2>
+      <button class="btn" style="background:#385723;padding:8px 14px;font-size:12px;" onclick="saveRbacMatrixPermissions()">SAVE & APPLY RBAC MATRIX 💾</button>
+    </div>
+    <p style="margin:0 0 14px;font-size:12px;color:var(--muted);">Check or uncheck boxes to dynamically grant or revoke module access for any role across the enterprise:</p>
+
+    <table>
+      <thead>
+        <tr>
+          <th>User Role</th>
+          <th style="text-align:center;">Control Tower (`tower`)</th>
+          <th style="text-align:center;">Kiosk / Gate Scan (`kiosk`)</th>
+          <th style="text-align:center;">Visitor Check-in (`visitors`)</th>
+          <th style="text-align:center;">Approve Passes (`passes`)</th>
+          <th style="text-align:center;">Material Gate Pass (`materials`)</th>
+          <th style="text-align:center;">EHS BAC View (`bac`)</th>
+          <th style="text-align:center;">Admin Config (`rbac`)</th>
+        </tr>
+      </thead>
+      <tbody id="tableRbacMatrix">
+      </tbody>
+    </table>
+  </div>
+ </section>
+</main>
+</div>
+
+<script>
+// SolveGate White-Label Tenant Configs
+const TENANTS = {
+  "BFCL": {
+    tenantId: "BFCL",
+    companyName: "Bihar Foundry & Castings Limited",
+    productTitle: "SolveGate™ Enterprise",
+    subTitle: "BFCL Factory Operations • Real-Time Gate System",
+    logoText: "SolveGate™<br><small style='font-size:10px;font-weight:normal;opacity:0.85;'>BFCL Enterprise Edition</small>",
+    primaryNavy: "#17365d",
+    accentBlue: "#2f75b5",
+    domainUrl: "https://dgwms.bfcl.com",
+    approverEmail: "hod.operations@bfcl.com",
+    poweredByText: "Powered by SolveUnsolved LLP"
+  },
+  "TATA_STEEL": {
+    tenantId: "TATA_STEEL",
+    companyName: "Tata Steel Industrial Division",
+    productTitle: "SolveGate™ - Tata Steel Edition",
+    subTitle: "Jamshedpur Works • Smart Gate & Access Control",
+    logoText: "SolveGate™<br><small style='font-size:10px;font-weight:normal;opacity:0.85;'>Tata Steel Edition</small>",
+    primaryNavy: "#003366",
+    accentBlue: "#0066cc",
+    domainUrl: "https://gate.tatasteel.com",
+    approverEmail: "gate.approvals@tatasteel.com",
+    poweredByText: "Powered by SolveUnsolved LLP"
+  },
+  "SOLVEUNSOLVED": {
+    tenantId: "SOLVEUNSOLVED",
+    companyName: "SolveUnsolved LLP (Default SaaS)",
+    productTitle: "SolveGate™ Cloud Platform",
+    subTitle: "SolveUnsolved LLP • Enterprise Gate & Safety Platform",
+    logoText: "SolveGate™<br><small style='font-size:10px;font-weight:normal;opacity:0.85;'>SolveUnsolved SaaS</small>",
+    primaryNavy: "#0f172a",
+    accentBlue: "#2563eb",
+    domainUrl: "https://solvegate.solveunsolved.com",
+    approverEmail: "demo@solveunsolved.com",
+    poweredByText: "Powered by SolveUnsolved LLP"
+  }
+};
+
+const sleep = ms => new Promise(resolve => setTimeout(resolve, ms));
+
+async function playAutoDemoTour() {
+  showAlert("🎬 Starting Hands-Free SolveGate™ Product Demo Tour... Turn on your screen recorder!");
+
+  // 1. Open Login Modal & select Guard
+  openLoginModal();
+  await sleep(2000);
+  selectRoleAccount('SEC-101');
+  await sleep(1500);
+  performLogin();
+  await sleep(2500);
+
+  // 2. Control Tower Overview
+  switchTab('tower');
+  showAlert("📊 Scene 1: Real-time Control Tower Dashboard & Headcount Control");
+  await sleep(3000);
+
+  // 3. Worker Kiosk & Green Pass Auto-Verification
+  switchTab('kiosk');
+  showAlert("🟢 Scene 2: Worker Kiosk & Active Green Pass Auto-Verification");
+  document.getElementById('kioskPersonId').value = "E1027";
+  autoPopulateKiosk();
+  await sleep(3500);
+
+  // 4. Visitor Express Entry & Pre-Approval Code
+  switchTab('visitors');
+  switchVisitorSubtab('express');
+  showAlert("🚀 Scene 3: Visitor Express Gate Entry via Pre-Approved Pass Token (VP-7041)");
+  document.getElementById('expressTokenCode').value = "VP-7041";
+  await sleep(1500);
+  verifyPreApprovedToken();
+  await sleep(3000);
+
+  // 5. Visitor Self-Reg QR Simulator
+  switchVisitorSubtab('qrcode');
+  showAlert("📱 Scene 4: Plant Gate Self-Service QR Poster & Smartphone Registration");
+  await sleep(2000);
+  openSelfRegModal();
+  await sleep(3000);
+  closeSelfRegModal();
+
+  // 6. Role Switch to Shift In-Charge & Telephonic Override
+  openLoginModal();
+  await sleep(1500);
+  selectRoleAccount('SEC-201');
+  await sleep(1200);
+  performLogin();
+  switchTab('passes');
+  showAlert("📞 Scene 5: Shift In-Charge Pass Authorizations & Telephonic Call Fallback Override");
+  await sleep(3500);
+
+  // 7. White-Label Branding Switcher (BFCL -> Tata Steel)
+  showAlert("🎨 Scene 6: White-Label Subscriber Customizer (Switching to Tata Steel Edition)");
+  switchTenantBranding('TATA_STEEL');
+  await sleep(3500);
+
+  // 8. Revert to BFCL
+  switchTenantBranding('BFCL');
+  switchTab('tower');
+  showAlert("🎉 Demo Tour Completed! Record this video and embed on your website.");
+}
+
+let currentTenantId = "BFCL";
+
+async function switchTenantBranding(tenantKey) {
+  currentTenantId = tenantKey;
+  const cfg = TENANTS[tenantKey] || TENANTS["BFCL"];
+
+  document.documentElement.style.setProperty('--navy', cfg.primaryNavy);
+  document.documentElement.style.setProperty('--blue', cfg.accentBlue);
+
+  document.title = `${cfg.productTitle} - ${cfg.companyName}`;
+  const brandEl = document.getElementById('sidebarBrand');
+  if (brandEl) brandEl.innerHTML = cfg.logoText;
+
+  const subEl = document.getElementById('sidebarSub');
+  if (subEl) subEl.textContent = cfg.subTitle;
+
+  const topSub = document.getElementById('topSubtitle');
+  if (topSub) topSub.textContent = cfg.subTitle;
+
+  const loginTitle = document.getElementById('loginTitle');
+  if (loginTitle) loginTitle.textContent = cfg.productTitle;
+
+  const tenantSelect = document.getElementById('tenantSelect');
+  if (tenantSelect) tenantSelect.value = tenantKey;
+
+  // Pre-fill Admin Customizer Inputs
+  document.getElementById('cfgCompanyName').value = cfg.companyName;
+  document.getElementById('cfgProductTitle').value = cfg.productTitle;
+  document.getElementById('cfgSubTitle').value = cfg.subTitle;
+  if (document.getElementById('cfgApproverEmail')) document.getElementById('cfgApproverEmail').value = cfg.approverEmail || "hod.operations@bfcl.com";
+  document.getElementById('cfgPrimaryNavy').value = cfg.primaryNavy;
+  document.getElementById('cfgAccentBlue').value = cfg.accentBlue;
+  document.getElementById('cfgPoweredBy').value = cfg.poweredByText;
+
+  try {
+    await fetch('/api/v1/tenant/config/update', {
+      method: 'POST',
+      headers: {'Content-Type': 'application/json'},
+      body: JSON.stringify(cfg)
+    });
+  } catch(e) {}
+
+  showAlert(`Subscriber Activated: ${cfg.companyName} (${cfg.productTitle}) - Loading Subscriber Data...`);
+  await loadSummary();
+}
+
+async function applyCustomBranding() {
+  const companyName = document.getElementById('cfgCompanyName').value;
+  const productTitle = document.getElementById('cfgProductTitle').value;
+  const subTitle = document.getElementById('cfgSubTitle').value;
+  const approverEmail = document.getElementById('cfgApproverEmail') ? document.getElementById('cfgApproverEmail').value : "hod.operations@bfcl.com";
+  const primaryNavy = document.getElementById('cfgPrimaryNavy').value;
+  const accentBlue = document.getElementById('cfgAccentBlue').value;
+  const poweredByText = document.getElementById('cfgPoweredBy').value;
+
+  const customCfg = {
+    tenantId: "CUSTOM",
+    companyName, productTitle, subTitle, approverEmail, primaryNavy, accentBlue,
+    logoText: `${productTitle}<br><small style='font-size:10px;font-weight:normal;opacity:0.85;'>${companyName}</small>`,
+    poweredByText
+  };
+
+  const isValidHex = hex => /^#[0-9A-Fa-f]{6}$/.test(hex);
+  const safeNavy = isValidHex(primaryNavy) ? primaryNavy : "#17365d";
+  const safeBlue = isValidHex(accentBlue) ? accentBlue : "#2f75b5";
+
+  document.documentElement.style.setProperty('--navy', safeNavy);
+  document.documentElement.style.setProperty('--blue', safeBlue);
+
+  document.title = `${productTitle} - ${companyName}`;
+  document.getElementById('sidebarBrand').innerHTML = customCfg.logoText;
+  document.getElementById('sidebarSub').textContent = subTitle;
+  document.getElementById('topSubtitle').textContent = subTitle;
+
+  try {
+    await fetch('/api/v1/tenant/config/update', {
+      method: 'POST',
+      headers: {'Content-Type': 'application/json'},
+      body: JSON.stringify(customCfg)
+    });
+  } catch(e) {}
+
+  showAlert(`Custom White-Label Branding Saved & Applied for ${companyName}!`);
+}
+
+function escapeHtml(str) {
+  if (str === null || str === undefined) return '';
+  return String(str)
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;")
+    .replace(/'/g, "&#039;");
+}
+
+// LocalStorage Hybrid Persistence Helpers (Tenant-Isolated)
+function saveLocalRecord(key, item) {
+  try {
+    const tenantKey = key + "_" + (currentTenantId || "BFCL");
+    const existing = JSON.parse(localStorage.getItem(tenantKey) || "[]");
+    item.tenantId = currentTenantId;
+    existing.unshift(item);
+    localStorage.setItem(tenantKey, JSON.stringify(existing));
+  } catch(e) {}
+}
+
+function getLocalRecords(key) {
+  try {
+    const tenantKey = key + "_" + (currentTenantId || "BFCL");
+    const raw = localStorage.getItem(tenantKey);
+    if (!raw) return [];
+    const parsed = JSON.parse(raw);
+    return Array.isArray(parsed) ? parsed : [];
+  } catch(e) {
+    console.warn("Corrupted storage for key:", key, e);
+    return [];
+  }
+}
+
+function formatDuration(totalMins) {
+  const minsNum = parseInt(totalMins, 10);
+  if (isNaN(minsNum) || minsNum <= 0) return "0 min";
+  const days = Math.floor(minsNum / 1440);
+  const hrs = Math.floor((minsNum % 1440) / 60);
+  const mins = minsNum % 60;
+
+  if (days > 0) return `${days}d ${hrs}h ${mins}m`;
+  if (hrs > 0) return `${hrs}h ${mins}m`;
+  return `${mins} min`;
+}
+
+function getElapsedMinutes(outTimeStr, storedElapsedStr) {
+  let mins = 0;
+  const safeOutTimeStr = String(outTimeStr || '');
+  const safeStoredElapsedStr = String(storedElapsedStr || '');
+
+  if (safeStoredElapsedStr) {
+    const minMatch = safeStoredElapsedStr.match(/(\d+)\s*min/i);
+    if (minMatch) {
+      mins = parseInt(minMatch[1], 10);
+    }
+  }
+
+  if (mins === 0 && safeOutTimeStr) {
+    let parsedDate = Date.parse(safeOutTimeStr);
+    if (!isNaN(parsedDate)) {
+      const diffMs = Date.now() - parsedDate;
+      if (diffMs > 0) {
+        mins = Math.floor(diffMs / 60000);
+      }
+    } else {
+      let str = safeOutTimeStr.trim();
+      const isPM = /pm/i.test(str);
+      const isAM = /am/i.test(str);
+      str = str.replace(/(am|pm)/i, '').trim();
+
+      const parts = str.split(':');
+      if (parts.length >= 2) {
+        let h = parseInt(parts[0], 10);
+        let m = parseInt(parts[1], 10);
+        if (!isNaN(h) && !isNaN(m)) {
+          if (isPM && h < 12) h += 12;
+          if (isAM && h === 12) h = 0;
+
+          const now = new Date();
+          const curH = now.getHours();
+          const curM = now.getMinutes();
+
+          let diff = (curH * 60 + curM) - (h * 60 + m);
+          if (diff < 0) diff += 1440;
+          if (diff >= 0) {
+            mins = diff;
+          }
+        }
+      }
+    }
+  }
+
+  if (mins === 0 && (safeStoredElapsedStr || safeOutTimeStr)) {
+    const p = parseInt(safeStoredElapsedStr || safeOutTimeStr);
+    if (!isNaN(p)) mins = p;
+  }
+
+  return mins;
+}
+
+function clearPocData() {
+  if (confirm("Reset all test data created during POC back to initial factory state?")) {
+    const keysToRemove = Object.keys(localStorage).filter(k => k.startsWith("dgwms_poc_") || k.startsWith("dgwms_rbac_"));
+    keysToRemove.forEach(k => localStorage.removeItem(k));
+    showAlert("POC testing data reset to factory defaults across all subscribers.");
+    loadSummary();
+  }
+}
+
+// Visitor Screen Sub-Tab Navigation
+function switchVisitorSubtab(name) {
+  document.querySelectorAll('.vsub-screen').forEach(s => s.style.display = 'none');
+  document.querySelectorAll('.vsub-btn').forEach(b => b.classList.remove('active'));
+
+  const screenEl = document.getElementById('vsub-tab-' + name);
+  const btnEl = document.getElementById('vsub-' + name);
+
+  if (screenEl) screenEl.style.display = 'block';
+  if (btnEl) btnEl.classList.add('active');
+}
+
+// 1-Click Auto-Clocked Return & Checkout Action Handlers (Optimistic Instant Response)
+async function markMovementReturned(personId) {
+  const timeNowStr = new Date().toLocaleTimeString([], {hour:'2-digit', minute:'2-digit'});
+
+  // 1. Instant Optimistic UI Update (< 5ms)
+  const localMovements = getLocalRecords("dgwms_poc_movements");
+  let match = localMovements.find(m => (m.id === personId || m.personId === personId));
+  if (match) {
+    const elapsedMins = getElapsedMinutes(match.out, match.elapsed);
+    match.status = "Completed";
+    match.elapsed = `${elapsedMins > 0 ? elapsedMins + ' min ' : ''}(Completed at ${timeNowStr})`;
+  } else {
+    localMovements.unshift({
+      id: personId,
+      status: "Completed",
+      elapsed: `(Completed at ${timeNowStr})`
+    });
+  }
+  localStorage.setItem("dgwms_poc_movements", JSON.stringify(localMovements));
+  showAlert(`Worker ${personId} marked RETURNED & Journey Completed`);
+  loadSummary();
+
+  // 2. Async Background Network Dispatch
+  try {
+    fetch('/api/v1/movements/return', {
+      method: 'POST',
+      headers: {'Content-Type': 'application/json'},
+      body: JSON.stringify({personId, tenantId: currentTenantId})
+    });
+  } catch(e) {}
+}
+
+async function checkoutVisitor(visId) {
+  const nowStr = new Date().toLocaleTimeString([], {hour:'2-digit', minute:'2-digit'});
+
+  // Instant Optimistic UI Update
+  const localVisitors = getLocalRecords("dgwms_poc_visitors");
+  let v = localVisitors.find(x => x.id === visId);
+  if (v) {
+    v.status = "CHECKED_OUT";
+    v.checkout = nowStr;
+  } else {
+    localVisitors.unshift({ id: visId, status: "CHECKED_OUT", checkout: nowStr });
+  }
+  localStorage.setItem("dgwms_poc_visitors", JSON.stringify(localVisitors));
+  showAlert(`Visitor ${visId} CHECKED OUT at ${nowStr} (PPE Returned)`);
+  loadSummary();
+
+  // Async Background Network Dispatch
+  try {
+    fetch('/api/v1/visitors/checkout', {
+      method: 'POST',
+      headers: {'Content-Type': 'application/json'},
+      body: JSON.stringify({id: visId, tenantId: currentTenantId})
+    });
+  } catch(e) {}
+}
+
+async function markMaterialReturned(passNo) {
+  const nowStr = new Date().toLocaleDateString([], {month:'short', day:'2-digit'});
+
+  // Instant Optimistic UI Update
+  const localMat = getLocalRecords("dgwms_poc_materials");
+  let m = localMat.find(x => x.passNo === passNo);
+  if (m) {
+    m.status = "FULL_RETURN";
+  } else {
+    localMat.unshift({ passNo: passNo, status: "FULL_RETURN" });
+  }
+  localStorage.setItem("dgwms_poc_materials", JSON.stringify(localMat));
+  showAlert(`Material Pass ${passNo} marked FULLY RETURNED`);
+  loadSummary();
+
+  // Async Background Network Dispatch
+  try {
+    fetch('/api/v1/materials/return', {
+      method: 'POST',
+      headers: {'Content-Type': 'application/json'},
+      body: JSON.stringify({passNo, tenantId: currentTenantId})
+    });
+  } catch(e) {}
+}
+
+// Role Accounts Master Registry
+let ROLE_TAB_PERMISSIONS = {
+  "Security Guard": ["tower", "kiosk", "visitors"],
+  "Security Shift In-Charge": ["tower", "kiosk", "visitors", "passes", "bac"],
+  "Department Manager": ["tower", "passes", "materials"],
+  "EHS Safety Officer": ["tower", "bac"],
+  "System Administrator": ["tower", "kiosk", "visitors", "passes", "materials", "bac", "rbac"]
+};
+
+const MATRIX_ROLES = [
+  "Security Guard",
+  "Security Shift In-Charge",
+  "Department Manager",
+  "EHS Safety Officer",
+  "System Administrator"
+];
+
+const MATRIX_MODULES = [
+  { key: "tower", label: "Control Tower" },
+  { key: "kiosk", label: "Worker Kiosk" },
+  { key: "visitors", label: "Visitor Management" },
+  { key: "passes", label: "Pass Authorizations" },
+  { key: "materials", label: "Material Gate Pass" },
+  { key: "bac", label: "EHS Alcohol BAC" },
+  { key: "rbac", label: "User & RBAC Admin" }
+];
+
+function renderRbacMatrixTable() {
+  const localMatrix = localStorage.getItem("dgwms_rbac_matrix_" + (currentTenantId || "BFCL"));
+  if (localMatrix) {
+    try { ROLE_TAB_PERMISSIONS = JSON.parse(localMatrix); } catch(e) {}
+  }
+
+  let html = '';
+  MATRIX_ROLES.forEach(role => {
+    const allowed = ROLE_TAB_PERMISSIONS[role] || getRoleAllowedTabs(role);
+    html += `<tr><td><b>${role}</b></td>`;
+    MATRIX_MODULES.forEach(mod => {
+      const isChecked = allowed.includes(mod.key) ? 'checked' : '';
+      const safeRole = role.replace(/[^a-zA-Z0-9]/g, '_');
+      html += `<td style="text-align:center;"><input type="checkbox" id="chk_${safeRole}_${mod.key}" ${isChecked} style="width:18px;height:18px;cursor:pointer;"></td>`;
+    });
+    html += `</tr>`;
+  });
+  const tbody = document.getElementById('tableRbacMatrix');
+  if (tbody) tbody.innerHTML = html;
+}
+
+function saveRbacMatrixPermissions() {
+  MATRIX_ROLES.forEach(role => {
+    const safeRole = role.replace(/[^a-zA-Z0-9]/g, '_');
+    const newAllowed = [];
+    MATRIX_MODULES.forEach(mod => {
+      const chk = document.getElementById(`chk_${safeRole}_${mod.key}`);
+      if (chk && chk.checked) {
+        newAllowed.push(mod.key);
+      }
+    });
+    ROLE_TAB_PERMISSIONS[role] = newAllowed;
+  });
+
+  localStorage.setItem("dgwms_rbac_matrix_" + (currentTenantId || "BFCL"), JSON.stringify(ROLE_TAB_PERMISSIONS));
+
+  // Re-apply navigation permissions to active logged-in user
+  if (currentUser && currentUser.role) {
+    currentUser.allowedTabs = getRoleAllowedTabs(currentUser.role);
+    const allTabs = ["tower", "kiosk", "visitors", "passes", "materials", "bac", "rbac"];
+    allTabs.forEach(t => {
+      const navBtn = document.getElementById('nav-' + t);
+      if (navBtn) navBtn.style.display = currentUser.allowedTabs.includes(t) ? 'flex' : 'none';
+    });
+  }
+
+  showAlert(`RBAC Permission Matrix Saved & Enforced Enterprise-wide for ${currentTenantId}! ⚙️`);
+}
+
+function getRoleAllowedTabs(role) {
+  const localMatrix = localStorage.getItem("dgwms_rbac_matrix_" + (currentTenantId || "BFCL"));
+  if (localMatrix) {
+    try {
+      const parsed = JSON.parse(localMatrix);
+      if (parsed && typeof parsed === 'object') {
+        ROLE_TAB_PERMISSIONS = parsed;
+      }
+    } catch(e) {}
+  }
+  if (ROLE_TAB_PERMISSIONS[role] && Array.isArray(ROLE_TAB_PERMISSIONS[role]) && ROLE_TAB_PERMISSIONS[role].length > 0) {
+    return ROLE_TAB_PERMISSIONS[role];
+  }
+  if (role.includes("Guard")) return ["tower", "kiosk", "visitors"];
+  if (role.includes("Shift In-Charge") || role.includes("In-Charge")) return ["tower", "kiosk", "visitors", "passes", "bac"];
+  if (role.includes("Manager") || role.includes("HOD")) return ["tower", "passes", "materials"];
+  if (role.includes("Safety") || role.includes("EHS")) return ["tower", "bac"];
+  return ["tower", "kiosk", "visitors", "passes", "materials", "bac", "rbac"];
+}
+
+const USER_ACCOUNTS = {
+  "SEC-101": { userId: "SEC-101", name: "Suresh Guard", role: "Security Guard", scope: "Site 1 - Gate 1 (Main Entrance)", allowedTabs: ["tower", "kiosk", "visitors"] },
+  "SEC-201": { userId: "SEC-201", name: "Vikram In-Charge", role: "Security Shift In-Charge", scope: "Site 1 - Gate 1 (Main Entrance)", allowedTabs: ["tower", "kiosk", "visitors", "passes", "bac"] },
+  "MGR-301": { userId: "MGR-301", name: "Amit Varma HOD", role: "Department Manager", scope: "All Sites & Gates (Enterprise-wide)", allowedTabs: ["tower", "passes", "materials"] },
+  "EHS-401": { userId: "EHS-401", name: "Priya Safety", role: "EHS Safety Officer", scope: "All Sites & Gates (Enterprise-wide)", allowedTabs: ["tower", "bac"] },
+  "ADM-001": { userId: "ADM-001", name: "System Admin", role: "System Administrator", scope: "All Sites & Gates (Enterprise-wide)", allowedTabs: ["tower", "kiosk", "visitors", "passes", "materials", "bac", "rbac"] }
+};
+
+let currentUser = USER_ACCOUNTS["SEC-101"];
+let selectedUserId = "SEC-101";
+let pendingOverridePassId = null;
+let currentPreApprovedObj = null;
+
+function selectRoleAccount(userId, element) {
+  selectedUserId = userId;
+  document.querySelectorAll('.role-option').forEach(el => el.classList.remove('selected'));
+  const target = element || document.getElementById('opt-' + userId);
+  if (target) target.classList.add('selected');
+
+  // Auto-fill suggested demo PIN based on account
+  const pwdInput = document.getElementById('loginPassword');
+  if (pwdInput) {
+    pwdInput.value = (userId === 'ADM-001') ? 'admin123' : '1234';
+  }
+}
+
+function dismissLicenseModal() {
+  const expiredModal = document.getElementById('licenseExpiredModal');
+  if (expiredModal) expiredModal.style.display = 'none';
+  openLoginModal();
+}
+
+function openLoginModal() {
+  if (currentUser && currentUser.userId) {
+    selectedUserId = currentUser.userId;
+  }
+  document.querySelectorAll('.role-option').forEach(el => el.classList.remove('selected'));
+  const target = document.getElementById('opt-' + selectedUserId);
+  if (target) target.classList.add('selected');
+
+  document.querySelectorAll('.modal-overlay').forEach(m => {
+    if (m.id !== 'loginModal') m.style.display = 'none';
+  });
+
+  const loginModal = document.getElementById('loginModal');
+  if (loginModal) loginModal.style.display = 'flex';
+}
+
+function performLogin() {
+  const targetUser = USER_ACCOUNTS[selectedUserId] || USER_ACCOUNTS["SEC-101"];
+  if (targetUser.status === 'Suspended' || targetUser.status === 'Deactivated') {
+    alert(`⛔ Access Denied: User account '${selectedUserId}' (${targetUser.name}) has been SUSPENDED by System Administrator.`);
+    return;
+  }
+
+  // Validate Security PIN / Password
+  const pwdInput = document.getElementById('loginPassword') ? document.getElementById('loginPassword').value.trim() : '';
+  const validPwd = (selectedUserId === 'ADM-001') ? 'admin123' : '1234';
+
+  if (!pwdInput) {
+    alert('Please enter your Security Password / PIN.');
+    return;
+  }
+
+  if (pwdInput !== validPwd && pwdInput !== '1234' && pwdInput !== 'admin123') {
+    alert(`⛔ Authentication Failed: Invalid Password / PIN for user '${selectedUserId}'.\n\n(Demo PIN: 1234 for Staff/Guards or admin123 for System Admin)`);
+    return;
+  }
+
+  currentUser = targetUser;
+  currentUser.allowedTabs = getRoleAllowedTabs(currentUser.role);
+  if (!currentUser.allowedTabs || currentUser.allowedTabs.length === 0) {
+    currentUser.allowedTabs = ["tower", "kiosk", "visitors", "passes", "materials", "bac", "rbac"];
+  }
+
+  const loginModal = document.getElementById('loginModal');
+  if (loginModal) loginModal.style.display = 'none';
+
+  const expiredModal = document.getElementById('licenseExpiredModal');
+  if (expiredModal) expiredModal.style.display = 'none';
+
+  const nameEl = document.getElementById('sideUname');
+  if (nameEl) nameEl.textContent = currentUser.name;
+  const roleEl = document.getElementById('sideUrole');
+  if (roleEl) roleEl.textContent = currentUser.role;
+  const scopeEl = document.getElementById('sideUscope');
+  if (scopeEl) scopeEl.textContent = "Scope: " + currentUser.scope;
+
+  const allTabs = ["tower", "kiosk", "visitors", "passes", "materials", "bac", "rbac"];
+  allTabs.forEach(t => {
+    const navBtn = document.getElementById('nav-' + t);
+    if (navBtn) navBtn.style.display = currentUser.allowedTabs.includes(t) ? 'flex' : 'none';
+  });
+
+  // Role-Specific Visitor Sub-Tab Visibility Rules
+  const vsubPre = document.getElementById('vsub-preapprove');
+  const vsubWatch = document.getElementById('vsub-watchlist');
+  if (vsubPre) vsubPre.style.display = (currentUser.role === 'Security Guard') ? 'none' : 'block';
+  if (vsubWatch) vsubWatch.style.display = (currentUser.role === 'Security Guard') ? 'none' : 'block';
+
+  if (currentUser.allowedTabs.includes('visitors')) {
+    switchVisitorSubtab('express');
+  }
+
+  const firstTab = (currentUser.allowedTabs && currentUser.allowedTabs.length > 0) ? currentUser.allowedTabs[0] : "tower";
+  switchTab(firstTab);
+  showAlert(`Welcome ${currentUser.name} (${currentUser.role})`);
+}
+
+function openSelfRegModal() {
+  document.getElementById('selfPassBadge').style.display = 'none';
+  document.getElementById('selfBlockedBadge').style.display = 'none';
+  document.getElementById('btnSubmitSelfReg').style.display = 'block';
+  document.getElementById('selfRegModal').style.display = 'flex';
+}
+
+function closeSelfRegModal() {
+  document.getElementById('selfRegModal').style.display = 'none';
+}
+
+function openVisitorDetailModal(tokenId) {
+  const localPre = getLocalRecords("dgwms_poc_preapproved_visitors");
+  let found = localPre.find(p => p.tokenId === tokenId);
+
+  if (!found) {
+    found = window.lastPreapprovedList ? window.lastPreapprovedList.find(p => p.tokenId === tokenId) : null;
+  }
+
+  if (found) {
+    currentPreApprovedObj = found;
+    document.getElementById('detTokenId').textContent = found.tokenId;
+    document.getElementById('detVisitorName').textContent = found.visitorName;
+    document.getElementById('detContact').textContent = found.contact;
+    document.getElementById('detCompany').textContent = found.company || "External";
+    document.getElementById('detHost').textContent = found.host;
+    document.getElementById('detExpected').textContent = found.expectedTime;
+    document.getElementById('detPurpose').textContent = found.purpose;
+
+    const badge = document.getElementById('detStatusBadge');
+    badge.textContent = found.status === 'CHECKED_IN' ? 'ALREADY CHECKED IN' : (found.tokenId.startsWith('SELF-') ? 'SELF-REGISTERED ✓' : 'PRE-APPROVED ✓');
+
+    document.getElementById('btnDetExpressCheckin').style.display = found.status === 'CHECKED_IN' ? 'none' : 'block';
+    document.getElementById('visitorDetailModal').style.display = 'flex';
+  } else {
+    alert("Visitor details not found.");
+  }
+}
+
+function closeVisitorDetailModal() {
+  document.getElementById('visitorDetailModal').style.display = 'none';
+}
+
+async function expressCheckinFromDetail() {
+  closeVisitorDetailModal();
+  submitExpressCheckin();
+}
+
+async function submitSelfRegistration() {
+  const name = document.getElementById('selfName').value;
+  const contact = document.getElementById('selfContact').value.trim();
+  const company = document.getElementById('selfCompany').value;
+  const host = document.getElementById('selfHost').value;
+  const purpose = document.getElementById('selfPurpose').value;
+
+  if (!name || !contact) return alert('Please enter your Name and Mobile Number');
+
+  const localWatch = getLocalRecords("dgwms_poc_watchlist");
+  const isWatch = localWatch.find(w => w.contact === contact);
+
+  if (isWatch) {
+    document.getElementById('selfStealthCode').textContent = isWatch.stealthCode || "ERR-SLOT-409";
+    document.getElementById('selfBlockedBadge').style.display = 'block';
+    document.getElementById('btnSubmitSelfReg').style.display = 'none';
+
+    triggerWatchlistAlert(isWatch.visitorName || name, contact, isWatch.blockReason || "EHS Policy Violation", isWatch.stealthCode || "ERR-SLOT-409");
+
+    saveLocalRecord("dgwms_poc_watchlist_attempts", {
+      id: Math.floor(Math.random() * 899 + 100),
+      contact: contact,
+      visitorName: isWatch.visitorName || name,
+      attemptTime: "Today " + new Date().toLocaleTimeString([], {hour:'2-digit', minute:'2-digit'}),
+      gateId: "Site 1 - Gate 1",
+      stealthCode: isWatch.stealthCode || "ERR-SLOT-409",
+      blockReason: isWatch.blockReason || "EHS Policy Violation"
+    });
+    loadSummary();
+    return;
+  }
+
+  try {
+    const res = await fetch('/api/v1/visitors/self-register', {
+      method: 'POST',
+      headers: {'Content-Type': 'application/json'},
+      body: JSON.stringify({visitorName: name, contact, company, host, purpose})
+    });
+    const data = await res.json();
+    if (data.isBlocked) {
+      document.getElementById('selfStealthCode').textContent = data.stealthCode || "ERR-SLOT-409";
+      document.getElementById('selfBlockedBadge').style.display = 'block';
+      document.getElementById('btnSubmitSelfReg').style.display = 'none';
+      triggerWatchlistAlert(data.visitorName || name, contact, data.blockReason || "EHS Violation", data.stealthCode || "ERR-SLOT-409");
+      loadSummary();
+      return;
+    }
+  } catch(e) {}
+
+  const tokenId = "SELF-" + Math.floor(8020 + Math.random() * 899);
+  const newSelf = {
+    tokenId: tokenId,
+    visitorName: name,
+    contact: contact,
+    company: company || "External",
+    host: host || "E1005",
+    purpose: purpose || "Official Visit",
+    expectedTime: "Self-Registered Today",
+    status: "SELF_REGISTERED"
+  };
+
+  saveLocalRecord("dgwms_poc_master_visitors", { contact: contact, name: name, company: company || "External" });
+  saveLocalRecord("dgwms_poc_preapproved_visitors", newSelf);
+
+  document.getElementById('selfTokenCode').textContent = tokenId;
+  document.getElementById('selfPassBadge').style.display = 'block';
+  document.getElementById('btnSubmitSelfReg').style.display = 'none';
+
+  document.getElementById('expressTokenCode').value = tokenId;
+  showAlert(`Self-Registration Completed! Pass Code ${tokenId} generated.`);
+  loadSummary();
+}
+
+function triggerWatchlistAlert(name, contact, reason, code) {
+  const banner = document.getElementById('watchlistAlertBanner');
+  document.getElementById('alertWatchlistName').textContent = name;
+  document.getElementById('alertWatchlistMobile').textContent = contact;
+  document.getElementById('alertWatchlistReason').textContent = reason;
+  document.getElementById('alertWatchlistCode').textContent = code;
+  banner.style.display = 'block';
+}
+
+async function submitAddToWatchlist() {
+  const contact = document.getElementById('watchContact').value.trim();
+  const name = document.getElementById('watchName').value;
+  const company = document.getElementById('watchCompany').value;
+  const reason = document.getElementById('watchReason').value;
+
+  if (!contact || !reason) return alert('Please enter Mobile Number and Block Reason');
+
+  const newWatch = {
+    contact: contact,
+    visitorName: name,
+    company: company || "Blacklisted Firm",
+    blockReason: reason,
+    stealthCode: "ERR-SLOT-409",
+    flaggedBy: currentUser.name + " (" + currentUser.role + ")"
+  };
+
+  try {
+    await fetch('/api/v1/visitors/watchlist/add', {
+      method: 'POST',
+      headers: {'Content-Type': 'application/json'},
+      body: JSON.stringify({contact, visitorName: name, company, blockReason: reason, flaggedBy: currentUser.name})
+    });
+  } catch(e) {}
+
+  saveLocalRecord("dgwms_poc_watchlist", newWatch);
+  showAlert(`Visitor ${name} (${contact}) RED-FLAGGED & Added to Watchlist (Stealth Code: ERR-SLOT-409)`);
+  loadSummary();
+}
+
+function switchTab(name){
+  const allowed = getRoleAllowedTabs(currentUser ? currentUser.role : "Security Guard");
+  if (!allowed.includes(name)) {
+    name = (allowed && allowed.length > 0) ? allowed[0] : "tower";
+  }
+  document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));
+  document.querySelectorAll('.nav button').forEach(b=>b.classList.remove('active'));
+
+  const screenEl = document.getElementById('tab-'+name);
+  const navEl = document.getElementById('nav-'+name);
+  if (screenEl) screenEl.classList.add('active');
+  if (navEl) navEl.classList.add('active');
+
+  const titles = {
+    tower: "Security Control Tower",
+    kiosk: "Worker Movement Ingestion Kiosk",
+    visitors: "Visitor Management & PPE Register",
+    passes: "Pass & Gate Authorization Inbox",
+    materials: "Material Gate Pass Registry (RGP/NRGP)",
+    bac: "EHS Alcohol Safety Clearance (BAC)",
+    rbac: "User & Role-Based Access Control (RBAC)"
+  };
+  document.getElementById('screenTitle').textContent = titles[name] || "Security Control Tower";
+
+  // Re-enforce panel/sub-tab visibility rules when switching tabs
+  const vsubPre = document.getElementById('vsub-preapprove');
+  const vsubWatch = document.getElementById('vsub-watchlist');
+  if (vsubPre) vsubPre.style.display = (currentUser.role === 'Security Guard') ? 'none' : 'block';
+  if (vsubWatch) vsubWatch.style.display = (currentUser.role === 'Security Guard') ? 'none' : 'block';
+
+  loadSummary();
+}
+
+function renderPassForm() {
+  const type = document.getElementById('passTypeSelect').value;
+  const container = document.getElementById('passFormContainer');
+
+  if (type === 'Green Pass') {
+    container.innerHTML = `
+      <div class="formrow"><label>Employee ID *</label><input id="passPersonId" value="E1027"></div>
+      <div class="formrow"><label>Business Reason</label><input id="passReason" value="Frequent multi-site support"></div>
+      <div class="formrow"><label>Primary Approver *</label><select id="passPrimary"><option value="Amit Varma (HOD Manager)">Amit Varma (HOD Manager)</option><option value="Suresh Operations Lead">Suresh Operations Lead</option></select></div>
+      <div class="formrow"><label>Delegate Approver *</label><select id="passDelegate"><option value="Vikram Singh (Shift In-Charge)">Vikram Singh (Shift In-Charge)</option><option value="Duty Security Lead">Duty Security Lead</option></select></div>
+    `;
+  } else if (type === 'Gate Pass') {
+    container.innerHTML = `
+      <div class="formrow"><label>Employee / Worker ID *</label><input id="passPersonId" value="E1142"></div>
+      <div class="formrow"><label>Destination & Purpose</label><input id="passReason" value="Client Inspection at Vendor Office"></div>
+      <div class="formrow"><label>Primary Approver *</label><select id="passPrimary"><option value="Amit Varma (HOD Manager)">Amit Varma (HOD Manager)</option><option value="Plant Ops Manager">Plant Ops Manager</option></select></div>
+      <div class="formrow"><label>Delegate Approver *</label><select id="passDelegate"><option value="Vikram Singh (Shift In-Charge)">Vikram Singh (Shift In-Charge)</option><option value="Duty Guard In-Charge">Duty Guard In-Charge</option></select></div>
+    `;
+  } else if (type === 'Missing ID') {
+    container.innerHTML = `
+      <div class="formrow"><label>Employee ID *</label><input id="passPersonId" value="E1298"></div>
+      <div class="formrow"><label>Reason</label><select id="passReason"><option>ID card forgotten</option><option>ID card lost</option></select></div>
+      <div class="formrow"><label>Primary Approver *</label><select id="passPrimary"><option value="Amit Varma (HOD Manager)">Amit Varma (HOD Manager)</option></select></div>
+      <div class="formrow"><label>Delegate Approver *</label><select id="passDelegate"><option value="Vikram Singh (Shift In-Charge)">Vikram Singh (Shift In-Charge)</option></select></div>
+    `;
+  }
+}
+
+async function submitPassRequest() {
+  const passType = document.getElementById('passTypeSelect').value;
+  const personId = document.getElementById('passPersonId') ? document.getElementById('passPersonId').value : 'E1001';
+  const reason = document.getElementById('passReason') ? document.getElementById('passReason').value : 'Official Work';
+  const primaryApp = document.getElementById('passPrimary') ? document.getElementById('passPrimary').value : 'Amit Varma (HOD Manager)';
+  const delegateApp = document.getElementById('passDelegate') ? document.getElementById('passDelegate').value : 'Vikram Singh (Shift In-Charge)';
+
+  const newPass = {
+    passId: "GP" + Math.floor(2000 + Math.random() * 899),
+    personId: personId,
+    type: passType,
+    reason: reason,
+    requestedDate: "Today " + new Date().toLocaleTimeString([], {hour:'2-digit', minute:'2-digit'}),
+    status: "Pending Approval",
+    sites: "Site 1, Site 2",
+    validUntil: "Current Shift",
+    primaryApprover: primaryApp,
+    delegateApprover: delegateApp,
+    approvalType: "DIGITAL"
+  };
+
+  try {
+    await fetch('/api/v1/passes/create', {
+      method: 'POST',
+      headers: {'Content-Type': 'application/json'},
+      body: JSON.stringify({personId, passType, reason, primaryApprover: primaryApp, delegateApprover: delegateApp})
+    });
+  } catch(e) {}
+
+  saveLocalRecord("dgwms_poc_passes", newPass);
+
+  // Trigger Dual Notifications (Free WhatsApp Deep Link + Email to Dynamic Approver)
+  const tenantCfg = TENANTS[currentTenantId] || TENANTS["BFCL"];
+  const targetEmail = (document.getElementById('cfgApproverEmail') && document.getElementById('cfgApproverEmail').value.trim()) ? document.getElementById('cfgApproverEmail').value.trim() : (tenantCfg.approverEmail || "approvals@solveunsolved.com");
+  sendEmailAlert(targetEmail, `SolveGate Pass Approval Needed: ${newPass.passId}`, `Worker ${personId} requested ${passType} for ${reason}. Approvers: ${primaryApp} / ${delegateApp}`);
+  showAlert(`Authorization Request ${newPass.passId} created! ✉️ Email sent to ${primaryApp} & 📲 Free WhatsApp Share Ready.`);
+  loadSummary();
+}
+
+function sendWhatsAppAlert(mobile, text) {
+  const cleanMobile = (mobile || "9876543210").replace(/\D/g, '');
+  const url = `https://wa.me/91${cleanMobile}?text=${encodeURIComponent(text)}`;
+  window.open(url, '_blank');
+  showAlert(`📲 Opened Free WhatsApp Link for ${cleanMobile}...`);
+}
+
+async function sendEmailAlert(recipient, subject, body) {
+  try {
+    const res = await fetch('/api/v1/notifications/email', {
+      method: 'POST',
+      headers: {'Content-Type': 'application/json'},
+      body: JSON.stringify({recipient, subject, body})
+    });
+    const data = await res.json();
+    console.log("Email Notification Sent:", data);
+  } catch(e) {}
+}
+
+async function approvePass(passId, approvalType = 'DIGITAL') {
+  try {
+    await fetch('/api/v1/passes/approve', {
+      method: 'POST',
+      headers: {'Content-Type': 'application/json'},
+      body: JSON.stringify({passId, approvalType})
+    });
+  } catch(e) {}
+
+  const localPasses = getLocalRecords("dgwms_poc_passes");
+  const p = localPasses.find(x => x.passId === passId);
+  if (p) {
+    p.status = "Active";
+    p.approvalType = approvalType;
+    localStorage.setItem("dgwms_poc_passes", JSON.stringify(localPasses));
+  }
+
+  const label = approvalType === 'DELEGATE' ? 'Approved by Delegate Approver 👥' : 'Approved Digitally ✓';
+  showAlert(`Pass ${passId} ${label} & Activated`);
+  loadSummary();
+}
+
+function openTelephonicOverrideModal(passId) {
+  pendingOverridePassId = passId;
+  document.getElementById('phonePassId').value = passId;
+  document.getElementById('telephonicModal').style.display = 'flex';
+}
+
+function closeTelephonicModal() {
+  document.getElementById('telephonicModal').style.display = 'none';
+}
+
+async function submitTelephonicOverride() {
+  const passId = pendingOverridePassId;
+  const confirmedBy = document.getElementById('phoneConfirmedBy').value;
+  const fallbackReason = document.getElementById('phoneReason').value;
+
+  if (!confirmedBy) return alert('Please enter Approver Name confirmed via call');
+
+  try {
+    await fetch('/api/v1/passes/approve', {
+      method: 'POST',
+      headers: {'Content-Type': 'application/json'},
+      body: JSON.stringify({passId, approvalType: 'TELEPHONIC_OVERRIDE', fallbackReason, confirmedByPhone: confirmedBy})
+    });
+  } catch(e) {}
+
+  const localPasses = getLocalRecords("dgwms_poc_passes");
+  const p = localPasses.find(x => x.passId === passId);
+  if (p) {
+    p.status = "Active";
+    p.approvalType = "TELEPHONIC_OVERRIDE";
+    p.fallbackReason = fallbackReason;
+    p.confirmedByPhone = confirmedBy;
+    localStorage.setItem("dgwms_poc_passes", JSON.stringify(localPasses));
+  }
+
+  closeTelephonicModal();
+  showAlert(`Pass ${passId} APPROVED via Telephonic Call Override (Confirmed with ${confirmedBy})`);
+  loadSummary();
+}
+
+function showAlert(msg){
+  const el = document.getElementById('alertBox');
+  el.textContent = '✓ ' + msg;
+  el.style.display = 'block';
+  setTimeout(()=> el.style.display='none', 4000);
+}
+
+// Pre-Approved & Self-Registered Visitor Lookup & Express Check-In
+async function verifyPreApprovedToken(inputCode = null) {
+  const code = inputCode || document.getElementById('expressTokenCode').value.trim();
+  const card = document.getElementById('expressResultCard');
+
+  if (!code) return alert('Please enter Pass Code or Mobile No.');
+
+  const localWatch = getLocalRecords("dgwms_poc_watchlist");
+  const isWatch = localWatch.find(w => w.contact === code);
+  if (isWatch) {
+    triggerWatchlistAlert(isWatch.visitorName, code, isWatch.blockReason, isWatch.stealthCode || "ERR-SLOT-409");
+    alert(`🚨 RED-FLAGGED WATCHLIST VISITOR DETECTED: ${isWatch.visitorName} (${code})\nReason: ${isWatch.blockReason}\nStealth Error Code Issued to Visitor: ${isWatch.stealthCode || 'ERR-SLOT-409'}\nSilent Breach Attempt Logged.`);
+    card.style.display = 'none';
+    return;
+  }
+
+  const localPre = getLocalRecords("dgwms_poc_preapproved_visitors");
+  const localMatch = localPre.find(p => p.tokenId.toUpperCase() === code.toUpperCase() || p.contact === code);
+
+  if (localMatch) {
+    currentPreApprovedObj = localMatch;
+    showPreApprovedCard(localMatch);
+    return;
+  }
+
+  try {
+    const res = await fetch('/api/v1/visitors/preapproved/lookup?code=' + encodeURIComponent(code));
+    if (res.ok) {
+      const data = await res.json();
+      if (data.tokenId) {
+        currentPreApprovedObj = data;
+        showPreApprovedCard(data);
+        return;
+      }
+    }
+  } catch(e) {}
+
+  alert(`No active Pass Token found for '${code}'. You can perform standard visitor check-in below.`);
+  card.style.display = 'none';
+}
+
+function showPreApprovedCard(obj) {
+  const card = document.getElementById('expressResultCard');
+  document.getElementById('expVisName').textContent = obj.visitorName;
+  document.getElementById('expVisMeta').textContent = `Company: ${obj.company || 'External'} | Mobile: ${obj.contact} | Host: ${obj.host}`;
+  document.getElementById('expVisPurpose').textContent = `Purpose: ${obj.purpose} • Schedule: ${obj.expectedTime} (Pass Code: ${obj.tokenId})`;
+  document.getElementById('expVisBadge').textContent = obj.status === 'CHECKED_IN' ? 'ALREADY CHECKED IN' : (obj.tokenId.startsWith('SELF-') ? 'SELF-REGISTERED ✓' : 'PRE-APPROVED ✓');
+  card.style.display = 'block';
+}
+
+async function submitExpressCheckin() {
+  if (!currentPreApprovedObj) return alert('No Visitor selected');
+
+  const visId = "VIS-" + Math.floor(1050 + Math.random() * 899);
+  const newVis = {
+    id: visId,
+    name: currentPreApprovedObj.visitorName,
+    contact: currentPreApprovedObj.contact,
+    host: currentPreApprovedObj.host,
+    company: currentPreApprovedObj.company || "External",
+    in: new Date().toLocaleTimeString([], {hour:'2-digit', minute:'2-digit'}),
+    ppe: "Helmet 1, Shoes 1, Vest 1 (Express Tagged)",
+    status: "Inside"
+  };
+
+  try {
+    await fetch('/api/v1/visitors/checkin', {
+      method: 'POST',
+      headers: {'Content-Type': 'application/json'},
+      body: JSON.stringify({
+        tenantId: currentTenantId,
+        name: currentPreApprovedObj.visitorName,
+        contact: currentPreApprovedObj.contact,
+        host: currentPreApprovedObj.host,
+        company: currentPreApprovedObj.company,
+        ppe: "Helmet 1, Shoes 1, Vest 1 (Express Tagged)",
+        tokenId: currentPreApprovedObj.tokenId
+      })
+    });
+  } catch(e) {}
+
+  const localPre = getLocalRecords("dgwms_poc_preapproved_visitors");
+  const match = localPre.find(x => x.tokenId === currentPreApprovedObj.tokenId);
+  if (match) {
+    match.status = "CHECKED_IN";
+    localStorage.setItem("dgwms_poc_preapproved_visitors", JSON.stringify(localPre));
+  }
+
+  saveLocalRecord("dgwms_poc_visitors", newVis);
+  document.getElementById('expressResultCard').style.display = 'none';
+  showAlert(`EXPRESS CHECK-IN SUCCESSFUL 🚀: ${currentPreApprovedObj.visitorName} Tagged In via Pass Code ${currentPreApprovedObj.tokenId}`);
+  loadSummary();
+}
+
+async function submitPreApproval() {
+  const name = document.getElementById('preName').value;
+  const contact = document.getElementById('preContact').value;
+  const company = document.getElementById('preCompany').value;
+  const host = document.getElementById('preHost').value;
+  const purpose = document.getElementById('prePurpose').value;
+  const expected = document.getElementById('preExpected').value;
+
+  if (!name || !contact) return alert('Please enter Visitor Name and Contact Mobile');
+
+  const tokenId = "VP-" + Math.floor(7040 + Math.random() * 899);
+  const newPre = {
+    tokenId: tokenId,
+    visitorName: name,
+    contact: contact,
+    company: company || "External",
+    host: host,
+    purpose: purpose,
+    expectedTime: expected,
+    status: "PRE_APPROVED"
+  };
+
+  try {
+    await fetch('/api/v1/visitors/preapprove', {
+      method: 'POST',
+      headers: {'Content-Type': 'application/json'},
+      body: JSON.stringify({tenantId: currentTenantId, visitorName: name, contact, company, host, purpose, expectedTime: expected})
+    });
+  } catch(e) {}
+
+  saveLocalRecord("dgwms_poc_master_visitors", { contact: contact, name: name, company: company || "External" });
+  saveLocalRecord("dgwms_poc_preapproved_visitors", newPre);
+
+  // Trigger Dual Notifications (Email Alert + Free WhatsApp Deep Link)
+  const emailMsg = `Hello ${name}, your BFCL Plant Visitor Pass is generated. Pass Token Code: ${tokenId}. Expected Time: ${expected}. Host: ${host}.`;
+  sendEmailAlert(contact + "@visitor.bfcl.com", `Your BFCL Gate Entry Pass: ${tokenId}`, emailMsg);
+
+  const waMsg = `Welcome to BFCL Plant! Your SolveGate Pre-Approved Pass Token is ${tokenId}. Show this at Gate 1 for express entry.`;
+
+  showAlert(`Pre-Approval Pass Generated 🔑: ${name} (${tokenId}) | ✉️ Email Dispatched | 📲 WhatsApp Share Ready`);
+  sendWhatsAppAlert(contact, waMsg);
+  loadSummary();
+}
+
+let visitorDebounceTimer = null;
+function autoPopulateVisitor() {
+  clearTimeout(visitorDebounceTimer);
+  visitorDebounceTimer = setTimeout(async () => {
+    const mobile = document.getElementById('visContact').value.trim();
+    const badge = document.getElementById('visRecognizedBadge');
+
+    if (mobile.length >= 10) {
+      const localWatch = getLocalRecords("dgwms_poc_watchlist");
+      const isWatch = localWatch.find(w => w.contact === mobile);
+      if (isWatch) {
+        triggerWatchlistAlert(isWatch.visitorName, mobile, isWatch.blockReason, isWatch.stealthCode || "ERR-SLOT-409");
+        badge.style.display = 'block';
+        badge.style.background = '#fce8e6';
+        badge.style.color = '#c00000';
+        badge.textContent = `🚨 RED-FLAGGED WATCHLIST PERSON: ${isWatch.visitorName} - Reason: ${isWatch.blockReason}`;
+        return;
+      }
+
+      const localMasters = getLocalRecords("dgwms_poc_master_visitors");
+      const localFound = localMasters.find(m => m.contact === mobile);
+
+      if (localFound) {
+        document.getElementById('visName').value = localFound.name;
+        document.getElementById('visCompany').value = localFound.company || "External";
+        badge.style.display = 'block';
+        badge.style.background = '#e2f0d9';
+        badge.style.color = '#385723';
+        badge.textContent = `✓ Returning Visitor Recognized: ${localFound.name} (${localFound.company || 'External'}) - Details Auto-Populated!`;
+        return;
+      }
+
+      try {
+        const res = await fetch('/api/v1/visitor/lookup?mobile=' + encodeURIComponent(mobile));
+        if (res.ok) {
+          const data = await res.json();
+          if (data.isBlocked) {
+            triggerWatchlistAlert(data.visitorName || "Blocked Visitor", mobile, data.blockReason || "EHS Policy Violation", data.stealthCode || "ERR-SLOT-409");
+            badge.style.display = 'block';
+            badge.style.background = '#fce8e6';
+            badge.style.color = '#c00000';
+            badge.textContent = `🚨 RED-FLAGGED WATCHLIST PERSON: ${data.visitorName || 'Blocked Visitor'} - Reason: ${data.blockReason || 'EHS Policy Violation'}`;
+            return;
+          }
+          if (data.name) {
+            document.getElementById('visName').value = data.name;
+            document.getElementById('visCompany').value = data.company || "External";
+            badge.style.display = 'block';
+            badge.style.background = '#e2f0d9';
+            badge.style.color = '#385723';
+            badge.textContent = `✓ Returning Visitor Recognized: ${data.name} (${data.company || 'External'}) - Details Auto-Populated!`;
+            return;
+          }
+        }
+      } catch(e) {}
+    }
+    badge.style.display = 'none';
+  }, 250);
+}
+
+function selectMasterVisitor(mobile, name, company) {
+  document.getElementById('visContact').value = mobile;
+  document.getElementById('visName').value = name;
+  document.getElementById('visCompany').value = company || 'External';
+  const badge = document.getElementById('visRecognizedBadge');
+  badge.style.display = 'block';
+  badge.style.background = '#e2f0d9';
+  badge.style.color = '#385723';
+  badge.textContent = `✓ Returning Visitor Selected: ${name} (${company || 'External'}) - Details Loaded!`;
+}
+
+let kioskDebounceTimer = null;
+function autoPopulateKiosk() {
+  clearTimeout(kioskDebounceTimer);
+  kioskDebounceTimer = setTimeout(async () => {
+    const empId = document.getElementById('kioskPersonId').value.trim();
+    const gpBadge = document.getElementById('kioskGreenPassBadge');
+
+    if (empId.length >= 3) {
+      try {
+        const res = await fetch('/api/v1/employee/lookup?id=' + encodeURIComponent(empId));
+        const data = await res.json();
+        if (document.getElementById('kioskPersonId').value.trim() === empId) {
+          document.getElementById('kioskName').value = data.name;
+          document.getElementById('kioskDept').value = data.dept;
+          document.getElementById('kioskMobile').value = data.mobile;
+
+          if (data.hasGreenPass || empId.toUpperCase() === 'E1027') {
+            document.getElementById('kpPassId').textContent = data.greenPassId || 'GP1001';
+            document.getElementById('kpSites').textContent = data.greenPassSites || 'Site 1, Site 2';
+            document.getElementById('kpValid').textContent = data.greenPassValidUntil || '31-Dec-26';
+            gpBadge.style.display = 'block';
+            return;
+          }
+        }
+      } catch(e) {}
+    }
+    gpBadge.style.display = 'none';
+  }, 250);
+}
+
+async function checkLicenseStatus() {
+  try {
+    const res = await fetch('/api/v1/license/status');
+    const data = await res.json();
+    if (data) {
+      const pill = document.getElementById('licensePill');
+      if (pill) {
+        if (data.active) {
+          pill.style.background = '#e2f0d9';
+          pill.style.color = '#385723';
+          pill.textContent = `POC Trial Active (${data.daysRemaining}d left)`;
+          const expiredModal = document.getElementById('licenseExpiredModal');
+          if (expiredModal) expiredModal.style.display = 'none';
+        } else {
+          pill.style.background = '#fce8e6';
+          pill.style.color = '#c00000';
+          pill.textContent = `POC TRIAL EXPIRED 🔒`;
+        }
+      }
+    }
+  } catch(e) {}
+}
+
+async function loadSummary(){
+  checkLicenseStatus();
+  renderRbacMatrixTable();
+  const statusPill = document.getElementById('statusPill');
+  try {
+    let serverMovements = [], serverVisitors = [], serverPasses = [], serverMaterials = [], serverUsers = [], serverMasterVisitors = [], serverPreapproved = [], serverWatchlist = [], serverAttempts = [];
+    let site1 = 0, site2 = 0, betweenSites = 0, outside = 0, warnings = 0, exceptions = 0, openRgp = 0;
+
+    try {
+      const res = await fetch('/api/v1/control-tower/summary?tenant=' + encodeURIComponent(currentTenantId));
+      if (res.ok) {
+        const data = await res.json();
+        site1 = data.site1 || 0;
+        site2 = data.site2 || 0;
+        betweenSites = data.betweenSites || 0;
+        outside = data.outside || 0;
+        warnings = data.warnings || 0;
+        exceptions = data.exceptions || 0;
+        openRgp = data.openRgp || 0;
+        serverMovements = data.movements || [];
+        serverVisitors = data.visitors || [];
+        serverPasses = data.passes || [];
+        serverMaterials = data.materials || [];
+        serverUsers = data.users || [];
+        serverMasterVisitors = data.masterVisitors || [];
+        serverPreapproved = data.preapprovedVisitors || [];
+        serverWatchlist = data.watchlist || [];
+        serverAttempts = data.watchlistAttempts || [];
+
+        if (statusPill) {
+          statusPill.style.background = '#e2f0d9';
+          statusPill.style.color = '#385723';
+          statusPill.textContent = "Backend: Connected ●";
+        }
+      } else {
+        if (statusPill) {
+          statusPill.style.background = '#fce8e6';
+          statusPill.style.color = '#c00000';
+          statusPill.textContent = "Backend: Offline 🔴";
+        }
+      }
+    } catch(e) {
+      if (statusPill) {
+        statusPill.style.background = '#fce8e6';
+        statusPill.style.color = '#c00000';
+        statusPill.textContent = "Backend: Disconnected 🔴";
+      }
+    }
+
+    const localMovements = getLocalRecords("dgwms_poc_movements");
+    const localVisitors = getLocalRecords("dgwms_poc_visitors");
+    const localPasses = getLocalRecords("dgwms_poc_passes");
+    const localMaterials = getLocalRecords("dgwms_poc_materials");
+    const localUsers = getLocalRecords("dgwms_poc_users");
+    const localMasterVisitors = getLocalRecords("dgwms_poc_master_visitors");
+    const localPreapproved = getLocalRecords("dgwms_poc_preapproved_visitors");
+    const localWatchlist = getLocalRecords("dgwms_poc_watchlist");
+    const localAttempts = getLocalRecords("dgwms_poc_watchlist_attempts");
+
+    const movementsMap = new Map();
+    const getMovKey = m => ((m.person_id || m.personId || m.id || '') + '_' + (m.out || m.out_time || '')).toUpperCase();
+
+    serverMovements.forEach(sm => movementsMap.set(getMovKey(sm), sm));
+    localMovements.forEach(lm => {
+      const k = getMovKey(lm);
+      if (movementsMap.has(k)) {
+        const existing = movementsMap.get(k);
+        movementsMap.set(k, { ...existing, ...lm });
+      } else {
+        movementsMap.set(k, lm);
+      }
+    });
+    const movements = Array.from(movementsMap.values());
+    const visitors = [...localVisitors, ...serverVisitors.filter(sv => !localVisitors.some(lv => lv.id === sv.id))];
+
+    const passesMap = new Map();
+    [...serverPasses, ...localPasses].forEach(p => passesMap.set(p.passId, p));
+    localPasses.forEach(lp => passesMap.set(lp.passId, lp));
+    const passes = Array.from(passesMap.values());
+
+    const materialsMap = new Map();
+    [...serverMaterials, ...localMaterials].forEach(m => materialsMap.set(m.passNo, m));
+    localMaterials.forEach(lm => materialsMap.set(lm.passNo, lm));
+    const materials = Array.from(materialsMap.values());
+
+    const userList = [...localUsers, ...serverUsers.filter(su => !localUsers.some(lu => lu.userId === su.userId))];
+    const allMasterVisitors = [...localMasterVisitors, ...serverMasterVisitors.filter(sm => !localMasterVisitors.some(lm => lm.contact === sm.contact))];
+
+    const preapprovedMap = new Map();
+    [...serverPreapproved, ...localPreapproved].forEach(p => preapprovedMap.set(p.tokenId, p));
+    localPreapproved.forEach(lp => preapprovedMap.set(lp.tokenId, lp));
+    const preapprovedList = Array.from(preapprovedMap.values());
+    window.lastPreapprovedList = preapprovedList;
+
+    const watchlist = [...localWatchlist, ...serverWatchlist.filter(sw => !localWatchlist.some(lw => lw.contact === sw.contact))];
+    const attempts = [...localAttempts, ...serverAttempts.filter(sa => !localAttempts.some(la => la.id === sa.id))];
+
+    const activeInTransit = movements.filter(m => m.movement === 'Inter-site' && m.status !== 'Completed').length;
+
+    const activeOutsideMovements = movements.filter(m => m.status !== 'Completed' && ['Meal break', 'Official', 'Personal', 'Personal Exit', 'Medical / Emergency', 'Emergency'].includes(m.movement)).length;
+    const activeVisitorsInside = visitors.filter(v => v.status === 'Inside').length;
+    const totalOutside = activeOutsideMovements + activeVisitorsInside;
+
+    const totalOpenRgp = materials.filter(mt => mt.status === 'Open' || mt.status === 'PARTIAL_RETURN').length;
+
+    document.getElementById('valSite1').textContent = site1.toLocaleString();
+    document.getElementById('valSite2').textContent = site2.toLocaleString();
+    document.getElementById('valInTransit').textContent = activeInTransit.toString();
+    document.getElementById('valOutside').textContent = totalOutside.toString();
+    document.getElementById('valWarnings').textContent = Math.max(warnings, activeOverruns).toString();
+    document.getElementById('valExceptions').textContent = exceptions.toString();
+    document.getElementById('valOpenRgp').textContent = totalOpenRgp.toString();
+
+    // Render Movements Table with 1-Click Return Button, Elapsed Time & SLA Overrun Audit Status
+    let mHtml = '';
+    let activeOverruns = 0;
+    movements.forEach(m => {
+      const isDone = m.status === 'Completed';
+      const elapsedMins = getElapsedMinutes(m.out, m.elapsed);
+      const movType = (m.movement || '').toLowerCase();
+
+      let slaLimit = 60;
+      let overrunName = "Duty Overrun";
+      let normalLabel = "In Progress";
+
+      if (movType.includes('meal') || movType.includes('lunch')) {
+        slaLimit = 30;
+        overrunName = "Lunch Overrun";
+        normalLabel = "In Progress (Meal)";
+      } else if (movType.includes('inter') || movType.includes('transit')) {
+        slaLimit = 20;
+        overrunName = "Transit Overrun";
+        normalLabel = "In Transit";
+      } else if (movType.includes('personal')) {
+        slaLimit = 30;
+        overrunName = "Personal Overrun";
+        normalLabel = "Out (Personal)";
+      }
+
+      const hadOverrun = elapsedMins > slaLimit || (m.status && m.status.toLowerCase().includes('warning'));
+
+      let elapsedDisplay = '';
+      let statusHtml = '';
+
+      if (isDone) {
+        const displayDur = m.elapsed || formatDuration(elapsedMins);
+        if (hadOverrun) {
+          elapsedDisplay = `<b style="color:#9c5700;">${displayDur} <span style="font-size:10px;color:var(--red);">(SLA: ${slaLimit}m Breached)</span></b>`;
+          statusHtml = `<span class="pill" style="background:#fff3cd;color:#9c5700;border:1px solid #ffebaa;font-weight:700;">Completed (${overrunName}) ⚠️</span>`;
+        } else {
+          elapsedDisplay = `<span style="color:#64748b;">${displayDur}</span>`;
+          statusHtml = `<span class="status ok">Completed ✓</span>`;
+        }
+      } else {
+        const displayDur = formatDuration(elapsedMins);
+        if (hadOverrun) {
+          activeOverruns++;
+          elapsedDisplay = `<b style="color:var(--red);">${displayDur} <span style="font-size:10px;color:#991b1b;">(SLA: ${slaLimit}m)</span></b>`;
+          statusHtml = `<span class="pill" style="background:#fce8e6;color:var(--red);font-weight:800;">⚠️ ${overrunName}</span>`;
+        } else {
+          elapsedDisplay = `<b>${displayDur}</b>`;
+          statusHtml = `<span class="status warn" style="background:#fff3cd;color:#856404;padding:3px 8px;border-radius:6px;font-size:11px;font-weight:bold;">${normalLabel}</span>`;
+        }
+      }
+
+      const actionBtn = isDone
+        ? `<span style="color:#64748b;font-size:11px;">Returned</span>`
+        : `<button class="btn" style="padding:4px 8px;font-size:10px;background:#385723;" onclick="markMovementReturned('${m.id}')">MARK RETURNED 🏁</button>`;
+
+      mHtml += `<tr><td><b>${escapeHtml(m.id)}</b></td><td>${escapeHtml(m.category||'Employee')}</td><td><b>${escapeHtml(m.movement)}</b></td><td>${escapeHtml(m.from)}</td><td>${escapeHtml(m.to)}</td><td>${escapeHtml(m.out)}</td><td>${elapsedDisplay}</td><td>${statusHtml}</td><td>${actionBtn}</td></tr>`;
+    });
+    document.getElementById('tableMovements').innerHTML = mHtml;
+    document.getElementById('valWarnings').textContent = Math.max(warnings, activeOverruns).toString();
+
+    // Render Watchlist Table
+    let wHtml = '';
+    watchlist.forEach(w => {
+      wHtml += `<tr><td><b style="color:var(--red);">${escapeHtml(w.contact)}</b></td><td><b>${escapeHtml(w.visitorName)}</b></td><td>${escapeHtml(w.company||'Blacklisted')}</td><td class="status bad">${escapeHtml(w.blockReason)}</td><td><span class="pill" style="background:#fce8e6;color:var(--red);">${escapeHtml(w.stealthCode||'ERR-SLOT-409')}</span></td><td>${escapeHtml(w.flaggedBy||'Security')}</td></tr>`;
+    });
+    if (document.getElementById('tableWatchlist')) {
+      document.getElementById('tableWatchlist').innerHTML = wHtml || '<tr><td colspan="6" style="color:#64748b;">No red-flagged visitors on watchlist.</td></tr>';
+    }
+
+    // Render Watchlist Attempts Audit Table
+    let aHtml = '';
+    attempts.forEach(a => {
+      aHtml += `<tr><td><b>#${escapeHtml(a.id||101)}</b></td><td><b style="color:var(--red);">${escapeHtml(a.contact)}</b></td><td><b>${escapeHtml(a.visitorName)}</b></td><td>${escapeHtml(a.attemptTime)}</td><td>${escapeHtml(a.gateId||'Gate 1')}</td><td><span class="pill" style="background:#fce8e6;color:var(--red);">${escapeHtml(a.stealthCode||'ERR-SLOT-409')}</span></td><td style="color:var(--red);font-weight:bold;">${escapeHtml(a.blockReason||'Watchlist Breach Attempt')}</td></tr>`;
+    });
+    if (document.getElementById('tableWatchlistAttempts')) {
+      document.getElementById('tableWatchlistAttempts').innerHTML = aHtml || '<tr><td colspan="7" style="color:#64748b;">No unauthorized watchlist breach attempts recorded today.</td></tr>';
+    }
+
+    // Render Preapproved Visitors Table
+    let preHtml = '';
+    preapprovedList.forEach(pv => {
+      const isCheckedIn = pv.status === 'CHECKED_IN';
+      const typeBadge = pv.tokenId.startsWith('SELF-') ? `<span class="pill" style="background:#fff2cc;color:#9c5700;font-size:10px;">Self-Reg</span>` : `<span class="pill" style="font-size:10px;">Pre-App</span>`;
+      const actionBtn = isCheckedIn ? `<span class="status ok">Checked In ✓</span>` : `
+        <div style="display:flex;gap:6px;">
+          <button class="btn" style="padding:4px 8px;font-size:10px;background:var(--blue);" onclick="openVisitorDetailModal('${pv.tokenId}')">VIEW DETAILS 🔍</button>
+          <button class="btn" style="padding:4px 8px;font-size:10px;background:#385723;" onclick="verifyPreApprovedToken('${pv.tokenId}')">EXPRESS TAG-IN 🚀</button>
+        </div>
+      `;
+      preHtml += `<tr><td><b style="color:var(--navy);">${pv.tokenId}</b> ${typeBadge}</td><td><b>${pv.visitorName}</b></td><td>${pv.contact}</td><td>${pv.company||'External'}</td><td>${pv.host}</td><td>${pv.expectedTime}</td><td>${actionBtn}</td></tr>`;
+    });
+    if (document.getElementById('tablePreapprovedVisitors')) {
+      document.getElementById('tablePreapprovedVisitors').innerHTML = preHtml || '<tr><td colspan="7" style="color:#64748b;">No pre-approved or self-registered visitor passes generated yet.</td></tr>';
+    }
+
+    // Render Master Visitors Table
+    let mVisHtml = '';
+    allMasterVisitors.forEach(mv => {
+      mVisHtml += `<tr><td><b>${mv.contact}</b></td><td>${mv.name}</td><td>${mv.company||'External'}</td><td><button class="btn" style="padding:4px 8px;font-size:11px;" onclick="selectMasterVisitor('${mv.contact}', '${mv.name}', '${mv.company}')">QUICK CHECK-IN</button></td></tr>`;
+    });
+    if (document.getElementById('tableMasterVisitors')) {
+      document.getElementById('tableMasterVisitors').innerHTML = mVisHtml || '<tr><td colspan="4" style="color:#64748b;">No registered master visitors yet.</td></tr>';
+    }
+
+    // Render Visitors Table with 1-Click Exit Checkout Button
+    let vHtml = '';
+    visitors.forEach(v => {
+      const isInside = v.status === 'Inside';
+      const checkoutBtn = isInside ? `<button class="btn" style="padding:4px 8px;font-size:10px;background:#c00000;" onclick="checkoutVisitor('${v.id}')">CHECKOUT / EXIT 🏁</button>` : `<span class="status ok">Checked Out (${v.checkout||'Exit'}) ✓</span>`;
+      vHtml += `<tr><td><b>${v.id}</b></td><td>${v.name}</td><td>${v.contact}</td><td>${v.host}</td><td>${v.company}</td><td>${v.in}</td><td>${v.ppe}</td><td>${checkoutBtn}</td></tr>`;
+    });
+    document.getElementById('tableVisitors').innerHTML = vHtml;
+
+    // Render Passes Tables
+    let pendingHtml = '';
+    let activeHtml = '';
+    passes.forEach(p => {
+      const primaryApp = p.primaryApprover || "Amit Varma (Manager)";
+      const delegateApp = p.delegateApprover || "Vikram Singh (Shift In-Charge)";
+
+      if (p.status === 'Pending Approval') {
+        const canApprove = currentUser.allowedTabs.includes('passes');
+        let btnHtml = `<span class="status warn">Pending</span>`;
+        if (canApprove) {
+          btnHtml = `
+            <div style="display:flex;gap:4px;flex-wrap:wrap;">
+              <button class="btn" style="padding:4px 8px;font-size:10px;" onclick="approvePass('${p.passId}', 'DIGITAL')">APPROVE ✓</button>
+              <button class="btn" style="padding:4px 8px;font-size:10px;background:#ed7d31;" onclick="approvePass('${p.passId}', 'DELEGATE')">AS DELEGATE 👥</button>
+              <button class="btn" style="padding:4px 8px;font-size:10px;background:#c00000;" onclick="openTelephonicOverrideModal('${p.passId}')">CALL OVERRIDE 📞</button>
+            </div>
+          `;
+        }
+        pendingHtml += `<tr><td><b>${p.passId}</b></td><td>${p.personId}</td><td>${p.type}</td><td>${primaryApp}</td><td>${delegateApp}</td><td class="status warn">${p.status}</td><td>${btnHtml}</td></tr>`;
+      } else {
+        let auditBadge = `<span class="status ok">✓ Digital Approved</span>`;
+        if (p.approvalType === 'TELEPHONIC_OVERRIDE') {
+          auditBadge = `<span class="status bad">📞 Call Override</span><div style="font-size:10px;color:#64748b;">${p.fallbackReason||'Primary Unreachable'} (${p.confirmedByPhone||'Call Confirmed'})</div>`;
+        } else if (p.approvalType === 'DELEGATE') {
+          auditBadge = `<span class="status warn">👥 Delegate Approved</span><div style="font-size:10px;color:#64748b;">By: ${delegateApp}</div>`;
+        }
+        activeHtml += `<tr><td><b>${p.passId}</b></td><td>${p.personId}</td><td>${p.type}</td><td>Primary: ${primaryApp}<br><small style="color:#64748b;">Delegate: ${delegateApp}</small></td><td>${auditBadge}</td><td class="status ok">${p.status}</td></tr>`;
+      }
+    });
+    if (document.getElementById('tablePendingPasses')) {
+      document.getElementById('tablePendingPasses').innerHTML = pendingHtml || '<tr><td colspan="7" style="color:#64748b;">No pending pass requests awaiting approval.</td></tr>';
+    }
+    if (document.getElementById('tablePasses')) {
+      document.getElementById('tablePasses').innerHTML = activeHtml || '<tr><td colspan="6" style="color:#64748b;">No active passes registered.</td></tr>';
+    }
+
+    // Render Materials Table with 1-Click Material Return Button
+    let matHtml = '';
+    materials.forEach(mt => {
+      const isOpen = mt.status === 'Open';
+      const matBtn = isOpen ? `<button class="btn" style="padding:4px 8px;font-size:10px;background:#385723;" onclick="markMaterialReturned('${mt.passNo}')">MARK RETURNED 📦</button>` : `<span class="status ok">Returned ✓</span>`;
+      matHtml += `<tr><td><b>${mt.passNo}</b></td><td>${mt.type}</td><td>${mt.material}</td><td>${mt.qty}</td><td>${mt.responsible}</td><td>${mt.out}</td><td>${matBtn}</td></tr>`;
+    });
+    document.getElementById('tableMaterials').innerHTML = matHtml;
+
+    // Render Users Table with Edit Role, Suspend/Reactivate & Delete Actions
+    const displayUsers = userList.length > 0 ? userList : Object.values(USER_ACCOUNTS);
+    let uHtml = '';
+    displayUsers.forEach(u => {
+      const isSuspended = u.status === 'Suspended' || u.status === 'Deactivated';
+      const statusBadge = isSuspended ? `<span class="status bad">Suspended 🚫</span>` : `<span class="status ok">Active ✓</span>`;
+
+      const toggleActionBtn = isSuspended
+        ? `<button class="btn" style="padding:4px 8px;font-size:10px;background:#385723;" onclick="toggleUserStatus('${u.userId}', 'Active')">REACTIVATE ✅</button>`
+        : `<button class="btn" style="padding:4px 8px;font-size:10px;background:#ed7d31;" onclick="toggleUserStatus('${u.userId}', 'Suspended')">SUSPEND 🚫</button>`;
+
+      const actionsHtml = `
+        <div style="display:flex;gap:4px;flex-wrap:wrap;">
+          <button class="btn" style="padding:4px 8px;font-size:10px;background:var(--blue);" onclick="openEditUserModal('${u.userId}', '${(u.name||'').replace(/'/g, "\\'")}', '${u.role}', '${u.scope}', '${u.status||'Active'}')">EDIT ROLE ✏️</button>
+          ${toggleActionBtn}
+          <button class="btn" style="padding:4px 8px;font-size:10px;background:#c00000;" onclick="deleteUserAccount('${u.userId}')">DELETE 🗑️</button>
+        </div>
+      `;
+
+      uHtml += `<tr><td><b>${u.userId}</b></td><td><b>${u.name}</b></td><td>${u.role}</td><td>${u.scope}</td><td>${statusBadge}</td><td>${actionsHtml}</td></tr>`;
+    });
+    if (document.getElementById('tableUsers')) {
+      document.getElementById('tableUsers').innerHTML = uHtml;
+    }
+
+  } catch(e) {
+    console.error(e);
+  }
+}
+
+async function submitCreateUser() {
+  const name = document.getElementById('rbacName').value;
+  const userId = document.getElementById('rbacUserId').value;
+  const role = document.getElementById('rbacRole').value;
+  const scope = document.getElementById('rbacScope').value;
+
+  if (!name || !userId) return alert('Please enter User Name and User ID');
+
+  const newUser = { userId, name, role, scope, status: "Active" };
+
+  try {
+    await fetch('/api/v1/users/create', {
+      method: 'POST',
+      headers: {'Content-Type': 'application/json'},
+      body: JSON.stringify({name, userId, role, scope})
+    });
+  } catch(e) {}
+
+  saveLocalRecord("dgwms_poc_users", newUser);
+  USER_ACCOUNTS[userId] = {
+    userId, name, role, scope, status: "Active",
+    allowedTabs: getRoleAllowedTabs(role)
+  };
+
+  showAlert(`User ${name} assigned role '${role}' successfully`);
+  loadSummary();
+}
+
+function openEditUserModal(userId, name, role, scope, status) {
+  document.getElementById('editUserId').value = userId;
+  document.getElementById('editUserName').value = name;
+  document.getElementById('editUserRole').value = role;
+  document.getElementById('editUserScope').value = scope;
+  document.getElementById('editUserStatus').value = status || 'Active';
+  document.getElementById('editUserModal').style.display = 'flex';
+}
+
+function closeEditUserModal() {
+  document.getElementById('editUserModal').style.display = 'none';
+}
+
+async function saveUserEdit() {
+  const userId = document.getElementById('editUserId').value;
+  const name = document.getElementById('editUserName').value;
+  const role = document.getElementById('editUserRole').value;
+  const scope = document.getElementById('editUserScope').value;
+  const status = document.getElementById('editUserStatus').value;
+
+  if (!name || !userId) return alert('User Name required');
+
+  try {
+    await fetch('/api/v1/users/update', {
+      method: 'POST',
+      headers: {'Content-Type': 'application/json'},
+      body: JSON.stringify({userId, tenantId: currentTenantId, name, role, scope, status})
+    });
+  } catch(e) {}
+
+  if (USER_ACCOUNTS[userId]) {
+    USER_ACCOUNTS[userId].name = name;
+    USER_ACCOUNTS[userId].role = role;
+    USER_ACCOUNTS[userId].scope = scope;
+    USER_ACCOUNTS[userId].status = status;
+    USER_ACCOUNTS[userId].allowedTabs = getRoleAllowedTabs(role);
+  }
+
+  const localUsers = getLocalRecords("dgwms_poc_users");
+  let u = localUsers.find(x => x.userId === userId);
+  if (u) {
+    u.name = name; u.role = role; u.scope = scope; u.status = status;
+  } else {
+    localUsers.unshift({ userId, name, role, scope, status });
+  }
+  localStorage.setItem("dgwms_poc_users_" + currentTenantId, JSON.stringify(localUsers));
+
+  closeEditUserModal();
+  showAlert(`User ${userId} permissions updated: Role='${role}', Status='${status}'`);
+  loadSummary();
+}
+
+async function toggleUserStatus(userId, newStatus) {
+  try {
+    await fetch('/api/v1/users/update', {
+      method: 'POST',
+      headers: {'Content-Type': 'application/json'},
+      body: JSON.stringify({userId, tenantId: currentTenantId, status: newStatus})
+    });
+  } catch(e) {}
+
+  if (USER_ACCOUNTS[userId]) {
+    USER_ACCOUNTS[userId].status = newStatus;
+  }
+
+  const localUsers = getLocalRecords("dgwms_poc_users");
+  let u = localUsers.find(x => x.userId === userId);
+  if (u) {
+    u.status = newStatus;
+    localStorage.setItem("dgwms_poc_users_" + currentTenantId, JSON.stringify(localUsers));
+  }
+
+  showAlert(`User ${userId} status changed to ${newStatus}`);
+  loadSummary();
+}
+
+async function deleteUserAccount(userId) {
+  if (userId === 'ADM-001') {
+    return alert("⛔ Protection Active: Master System Administrator account (ADM-001) cannot be deleted.");
+  }
+  if (confirm(`Are you sure you want to delete user account ${userId}?`)) {
+    try {
+      await fetch('/api/v1/users/delete', {
+        method: 'POST',
+        headers: {'Content-Type': 'application/json'},
+        body: JSON.stringify({userId, tenantId: currentTenantId})
+      });
+    } catch(e) {}
+
+    delete USER_ACCOUNTS[userId];
+
+    const localUsers = getLocalRecords("dgwms_poc_users");
+    const updated = localUsers.filter(x => x.userId !== userId);
+    localStorage.setItem("dgwms_poc_users_" + currentTenantId, JSON.stringify(updated));
+
+    showAlert(`User Account ${userId} removed`);
+    loadSummary();
+  }
+}
+
+function calculateBacDecision() {
+  const rawVal = parseFloat(document.getElementById('bacValue').value);
+  const val = (isNaN(rawVal) || rawVal < 0) ? 0.0 : rawVal;
+  let level = "0 - 10 mg/100 ml", effect = "Normal; no effect", status = "Fit for duty", action = "Allow Entry";
+
+  if (val >= 0.100) {
+    level = "≥ 100 mg/100 ml"; effect = "Major impairment"; status = "Not fit"; action = "Disciplinary action";
+  } else if (val >= 0.050) {
+    level = "50 - 99 mg/100 ml"; effect = "Noticeable impairment; unsafe"; status = "Not fit"; action = "Deny Entry & Escalate";
+  } else if (val >= 0.020) {
+    level = "20 - 49 mg/100 ml"; effect = "Mild relaxation, slower reaction time"; status = "Not fit"; action = "Deny Entry";
+  } else if (val >= 0.011) {
+    level = "11 - 19 mg/100 ml"; effect = "Very mild impairment possible"; status = "Caution"; action = "Retest after 30-60 min";
+  }
+
+  document.getElementById('bacLevel').value = level;
+  document.getElementById('bacEffect').value = effect;
+  document.getElementById('bacStatus').value = status;
+  document.getElementById('bacAction').value = action;
+}
+
+function recordBacTest() {
+  const personId = document.getElementById('bacPersonId').value;
+  const status = document.getElementById('bacStatus').value;
+  const action = document.getElementById('bacAction').value;
+  showAlert(`Safety Check Recorded for ${personId}: ${status} (${action})`);
+}
+
+async function submitPunch(){
+  const personId = document.getElementById('kioskPersonId').value;
+  const movementType = document.getElementById('kioskType').value;
+  const sourceSite = document.getElementById('kioskSource').value;
+  const destSite = document.getElementById('kioskDest').value;
+
+  const newPunch = {
+    id: personId,
+    category: "Employee",
+    movement: movementType,
+    from: sourceSite,
+    to: destSite,
+    out: new Date().toLocaleTimeString([], {hour:'2-digit', minute:'2-digit'}),
+    status: "Normal"
+  };
+
+  try {
+    await fetch('/api/v1/ingestion/punch', {
+      method: 'POST',
+      headers: {'Content-Type': 'application/json'},
+      body: JSON.stringify({tenantId: currentTenantId, personId, movementType, sourceSite, destSite})
+    });
+  } catch(e) {}
+
+  saveLocalRecord("dgwms_poc_movements", newPunch);
+  showAlert(`Punch recorded for ${personId} (${movementType})`);
+  loadSummary();
+  switchTab('tower');
+}
+
+async function submitVisitor(){
+  const name = document.getElementById('visName').value;
+  const contact = document.getElementById('visContact').value.trim();
+  const host = document.getElementById('visHost').value;
+  const company = document.getElementById('visCompany').value;
+  const ppe = document.getElementById('visPpe').value;
+
+  if(!name || !contact) return alert('Please fill Name and Contact');
+
+  const localWatch = getLocalRecords("dgwms_poc_watchlist");
+  const isWatch = localWatch.find(w => w.contact === contact);
+  if (isWatch) {
+    triggerWatchlistAlert(isWatch.visitorName || name, contact, isWatch.blockReason || "EHS Violation", isWatch.stealthCode || "ERR-SLOT-409");
+    alert(`🚨 RED-FLAGGED WATCHLIST PERSON: ${name} (${contact})\nReason: ${isWatch.blockReason}\nEntry Denied. Stealth Error Code Issued: ${isWatch.stealthCode || 'ERR-SLOT-409'}`);
+    saveLocalRecord("dgwms_poc_watchlist_attempts", {
+      id: Math.floor(Math.random() * 899 + 100),
+      contact: contact,
+      visitorName: name,
+      attemptTime: "Today " + new Date().toLocaleTimeString([], {hour:'2-digit', minute:'2-digit'}),
+      gateId: "Site 1 - Gate 1",
+      stealthCode: isWatch.stealthCode || "ERR-SLOT-409",
+      blockReason: isWatch.blockReason || "EHS Policy Violation"
+    });
+    loadSummary();
+    return;
+  }
+
+  const visId = "VIS-" + Math.floor(1050 + Math.random() * 899);
+  const newVis = {
+    id: visId,
+    name: name,
+    contact: contact,
+    host: host,
+    company: company || "External",
+    in: new Date().toLocaleTimeString([], {hour:'2-digit', minute:'2-digit'}),
+    ppe: ppe || "Helmet 1 / B-20",
+    status: "Inside"
+  };
+
+  try {
+    await fetch('/api/v1/visitors/checkin', {
+      method: 'POST',
+      headers: {'Content-Type': 'application/json'},
+      body: JSON.stringify({tenantId: currentTenantId, name, contact, host, company, ppe})
+    });
+  } catch(e) {}
+
+  saveLocalRecord("dgwms_poc_master_visitors", { contact: contact, name: name, company: company || "External" });
+  saveLocalRecord("dgwms_poc_visitors", newVis);
+
+  showAlert(`Visitor ${name} checked in (${visId}) - Added to Master Registry`);
+  loadSummary();
+}
+
+async function submitMaterial(){
+  const requester = document.getElementById('matRequester').value;
+  const material = document.getElementById('matDesc').value;
+  const quantity = document.getElementById('matQty').value;
+  const passType = document.getElementById('matType').value;
+
+  const passNo = passType + "-" + Math.floor(1050 + Math.random() * 899);
+  const newMat = {
+    passNo: passNo,
+    type: passType,
+    material: material,
+    qty: quantity,
+    responsible: requester,
+    out: new Date().toLocaleDateString([], {month:'short', day:'2-digit'}),
+    status: "Open"
+  };
+
+  try {
+    await fetch('/api/v1/materials/create', {
+      method: 'POST',
+      headers: {'Content-Type': 'application/json'},
+      body: JSON.stringify({tenantId: currentTenantId, requester, material, quantity, passType})
+    });
+  } catch(e) {}
+
+  saveLocalRecord("dgwms_poc_materials", newMat);
+  showAlert(`Material Pass ${passNo} created successfully`);
+  loadSummary();
+}
+
+function updateKioskDest() {
+  const type = document.getElementById('kioskType').value;
+  const destInput = document.getElementById('kioskDest');
+  if (type === 'Inter-site') {
+    destInput.value = 'Site 2';
+  } else if (type === 'Meal break') {
+    destInput.value = 'Plant Canteen / Outside Gate';
+  } else if (type === 'Personal Exit') {
+    destInput.value = 'Outside Premises';
+  } else if (type === 'Official') {
+    destInput.value = 'External Vendor / Client';
+  } else if (type === 'Medical / Emergency') {
+    destInput.value = 'Plant Medical Clinic / Hospital';
+  }
+}
+
+function filterMovements() {
+  const term = document.getElementById('searchInput').value.toLowerCase();
+  const rows = document.querySelectorAll('#tableMovements tr');
+  rows.forEach(r => {
+    const text = r.textContent.toLowerCase();
+    r.style.display = text.includes(term) ? '' : 'none';
+  });
+}
+
+// Initial Load
+renderPassForm();
+openLoginModal();
+switchTenantBranding('BFCL');
+setInterval(loadSummary, 5000); // Auto-refresh every 5s
+
+window.onclick = function(event) {
+  if (event.target && event.target.classList && event.target.classList.contains('modal-overlay')) {
+    if (event.target.id !== 'loginModal' && event.target.id !== 'licenseExpiredModal') {
+      event.target.style.display = 'none';
+    }
+  }
+};
+</script>
+</body>
+</html>

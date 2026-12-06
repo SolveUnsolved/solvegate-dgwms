@@ -1,0 +1,340 @@
+<!doctype html>
+
+<html lang="en">
+
+<head>
+
+<meta charset="utf-8" />
+
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+
+<title>Workforce Movement & Gate Management Mockup</title>
+
+<style>
+
+:root{--navy:#17365d;--blue:#2f75b5;--lt:#eef5fb;--green:#70ad47;--amber:#ed7d31;--red:#c00000;--ink:#1f2937;--muted:#64748b;--line:#dbe3ec;--bg:#f5f7fa;--white:#fff}
+
+*{box-sizing:border-box} body{margin:0;font-family:Segoe UI,Arial,sans-serif;background:var(--bg);color:var(--ink)}
+
+.shell{display:grid;grid-template-columns:245px 1fr;min-height:100vh}.side{background:var(--navy);color:white;padding:18px 14px;position:sticky;top:0;height:100vh;overflow:auto}
+
+.brand{font-weight:800;font-size:18px;line-height:1.15;margin:4px 8px 16px}.sub{font-size:11px;color:#cbd8e6;margin:0 8px 18px}.nav button{width:100%;text-align:left;border:0;background:transparent;color:#e6eef7;padding:10px 12px;border-radius:8px;margin:2px 0;cursor:pointer;font-size:13px}.nav button:hover,.nav button.active{background:#2f75b5;color:white}.main{padding:20px 24px 40px}.top{display:flex;justify-content:space-between;align-items:center;margin-bottom:16px}.title h1{margin:0;font-size:24px;color:var(--navy)}.title p{margin:4px 0 0;color:var(--muted);font-size:13px}.pill{padding:6px 10px;border-radius:999px;background:#e2f0d9;color:#385723;font-weight:700;font-size:12px}
+
+.screen{display:none}.screen.active{display:block}.cards{display:grid;grid-template-columns:repeat(4,minmax(150px,1fr));gap:12px;margin:15px 0}.card,.panel{background:white;border:1px solid var(--line);border-radius:12px;box-shadow:0 2px 5px #0000000b}.card{padding:15px}.card .k{font-size:12px;color:var(--muted);text-transform:uppercase}.card .v{font-size:26px;font-weight:800;color:var(--navy);margin-top:5px}.panel{padding:16px;margin:12px 0}.panel h2{font-size:16px;margin:0 0 12px;color:var(--navy)}
+
+table{width:100%;border-collapse:collapse;font-size:13px}th{background:#edf3f8;text-align:left;color:var(--navy)}th,td{padding:9px;border-bottom:1px solid var(--line)}.status{font-weight:700}.ok{color:#39761d}.warn{color:#9c5700}.bad{color:var(--red)}.btn{border:0;border-radius:8px;padding:9px 12px;background:var(--blue);color:white;font-weight:700;cursor:pointer}.btn.alt{background:#e9eff6;color:var(--navy)}.btn.warn{background:var(--amber);color:white}.toolbar{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}input,select,textarea{padding:9px;border:1px solid #cbd5e1;border-radius:7px;background:white;font:inherit}textarea{width:100%;min-height:90px}.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}.formrow{display:grid;grid-template-columns:180px 1fr;gap:10px;align-items:center;margin:9px 0}.kiosk{max-width:680px;margin:30px auto;background:#fff;border:2px solid var(--navy);border-radius:16px;padding:24px;text-align:center}.kiosk h2{color:var(--navy)}.scan{border:2px dashed #92a9bf;padding:35px;margin:18px 0;border-radius:12px;font-size:22px;font-weight:800}.reasons{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}.reasons button{padding:16px;border:1px solid #aac1d6;background:#eef5fb;border-radius:10px;font-weight:800;color:var(--navy)}.note{background:#fff2cc;border-left:4px solid #f4b183;padding:10px 12px;border-radius:6px;font-size:12px}.tabs{display:flex;gap:8px;margin:10px 0}.meter{height:8px;background:#e8eef5;border-radius:9px;overflow:hidden}.meter span{display:block;height:100%;background:var(--green)}.chip{display:inline-block;padding:4px 8px;border-radius:999px;background:#eaf2f8;color:var(--navy);font-size:11px;font-weight:700;margin:2px}.linkbox{background:#f8fafc;border:1px solid var(--line);border-radius:10px;padding:12px}.foot{margin-top:18px;color:var(--muted);font-size:11px}@media(max-width:900px){.shell{grid-template-columns:1fr}.side{position:relative;height:auto}.cards,.grid2{grid-template-columns:1fr 1fr}.nav{display:flex;overflow:auto}.nav button{min-width:160px}.formrow{grid-template-columns:1fr}}@media(max-width:620px){.cards,.grid2,.reasons{grid-template-columns:1fr}.main{padding:14px}}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="shell">
+
+<aside class="side">
+
+  <div class="brand">WORKFORCE MOVEMENT<br>& GATE MANAGEMENT</div>
+
+  <div class="sub">Steel factory concept mockup<br>Timewatch-integrated platform</div>
+
+  <div class="nav" id="nav"></div>
+
+</aside>
+
+<main class="main">
+
+ <div class="top"><div class="title"><h1 id="screenTitle">Security Control Tower</h1><p>2 active sites • 1 future site • Illustrative data</p></div><div class="pill">Timewatch ● Healthy</div></div>
+
+ <section class="screen active" data-name="Security Control Tower">
+
+  <div class="cards"><div class="card"><div class="k">Site 1 • Last confirmed</div><div class="v">1,245</div></div><div class="card"><div class="k">Site 2 • Last confirmed</div><div class="v">684</div></div><div class="card"><div class="k">Between Sites</div><div class="v">18</div></div><div class="card"><div class="k">Outside Premises</div><div class="v">63</div></div></div>
+
+  <div class="cards"><div class="card"><div class="k">Warnings</div><div class="v warn">8</div></div><div class="card"><div class="k">Exceptions</div><div class="v bad">7</div></div><div class="card"><div class="k">Unclassified</div><div class="v">2</div></div><div class="card"><div class="k">Technical Issues</div><div class="v ok">0</div></div></div>
+
+  <div class="cards"><div class="card"><div class="k">Open RGP</div><div class="v">42</div></div><div class="card"><div class="k">RGP Due Soon</div><div class="v warn">8</div></div><div class="card"><div class="k">Overdue RGP</div><div class="v bad">3</div></div><div class="card"><div class="k">Safety Clearance Pending</div><div class="v warn">2</div></div></div><div class="panel"><h2>Live Movements</h2><table><tr><th>ID</th><th>Movement</th><th>From</th><th>To / Return</th><th>OUT</th><th>Elapsed</th><th>Status</th></tr><tr><td>E1027</td><td>Inter-site</td><td>Site 1</td><td>Site 2</td><td>13:12</td><td>8 min</td><td class="status ok">Normal</td></tr><tr><td>E1142</td><td>Meal break</td><td>Site 1</td><td>Site 1</td><td>12:38</td><td>42 min</td><td class="status warn">Warning</td></tr><tr><td>C2189</td><td>Official</td><td>Site 2</td><td>Return</td><td>12:15</td><td>65 min</td><td class="status ok">Normal</td></tr><tr><td>E1221</td><td>Unclassified</td><td>Site 1</td><td>Unknown</td><td>12:41</td><td>39 min</td><td class="status bad">Review</td></tr></table></div>
+
+ </section>
+
+ <section class="screen" data-name="Worker Kiosk"><div class="kiosk"><h2>FACTORY WORKFORCE MOVEMENT</h2><div class="scan">SCAN FACE / CARD / EMPLOYEE ID<br><button class="btn" style="margin-top:16px">PRESENT CREDENTIAL</button></div><p>Device: Gate 1 - Site 1 &nbsp; <span class="ok">● ONLINE</span></p><h3>If classification is required</h3><div class="reasons"><button>INTER-SITE</button><button>OFFICIAL WORK</button><button>MEAL BREAK</button><button>PERSONAL EXIT</button><button>MEDICAL / EMERGENCY</button><button>OTHER</button></div></div></section>
+
+ <section class="screen" data-name="Active Movements"><div class="panel"><div class="toolbar"><input placeholder="Search ID / Name"><select><option>All Sites</option><option>Site 1</option><option>Site 2</option></select><select><option>All Statuses</option><option>Warning</option><option>Exception</option></select><button class="btn">Filter</button></div><table><tr><th>ID</th><th>Category</th><th>Movement</th><th>Source</th><th>OUT</th><th>Elapsed</th><th>Status</th></tr><tr><td>E1027</td><td>Employee</td><td>Inter-site</td><td>Site 1</td><td>13:12</td><td>8 min</td><td>In transit</td></tr><tr><td>C2189</td><td>Contractor</td><td>Official</td><td>Site 2</td><td>12:15</td><td>65 min</td><td>Approved</td></tr><tr><td>E1142</td><td>Employee</td><td>Meal</td><td>Site 1</td><td>12:38</td><td>42 min</td><td class="warn">Warning</td></tr></table></div></section>
+
+ <section class="screen" data-name="Exceptions"><div class="cards"><div class="card"><div class="k">Open</div><div class="v">17</div></div><div class="card"><div class="k">High</div><div class="v bad">3</div></div><div class="card"><div class="k">Technical</div><div class="v">2</div></div><div class="card"><div class="k">Awaiting Review</div><div class="v">4</div></div></div><div class="panel"><h2>Exception Queue</h2><table><tr><th>ID</th><th>Person</th><th>Exception</th><th>Site</th><th>Raised</th><th>Owner</th><th>SLA</th></tr><tr><td>X1042</td><td>E1142</td><td>Outside duration</td><td>Site 1</td><td>13:18</td><td>Sec. A</td><td>12 min</td></tr><tr><td>X1043</td><td>E1221</td><td>Missing destination</td><td>Site 1</td><td>13:10</td><td>Sec. B</td><td>20 min</td></tr><tr><td>X1045</td><td>DEVICE</td><td>Timewatch feed gap</td><td>Site 2</td><td>12:58</td><td>IT</td><td>32 min</td></tr></table></div></section>
+
+ <section class="screen" data-name="Green Pass"><div class="cards"><div class="card"><div class="k">Active</div><div class="v">125</div></div><div class="card"><div class="k">Pending</div><div class="v">8</div></div><div class="card"><div class="k">Expiring Soon</div><div class="v warn">14</div></div><div class="card"><div class="k">Suspended</div><div class="v bad">3</div></div></div><div class="panel"><div class="toolbar"><input placeholder="Employee ID / Name"><button class="btn" onclick="show('Create Green Pass')">New Green Pass</button></div><table><tr><th>Pass ID</th><th>Employee</th><th>Authorized Sites</th><th>Valid Until</th><th>Status</th></tr><tr><td>GP1001</td><td>E1027</td><td>Site 1, Site 2</td><td>31-Dec-26</td><td class="ok">Active</td></tr><tr><td>GP1002</td><td>E1098</td><td>Site 1, Site 2</td><td>Until revoked</td><td class="ok">Active</td></tr></table></div></section>
+
+ <section class="screen" data-name="Create Green Pass"><div class="panel"><h2>Create Green Pass</h2><div class="formrow"><label>Employee ID </label><input placeholder="Search employee"></div><div class="formrow"><label>Eligibility Type </label><select><option>Permanent operational</option><option>Temporary assignment</option><option>Project based</option></select></div><div class="formrow"><label>Business Reason </label><input value="Frequent multi-site support"></div><div class="formrow"><label>Authorized Sites </label><div><label><input type="checkbox" checked> Site 1</label> &nbsp; <label><input type="checkbox" checked> Site 2</label> &nbsp; <label><input type="checkbox" disabled> Site 3 (Future)</label></div></div><div class="formrow"><label>Validity</label><select><option>365 days</option><option>180 days</option><option>Until revoked</option></select></div><div class="formrow"><label>Approver</label><input value="Auto-determined by matrix" disabled></div><button class="btn alt">Save Draft</button> <button class="btn">Submit for Approval</button></div></section>
+
+ <section class="screen" data-name="Gate Pass"><div class="panel"><h2>New Gate Pass</h2><div class="formrow"><label>Employee / Worker ID </label><input placeholder="Search"></div><div class="formrow"><label>Movement Type </label><select><option>Official External Visit</option><option>Personal Exit</option><option>Medical / Emergency</option><option>Other</option></select></div><div class="formrow"><label>Source Site </label><select><option>Site 1</option><option>Site 2</option></select></div><div class="formrow"><label>Destination</label><input placeholder="Vendor / Client / Other"></div><div class="formrow"><label>Purpose </label><textarea></textarea></div><div class="formrow"><label>Expected Return *</label><input type="datetime-local"></div><button class="btn">Submit for Approval</button></div></section>
+
+ <section class="screen" data-name="Approvals"><div class="panel"><h2>Approval Inbox</h2><table><tr><th>Request</th><th>Worker</th><th>Type</th><th>Purpose</th><th>Requested</th><th>Action</th></tr><tr><td>GP2021</td><td>E1027</td><td>Green Pass</td><td>Multi-site IT</td><td>09-Nov</td><td><button class="btn">Review</button></td></tr><tr><td>GT8821</td><td>E1142</td><td>Official</td><td>Vendor visit</td><td>09-Nov</td><td><button class="btn">Review</button></td></tr></table></div></section>
+
+ <section class="screen" data-name="Timewatch Health"><div class="panel"><h2>Timewatch Integration & Device Health</h2><p><strong>Integration Feed:</strong> <span class="ok">● HEALTHY</span> &nbsp; Last Event: 13:22:18 &nbsp; Delay: 4 sec</p><table><tr><th>Device</th><th>Site</th><th>Gate</th><th>Direction</th><th>Last Event</th><th>Status</th></tr><tr><td>TW-S1-G1-IN</td><td>Site 1</td><td>Main Gate</td><td>IN</td><td>13:22:18</td><td class="ok">Online</td></tr><tr><td>TW-S1-G1-OUT</td><td>Site 1</td><td>Main Gate</td><td>OUT</td><td>13:21:44</td><td class="ok">Online</td></tr><tr><td>TW-S2-G1-IN</td><td>Site 2</td><td>Main Gate</td><td>IN</td><td>13:02:05</td><td class="warn">Delayed</td></tr></table><div class="note" style="margin-top:12px">12 journeys are marked “Pending due to technical issue”. Individual employee escalation is suppressed while the affected feed is degraded.</div></div></section>
+
+ <section class="screen" data-name="Visitor Management">
+
+  <div class="cards"><div class="card"><div class="k">Visitors Inside</div><div class="v">24</div></div><div class="card"><div class="k">Expected Today</div><div class="v">31</div></div><div class="card"><div class="k">PPE Issued</div><div class="v">18</div></div><div class="card"><div class="k">Overdue Exit</div><div class="v bad">3</div></div></div>
+
+  <div class="grid2"><div class="panel"><h2>Visitor Pass / Check-in</h2><div class="formrow"><label>Visit Date / Time</label><input value="Auto-captured at gate" disabled></div><div class="formrow"><label>Visitor Name </label><input placeholder="Enter visitor name"></div><div class="formrow"><label>Contact No. </label><input placeholder="Mobile / contact"></div><div class="formrow"><label>Address</label><input placeholder="Configurable - capture only if required"></div><div class="formrow"><label>Company</label><input placeholder="Organization"></div><div class="formrow"><label>Whom to Meet / Host </label><input placeholder="Search host"></div><div class="formrow"><label>Purpose </label><select><option>Official</option><option>Personal</option><option>Vendor / Service</option><option>Interview</option><option>Delivery</option><option>Other</option></select></div><div class="formrow"><label>Vehicle No.</label><input placeholder="Optional"></div><div class="formrow"><label>Host Approval</label><select><option>Pending</option><option>Approved</option></select></div><button class="btn">Continue to Safety & Badge</button></div>
+
+  <div class="panel"><h2>Safety, PPE & Badge</h2><div class="formrow"><label>Safety Briefing *</label><select><option>Required</option><option>Completed</option><option>Not applicable by policy</option></select></div><div class="formrow"><label>Badge No.</label><input placeholder="Issue / scan badge"></div><div class="formrow"><label>Helmet Qty</label><input type="number" value="0"></div><div class="formrow"><label>Safety Shoes Qty</label><input type="number" value="0"></div><div class="formrow"><label>Safety Glasses Qty</label><input type="number" value="0"></div><div class="formrow"><label>Reflective Vest Qty</label><input type="number" value="0"></div><div class="formrow"><label>Other PPE</label><input placeholder="Type and quantity"></div><button class="btn">Check In Visitor</button><div class="note" style="margin-top:12px">The current paper register includes Helmet Qty. The digital design generalizes this into configurable PPE issuance and return.</div></div></div>
+
+  <div class="panel"><h2>Visitors Currently Inside / Check-out</h2><table><tr><th>Visitor</th><th>Contact</th><th>Host</th><th>Vehicle</th><th>IN</th><th>PPE/Badge</th><th>Status</th></tr><tr><td>VIS-1042</td><td>***1234</td><td>Host-01</td><td>JH-XX-0001</td><td>10:12</td><td>Helmet 1 / B-18</td><td class="ok">Inside</td></tr><tr><td>VIS-1048</td><td>***7890</td><td>Host-14</td><td>-</td><td>11:40</td><td>Badge B-22</td><td class="warn">Exit overdue</td></tr></table><div class="toolbar" style="margin-top:12px"><button class="btn">Record Exit</button><button class="btn alt">Confirm PPE Return</button><button class="btn alt">Confirm Badge Return</button><button class="btn alt">Add Remarks</button><button class="btn alt">Visitor History</button></div><p><b>Digital confirmation:</b> Security user + timestamp and host/company-staff confirmation replace paper signatures where policy permits.</p></div>
+
+ </section>
+
+ <section class="screen" data-name="Contractor Management">
+
+  <div class="cards"><div class="card"><div class="k">Contractors Inside</div><div class="v">186</div></div><div class="card"><div class="k">Active Contractors</div><div class="v">428</div></div><div class="card"><div class="k">Expiring Authorization</div><div class="v warn">12</div></div><div class="card"><div class="k">Access Exceptions</div><div class="v bad">5</div></div></div>
+
+  <div class="grid2"><div class="panel"><h2>Contractor Worker Authorization</h2><div class="formrow"><label>Contractor ID </label><input placeholder="Search / create contractor"></div><div class="formrow"><label>Contractor Company </label><select><option>ABC Industrial Services</option><option>XYZ Engineering</option></select></div><div class="formrow"><label>Work Order / Contract </label><input placeholder="Reference"></div><div class="formrow"><label>Internal Sponsor </label><input placeholder="Search sponsor"></div><div class="formrow"><label>Authorized Sites </label><div><label><input type="checkbox" checked> Site 1</label> &nbsp; <label><input type="checkbox"> Site 2</label></div></div><div class="formrow"><label>Shift / Window </label><select><option>Shift A</option><option>Shift B</option><option>Shift C</option><option>Configured window</option></select></div><div class="formrow"><label>Safety Induction</label><select><option>Valid</option><option>Expired</option><option>Pending</option></select></div><div class="formrow"><label>Authorization Validity</label><input type="date"></div><button class="btn">Save Authorization</button></div><div class="panel"><h2>Contractors Currently Inside</h2><table><tr><th>ID</th><th>Company</th><th>Site</th><th>IN</th><th>Work Order</th><th>Status</th></tr><tr><td>CTR-2189</td><td>ABC Industrial</td><td>Site 1</td><td>07:54</td><td>WO-8821</td><td class="ok">Authorized</td></tr><tr><td>CTR-2281</td><td>XYZ Engineering</td><td>Site 2</td><td>08:16</td><td>WO-9018</td><td class="warn">Induction expiring</td></tr></table><div class="toolbar" style="margin-top:12px"><button class="btn alt">Companies</button><button class="btn alt">Work Orders</button><button class="btn alt">Safety & Training</button><button class="btn alt">Access Exceptions</button></div><div class="note">Contractor access is governed by company, work order, sponsor, safety/training validity, site authorization, effective dates and shift/working window.</div></div></div>
+
+ </section>
+
+ <section class="screen" data-name="Emergency Muster"><div class="cards"><div class="card"><div class="k">Expected Inside</div><div class="v">1,847</div></div><div class="card"><div class="k">At Muster</div><div class="v ok">1,322</div></div><div class="card"><div class="k">Confirmed Out</div><div class="v">412</div></div><div class="card"><div class="k">Unknown</div><div class="v bad">113</div></div></div><div class="panel"><h2>Emergency Muster • Incident EM-001</h2><table><tr><th>ID</th><th>Type</th><th>Last Status</th><th>Last Event</th><th>Muster Point</th><th>Action</th></tr><tr><td>E1027</td><td>Employee</td><td>Site 1 IN</td><td>13:44 Gate 1</td><td>Not recorded</td><td><button class="btn">Confirm</button></td></tr><tr><td>C2189</td><td>Contractor</td><td>Between sites</td><td>13:58 OUT</td><td>Not recorded</td><td><button class="btn warn">Review</button></td></tr></table></div></section>
+
+ <section class="screen" data-name="Employee Access & Passes">
+
+  <div class="cards"><div class="card"><div class="k">Employee Passes Active</div><div class="v">1,928</div></div><div class="card"><div class="k">Green Pass Active</div><div class="v">125</div></div><div class="card"><div class="k">Missing ID Today</div><div class="v warn">2</div></div><div class="card"><div class="k">Lunch Exceptions</div><div class="v bad">4</div></div></div>
+
+  <div class="grid2"><div class="panel"><h2>Employee Pass / Movement</h2><div class="formrow"><label>Employee ID </label><input placeholder="Scan / enter employee ID"></div><div class="formrow"><label>Name</label><input value="Auto-populated from employee master" disabled></div><div class="formrow"><label>Department</label><input value="Auto-populated" disabled></div><div class="formrow"><label>Movement Type </label><select><option>Employee Pass</option><option>Green Pass / Inter-site</option><option>Gate Pass</option><option>Lunch / Outside Premises</option><option>Medical / Emergency</option></select></div><div class="formrow"><label>Mobile</label><input value="From employee master where available" disabled></div><div class="formrow"><label>Approval</label><input value="Auto-determined by policy" disabled></div><button class="btn">Open Movement</button></div>
+
+  <div class="panel"><h2>Missing ID Card / Temporary Access</h2><div class="formrow"><label>Employee ID </label><input placeholder="Enter employee ID"></div><div class="formrow"><label>Identity Verification </label><select><option>Authorized person verification</option><option>Approved alternate verification</option></select></div><div class="formrow"><label>Authorized Person </label><input placeholder="Search authorized person"></div><div class="formrow"><label>Reason </label><select><option>ID card forgotten</option><option>ID card lost</option><option>ID card damaged</option><option>Other</option></select></div><div class="formrow"><label>Temporary Validity</label><select><option>Current shift</option><option>Today</option><option>Custom [policy-controlled]</option></select></div><button class="btn warn">Request Temporary Access</button><div class="note" style="margin-top:12px">Every temporary-access decision captures employee ID, verifier, approver, gate, timestamp, reason and expiry. No unrestricted manual bypass.</div></div></div>
+
+  <div class="panel"><h2>Lunch / Outside-Premises Monitoring</h2><p><b>Illustrative current input:</b> lunch window 1:00 PM–2:00 PM. Final duration, grace period, shift applicability and exceptions remain configurable.</p><table><tr><th>ID</th><th>OUT</th><th>Return IN</th><th>Duration</th><th>Policy</th><th>Status</th></tr><tr><td>E1142</td><td>13:02</td><td>13:41</td><td>39 min</td><td>Lunch Policy</td><td class="ok">Within rule</td></tr><tr><td>E1298</td><td>13:08</td><td>14:12</td><td>64 min</td><td>Lunch Policy</td><td class="warn">Review</td></tr></table></div>
+
+ </section>
+
+ <section class="screen" data-name="Safety & Alcohol Check">
+
+  <div class="cards"><div class="card"><div class="k">Checks Today</div><div class="v">48</div></div><div class="card"><div class="k">Clearance Pending</div><div class="v warn">2</div></div><div class="card"><div class="k">Restricted Cases</div><div class="v bad">1</div></div><div class="card"><div class="k">Device Status</div><div class="v ok">Online</div></div></div>
+
+  <div class="grid2"><div class="panel"><h2>Safety Clearance Check</h2><div class="formrow"><label>Person ID </label><input placeholder="Scan / search"></div><div class="formrow"><label>Workforce Type</label><input value="Auto-populated" disabled></div><div class="formrow"><label>Check Required?</label><select><option>Yes - per applicable policy</option><option>No</option></select></div><div class="formrow"><label>Test Reference</label><input placeholder="Device / test reference"></div><div class="formrow"><label>Clearance Status </label><select><option>Pending</option><option>Requirement satisfied</option><option>Retest / review required</option><option>Restricted per approved policy</option></select></div><button class="btn">Record Safety Clearance</button></div><div class="panel"><h2>Restricted Safety Detail</h2><p>Detailed alcohol-test values, thresholds, retest rules and resulting actions must be configured only from the approved EHS/HR policy.</p><table><tr><th>Person</th><th>Gate</th><th>Check Time</th><th>Clearance</th><th>Action</th></tr><tr><td>E1088</td><td>Site 1 Main</td><td>07:42</td><td class="ok">Satisfied</td><td>Entry continued</td></tr><tr><td>CTR-2241</td><td>Site 2 Main</td><td>08:10</td><td class="warn">Pending</td><td>Safety review</td></tr></table><div class="note">General Security views should display clearance state, not sensitive detailed test information. Detailed access is restricted and audited.</div></div></div>
+
+ </section>
+
+ <section class="screen" data-name="Material Gate - RGP & NRGP">
+
+  <div class="cards"><div class="card"><div class="k">Open RGP</div><div class="v">42</div></div><div class="card"><div class="k">Due Soon</div><div class="v warn">8</div></div><div class="card"><div class="k">Overdue RGP</div><div class="v bad">3</div></div><div class="card"><div class="k">NRGP Today</div><div class="v">17</div></div></div>
+
+  <div class="grid2"><div class="panel"><h2>Create Material Gate Pass</h2><div class="formrow"><label>Pass Type </label><select><option>RGP - Returnable</option><option>NRGP - Non-Returnable</option></select></div><div class="formrow"><label>Requester </label><input placeholder="Search requester"></div><div class="formrow"><label>Material </label><input placeholder="Material description / code"></div><div class="formrow"><label>Quantity </label><input placeholder="Qty + UOM"></div><div class="formrow"><label>Responsible Person</label><input placeholder="Person taking material"></div><div class="formrow"><label>Vehicle No.</label><input placeholder="If applicable"></div><div class="formrow"><label>Expected Return</label><input type="date"></div><div class="formrow"><label>Business Reason *</label><textarea></textarea></div><button class="btn">Submit for Approval</button></div><div class="panel"><h2>Open Returnable Material</h2><table><tr><th>RGP</th><th>Material</th><th>OUT</th><th>Due</th><th>Return</th><th>Status</th></tr><tr><td>RGP-1028</td><td>Equipment A</td><td>04-Nov</td><td>12-Nov</td><td>Pending</td><td class="ok">Open</td></tr><tr><td>RGP-1007</td><td>Tool Set B</td><td>28-Oct</td><td>07-Nov</td><td>Partial</td><td class="bad">Overdue</td></tr></table><div class="toolbar" style="margin-top:12px"><button class="btn">Record Full Return</button><button class="btn alt">Record Partial Return</button><button class="btn alt">Gate Verification</button></div></div></div>
+
+  <div class="panel"><h2>Material Pass Traceability</h2><p><span class="chip">Material</span> → <span class="chip">Requester</span> → <span class="chip">Approver</span> → <span class="chip">Responsible Person</span> → <span class="chip">Vehicle</span> → <span class="chip">Gate OUT</span> → <span class="chip">Expected Return</span> → <span class="chip">Actual / Partial Return</span> → <span class="chip">Exception / Closure</span></p></div>
+
+ </section>
+
+ <section class="screen" data-name="Mobile & HR Regularization">
+
+  <div class="grid2"><div class="panel"><h2>Mobile-Responsive Quick Submit</h2><div style="max-width:370px;margin:auto;border:8px solid #283746;border-radius:24px;padding:16px;background:#fff"><h3>Quick Movement / HR Reason</h3><p><b>Employee:</b> E1027</p><label>Request Type</label><select style="width:100%"><option>Gate Pass</option><option>Missing Punch Reason</option><option>Movement Regularization</option><option>HR Reason</option><option>Exception Explanation</option></select><br><br><label>Reason</label><textarea placeholder="Enter concise reason"></textarea><label>Supporting Document</label><input type="file" style="width:100%"><br><br><button class="btn" style="width:100%">Submit</button></div></div><div class="panel"><h2>Regularization Workflow</h2><p><span class="chip">Employee / Supervisor Submit</span> → <span class="chip">Original Movement/Event Linked</span> → <span class="chip">HR / Manager Review</span> → <span class="chip">Approved / Rejected</span> → <span class="chip">Audited Adjustment</span></p><table><tr><th>Request</th><th>Type</th><th>Linked Record</th><th>Owner</th><th>Status</th></tr><tr><td>REG-1008</td><td>Missing punch</td><td>M-10277 / TW event</td><td>HR Ops</td><td class="warn">Review</td></tr><tr><td>REG-1011</td><td>HR reason</td><td>X-1042</td><td>Manager</td><td class="ok">Approved</td></tr></table><div class="note">Mobile Submit is a channel into existing workflows, not a separate system of record.</div></div></div>
+
+ </section>
+
+ <section class="screen" data-name="Operational Insights">
+
+  <div class="toolbar"><select><option>Last 30 Days</option><option>Last 7 Days</option><option>This Month</option></select><select><option>All Sites</option><option>Site 1</option><option>Site 2</option></select><select><option>All Shifts</option><option>Shift A</option><option>Shift B</option><option>Shift C</option></select><select><option>All Workforce</option><option>Employees</option><option>Contractors</option><option>Visitors</option></select></div>
+
+  <div class="cards"><div class="card"><div class="k">Auto-Reconciled</div><div class="v ok">94.3%</div><small class="ok">▲ 2.1% vs prior period</small></div><div class="card"><div class="k">Open Exceptions</div><div class="v">17</div><small>▼ 8% vs prior period</small></div><div class="card"><div class="k">Technical Issues</div><div class="v warn">2</div><small>Current period</small></div><div class="card"><div class="k">Avg Review Time</div><div class="v">18 min</div><small>▼ 4 min</small></div></div>
+
+  <div class="grid2">
+
+   <div class="panel"><h2>Highlights</h2><p class="ok"><b>●</b> Most movements are processing without manual intervention.</p><p class="ok"><b>●</b> Site 1 → Site 2 journey times remain stable in the illustration period.</p><p class="ok"><b>●</b> Contractor authorization exceptions are lower than the prior illustrative period.</p><p class="ok"><b>●</b> No unresolved critical Timewatch integration incident is shown.</p></div>
+
+   <div class="panel"><h2>Risks / Attention</h2><table><tr><th>Severity</th><th>Risk</th><th>Exposure</th></tr><tr><td class="bad"><b>HIGH</b></td><td>Repeated missing destination IN events</td><td>23 cases</td></tr><tr><td class="bad"><b>HIGH</b></td><td>Outside-duration exceptions</td><td>31 cases</td></tr><tr><td class="warn"><b>MED</b></td><td>Site 2 IN device/feed delays</td><td>4 incidents</td></tr><tr><td class="warn"><b>MED</b></td><td>Contractor authorizations nearing expiry</td><td>12 workers</td></tr></table></div>
+
+  </div>
+
+  <div class="grid2">
+
+   <div class="panel"><h2>Areas for Improvement</h2><h3>1. Reduce missing destination IN events</h3><p>23 unmatched journeys. Illustrative concentration: Site 2 Main Gate.</p><div class="meter"><span style="width:72%"></span></div><h3>2. Reduce manual outside-premises reconciliation</h3><p>31 duration exceptions required review.</p><div class="meter"><span style="width:58%;background:#ed7d31"></span></div><h3>3. Improve contractor renewal process</h3><p>12 authorizations are approaching expiry.</p></div>
+
+   <div class="panel"><h2>Insight Confidence</h2><table><tr><th>Insight</th><th>Confidence</th><th>Evidence</th></tr><tr><td>Review Site 2 device/feed</td><td class="ok"><b>HIGH</b></td><td>Missing IN + technical delay pattern</td></tr><tr><td>Review meal/outside rule</td><td class="warn"><b>MEDIUM</b></td><td>31 duration exceptions</td></tr><tr><td>Consider route threshold review</td><td class="warn"><b>MEDIUM</b></td><td>Limited stable journey history</td></tr></table><div class="note" style="margin-top:12px">Recommendations are decision support only. Policy/configuration changes require authorized review and audit.</div></div>
+
+  </div>
+
+  <div class="panel"><h2>Recommended Improvement Actions</h2><table><tr><th>Priority</th><th>Recommendation</th><th>Reason</th><th>Owner</th><th>Status</th><th>Action</th></tr><tr><td class="bad"><b>HIGH</b></td><td>Review Site 2 IN device/feed</td><td>Missing IN pattern</td><td>IT / Security</td><td>New</td><td><button class="btn">Create Action</button></td></tr><tr><td class="bad"><b>HIGH</b></td><td>Review outside-duration configuration</td><td>31 exceptions</td><td>HR / Operations</td><td>Review</td><td><button class="btn alt">Open</button></td></tr><tr><td class="warn"><b>MED</b></td><td>Enable contractor expiry reminders</td><td>12 expiring</td><td>Contractor Admin</td><td>Proposed</td><td><button class="btn alt">Open</button></td></tr></table></div>
+
+  <div class="grid2"><div class="panel"><h2>Manual Intervention Drivers</h2><table><tr><td>Missing punch reconciliation</td><td>34%</td></tr><tr><td>Outside-duration exceptions</td><td>27%</td></tr><tr><td>Gate Pass approval delays</td><td>18%</td></tr><tr><td>Contractor authorization</td><td>13%</td></tr><tr><td>Visitor issues</td><td>8%</td></tr></table></div><div class="panel"><h2>Improvement Measurement</h2><p><b>Example:</b> Missing destination events</p><p>Before change: <b>23/week</b></p><p>Target after corrective action: <b>[TBD]</b></p><p>Result: compare 4-week baseline with 4-week post-change period.</p><button class="btn alt">View Improvement Actions</button></div></div>
+
+ </section>
+
+ <section class="screen" data-name="Executive Reports">
+
+  <div class="toolbar"><select><option>Current Month</option><option>Last 30 Days</option><option>Current Quarter</option><option>Year to Date</option></select><select><option>All Sites</option><option>Site 1</option><option>Site 2</option></select><select><option>All Workforce</option><option>Employees</option><option>Contractors</option><option>Visitors</option></select><button class="btn alt">Export Leadership Pack</button></div>
+
+  <div class="panel"><h2>GM / Regional Head Executive Summary</h2><div class="grid2"><div><p><b>Overall status:</b> <span class="warn">AMBER</span></p><p><b>What improved:</b> Automated reconciliation increased and average review time reduced in this illustrative period.</p><p><b>What needs attention:</b> Missing destination events, outside-duration exceptions, and Site 2 device/feed reliability.</p></div><div><p><b>Decision required:</b> Approve Site 2 device assessment and review the outside-duration policy baseline.</p><p><b>Business implication:</b> Reducing manual reconciliation releases Security capacity and strengthens real-time workforce accountability.</p><p><b>Data confidence:</b> Medium. Thresholds and several policy values remain placeholders pending validation.</p></div></div></div>
+
+  <div class="cards"><div class="card"><div class="k">Movement Automation</div><div class="v ok">94.3%</div><small>Auto-reconciled</small></div><div class="card"><div class="k">Manual Review Demand</div><div class="v">5.7%</div><small>Target: [TBD]</small></div><div class="card"><div class="k">High Risks</div><div class="v bad">3</div><small>2 operational, 1 technical</small></div><div class="card"><div class="k">Action Closure</div><div class="v warn">67%</div><small>Illustrative monthly rate</small></div></div>
+
+  <div class="grid2">
+
+   <div class="panel"><h2>Site Performance Comparison</h2><table><tr><th>Measure</th><th>Site 1</th><th>Site 2</th><th>Management View</th></tr><tr><td>Auto-reconciliation</td><td class="ok">96.1%</td><td class="warn">91.8%</td><td>Site 2 below illustrative benchmark</td></tr><tr><td>Open exceptions</td><td>6</td><td class="bad">11</td><td>Focused review required at Site 2</td></tr><tr><td>Timewatch availability</td><td class="ok">99.7%</td><td class="warn">98.2%</td><td>Assess Site 2 feed/device stability</td></tr><tr><td>Avg exception closure</td><td>14 min</td><td>23 min</td><td>Site 2 process/ownership gap</td></tr><tr><td>Muster unknown rate</td><td>1.8%</td><td>3.6%</td><td>Review data quality and local process</td></tr></table></div>
+
+   <div class="panel"><h2>Workforce Segment View</h2><table><tr><th>Segment</th><th>Inside / Active</th><th>Exceptions</th><th>Key Attention</th></tr><tr><td>Employees</td><td>1,929</td><td>9</td><td>Outside-duration and missing IN</td></tr><tr><td>Contractors</td><td>186</td><td>5</td><td>Authorization and induction expiry</td></tr><tr><td>Visitors</td><td>24</td><td>3</td><td>Overdue checkout and badge return</td></tr></table><h3>Management takeaway</h3><p>Employee volume drives most movement events, while contractor and visitor exceptions have higher control sensitivity because authorization, safety induction, host responsibility, and expiry must be considered.</p></div>
+
+  </div>
+
+  <div class="grid2">
+
+   <div class="panel"><h2>Safety & Accountability</h2><table><tr><th>Indicator</th><th>Current</th><th>Trend</th><th>Interpretation</th></tr><tr><td>People with unknown latest status</td><td class="bad">7</td><td>▼</td><td>Still requires same-shift resolution</td></tr><tr><td>Emergency muster confirmation</td><td>92.4%</td><td>▲</td><td>Illustrative result; validate muster process</td></tr><tr><td>Contractors with expiring induction</td><td class="warn">8</td><td>▲</td><td>Renew before access interruption</td></tr><tr><td>Visitors overdue for checkout</td><td class="warn">3</td><td>→</td><td>Host and badge-return follow-up</td></tr></table></div>
+
+   <div class="panel"><h2>Operational Efficiency</h2><table><tr><th>Indicator</th><th>Current</th><th>Target</th><th>Gap</th></tr><tr><td>Auto-reconciled movements</td><td>94.3%</td><td>[TBD]</td><td>Baseline required</td></tr><tr><td>Average exception review</td><td>18 min</td><td>[TBD]</td><td>Define operational SLA</td></tr><tr><td>Gate Pass approval turnaround</td><td>26 min</td><td>[TBD]</td><td>Identify peak-period delay</td></tr><tr><td>Manual register entries</td><td>41</td><td>0 / fallback only</td><td>Investigate recurring causes</td></tr></table></div>
+
+  </div>
+
+  <div class="panel"><h2>Movement & Capacity Patterns</h2><div class="grid2"><div><h3>Peak movement windows</h3><table><tr><th>Window</th><th>Volume</th><th>Management implication</th></tr><tr><td>Shift start / end</td><td>Highest</td><td>Gate/device capacity and queue management</td></tr><tr><td>Lunch window</td><td>High</td><td>Outside-duration controls and staggered policy</td></tr><tr><td>Inter-site mid-shift</td><td>Moderate</td><td>Route and operational support planning</td></tr></table></div><div><h3>Route performance</h3><table><tr><th>Route</th><th>Trips</th><th>Median</th><th>P90</th><th>Exceptions</th></tr><tr><td>Site 1 → Site 2</td><td>1,642</td><td>8 min</td><td>12 min</td><td>3.1%</td></tr><tr><td>Site 2 → Site 1</td><td>1,566</td><td>9 min</td><td>13 min</td><td>3.4%</td></tr></table></div></div></div>
+
+  <div class="grid2">
+
+   <div class="panel"><h2>Top Risks Requiring Leadership Attention</h2><table><tr><th>Risk</th><th>Exposure</th><th>Impact</th><th>Owner</th></tr><tr><td>Site 2 device/feed instability</td><td>4 incidents</td><td>False or delayed movement exceptions</td><td>Regional IT / Site Security</td></tr><tr><td>Missing destination IN events</td><td>23 cases</td><td>Reduced real-time accountability</td><td>Site Operations</td></tr><tr><td>Contractor authorization expiry</td><td>12 workers</td><td>Access interruption / control gap</td><td>Contractor Admin</td></tr><tr><td>Outside-duration exception volume</td><td>31 cases</td><td>Manual effort and policy ambiguity</td><td>HR / Operations</td></tr></table></div>
+
+   <div class="panel"><h2>Decisions & Escalations</h2><table><tr><th>Decision</th><th>Why Now</th><th>Recommended Direction</th></tr><tr><td>Site 2 device assessment</td><td>Repeated feed/missing-IN pattern</td><td>Approve technical assessment</td></tr><tr><td>Outside-duration policy</td><td>High manual review volume</td><td>Confirm shift-specific thresholds</td></tr><tr><td>Contractor reminders</td><td>12 upcoming expiries</td><td>Enable 30/15/7-day reminders</td></tr><tr><td>Performance targets</td><td>No approved baseline</td><td>Set post-pilot benchmarks</td></tr></table></div>
+
+  </div>
+
+  <div class="panel"><h2>Regional Governance View</h2><table><tr><th>Site</th><th>Overall RAG</th><th>Safety</th><th>Operations</th><th>Technology</th><th>Top Corrective Action</th><th>Due</th></tr><tr><td>Site 1</td><td class="ok"><b>GREEN</b></td><td class="ok">Green</td><td class="ok">Green</td><td class="ok">Green</td><td>Sustain automation and validate targets</td><td>Monthly</td></tr><tr><td>Site 2</td><td class="warn"><b>AMBER</b></td><td class="warn">Amber</td><td class="warn">Amber</td><td class="bad">Red</td><td>Resolve device/feed reliability and exception backlog</td><td>[TBD]</td></tr><tr><td>Future Site 3</td><td><b>PLANNING</b></td><td>N/A</td><td>N/A</td><td>N/A</td><td>Confirm design, devices, routes and readiness criteria</td><td>[TBD]</td></tr></table></div>
+
+  <div class="panel"><h2>Leadership Action Tracker</h2><table><tr><th>Action</th><th>Business Outcome</th><th>Executive Sponsor</th><th>Owner</th><th>Status</th><th>Evidence of Success</th></tr><tr><td>Stabilize Site 2 integration</td><td>Improve movement accountability</td><td>[TBD]</td><td>IT / Security</td><td class="warn">In review</td><td>Availability and missing-IN reduction</td></tr><tr><td>Approve policy baselines</td><td>Consistent exception classification</td><td>[TBD]</td><td>HR / Operations</td><td>New</td><td>Approved shift/site thresholds</td></tr><tr><td>Automate contractor renewals</td><td>Reduce access disruption</td><td>[TBD]</td><td>Contractor Admin</td><td>Proposed</td><td>Expiry exceptions reduced</td></tr></table></div>
+
+  <div class="note"><b>Management interpretation:</b> All figures are illustrative. The production report should compare actual sites, shifts, workforce categories and periods only after approved baselines, targets, Timewatch data quality and policy thresholds are established.</div>
+
+ </section>
+
+ <section class="screen" data-name="Detailed Analytics">
+
+  <div class="toolbar"><select><option>Last 30 Days</option><option>Last 7 Days</option><option>Quarter</option></select><select><option>All Sites</option><option>Site 1</option><option>Site 2</option></select><select><option>All Shifts</option><option>Shift A</option><option>Shift B</option><option>Shift C</option></select><button class="btn alt">Export Analysis</button></div>
+
+  <div class="cards"><div class="card"><div class="k">Total Movements</div><div class="v">12,418</div></div><div class="card"><div class="k">Exception Rate</div><div class="v warn">5.7%</div></div><div class="card"><div class="k">Unmatched Events</div><div class="v bad">23</div></div><div class="card"><div class="k">Technical Availability</div><div class="v ok">99.0%</div></div></div>
+
+  <div class="grid2"><div class="panel"><h2>Exception Root Causes</h2><table><tr><th>Cause</th><th>Cases</th><th>Share</th><th>Recommended response</th></tr><tr><td>Missed punch</td><td>18</td><td>29%</td><td>Worker/gate process reinforcement</td></tr><tr><td>Device/feed issue</td><td>15</td><td>24%</td><td>Technical remediation</td></tr><tr><td>Policy threshold</td><td>13</td><td>21%</td><td>Review configuration against approved policy</td></tr><tr><td>Delayed event</td><td>9</td><td>15%</td><td>Latency monitoring</td></tr><tr><td>Unknown</td><td>7</td><td>11%</td><td>Improve reconciliation evidence</td></tr></table></div><div class="panel"><h2>Shift Comparison</h2><table><tr><th>Shift</th><th>Movements</th><th>Exception %</th><th>Avg Review</th><th>Interpretation</th></tr><tr><td>A</td><td>4,820</td><td class="ok">3.9%</td><td>13 min</td><td>Stable</td></tr><tr><td>B</td><td>4,132</td><td class="warn">6.4%</td><td>21 min</td><td>Review local process</td></tr><tr><td>C</td><td>3,466</td><td class="bad">7.1%</td><td>25 min</td><td>Higher manual demand</td></tr></table></div></div>
+
+  <div class="grid2"><div class="panel"><h2>Gate / Device Concentration</h2><table><tr><th>Gate / Device</th><th>Events</th><th>Exceptions</th><th>Exception Rate</th></tr><tr><td>Site 1 Main OUT</td><td>4,210</td><td>51</td><td>1.2%</td></tr><tr><td>Site 2 Main IN</td><td>3,882</td><td class="bad">186</td><td class="bad">4.8%</td></tr><tr><td>Site 2 Main OUT</td><td>3,640</td><td>69</td><td>1.9%</td></tr></table></div><div class="panel"><h2>Trend & Benefit Tracking</h2><table><tr><th>Measure</th><th>Baseline</th><th>Current</th><th>Improvement</th></tr><tr><td>Manual review volume</td><td>[TBD]</td><td>5.7%</td><td>Measure after pilot</td></tr><tr><td>Average exception closure</td><td>[TBD]</td><td>18 min</td><td>Measure after SLA approval</td></tr><tr><td>Unresolved movement aging</td><td>[TBD]</td><td>7 open</td><td>Measure same-shift closure</td></tr><tr><td>Paper/manual entries</td><td>[TBD]</td><td>41</td><td>Target fallback only</td></tr></table></div></div>
+
+ </section>
+
+ <section class="screen" data-name="Case 360 & Relationships">
+
+  <div class="toolbar"><input placeholder="Search employee, contractor, visitor, movement, pass, exception or action"><button class="btn">Search</button></div>
+
+  <div class="panel"><h2>Movement Case 360 • M-20261109-001027</h2><p><span class="chip">Employee E1142</span><span class="chip">Site 1</span><span class="chip">Meal Policy MP-01</span><span class="chip">Timewatch Event TW-887623</span><span class="chip">Exception X1042</span><span class="chip">Action IA-014</span></p><div class="grid2"><div class="linkbox"><h3>Person & Authorization</h3><p><b>Person:</b> E1142 • Employee • Home Site 1</p><p><b>Shift:</b> Shift B • Roster RS-1109-B</p><p><b>Applicable policy:</b> Site 1 Meal Policy MP-01</p><p><b>Other authorization:</b> No Green Pass; no external Gate Pass</p></div><div class="linkbox"><h3>Source Evidence</h3><p><b>Timewatch OUT:</b> TW-887623 • 12:38:04</p><p><b>Device:</b> TW-S1-G2-OUT • Healthy</p><p><b>Return IN:</b> Not received</p><p><b>Feed status:</b> Healthy at exception time</p></div></div><div class="grid2" style="margin-top:12px"><div class="linkbox"><h3>Exception & Resolution</h3><p><b>Exception:</b> Outside-duration threshold exceeded</p><p><b>Owner:</b> Security A • SLA 30 min [TBD]</p><p><b>Status:</b> Under review</p><p><b>Resolution:</b> Pending evidence</p></div><div class="linkbox"><h3>Improvement Linkage</h3><p><b>Pattern:</b> 31 similar cases this period</p><p><b>Risk:</b> R-04 Policy ambiguity / manual effort</p><p><b>Improvement:</b> IA-014 Review shift-specific thresholds</p><p><b>Success measure:</b> Valid exception reduction without safety loss</p></div></div></div>
+
+  <div class="panel"><h2>End-to-End Traceability Timeline</h2><table><tr><th>Time</th><th>Record Type</th><th>Record</th><th>Relationship</th><th>Status</th></tr><tr><td>12:38:04</td><td>Source event</td><td>TW-887623</td><td>Created movement M-...1027</td><td>Immutable</td></tr><tr><td>12:38:06</td><td>Movement</td><td>M-...1027</td><td>Policy MP-01 applied</td><td>Open</td></tr><tr><td>13:18:00</td><td>Exception</td><td>X1042</td><td>Threshold exceeded</td><td>Assigned</td></tr><tr><td>13:21:00</td><td>Risk signal</td><td>R-04</td><td>Included in trend</td><td>Monitored</td></tr><tr><td>13:30:00</td><td>Improvement action</td><td>IA-014</td><td>Policy review</td><td>Proposed</td></tr></table></div>
+
+ </section>
+
+ <section class="screen" data-name="Solution Coverage & Gaps">
+
+  <div class="panel"><h2>Solution Coverage Summary</h2><p>This view separates <b>confirmed requirements</b>, <b>solution coverage</b>, <b>validation dependencies</b>, and <b>optional/future capabilities</b>. A capability is no longer shown as “missing” merely because it has not been validated.</p></div>
+
+  <div class="cards"><div class="card"><div class="k">Confirmed & Covered</div><div class="v ok">12</div></div><div class="card"><div class="k">Covered • Needs Validation</div><div class="v warn">8</div></div><div class="card"><div class="k">Confirmed • Design Needed</div><div class="v bad">2</div></div><div class="card"><div class="k">Optional / Future</div><div class="v">4</div></div></div>
+
+  <div class="panel"><h2>A. Confirmed Business Requirements and Coverage</h2><table><tr><th>Capability</th><th>Requirement Source</th><th>Application Coverage</th><th>Remaining Confirmation</th><th>Status</th></tr>
+
+  <tr><td>Timewatch attendance integration</td><td>Confirmed existing attendance system</td><td>Timewatch Health + movement-event integration</td><td>API/feed, event ID, site/device/direction, latency, outage behavior</td><td class="warn">Covered • Validate integration</td></tr>
+
+  <tr><td>Employee ID / master</td><td>Current register + confirmed feature</td><td>Employee Access & Passes</td><td>Authoritative employee master, fields, sync frequency</td><td class="warn">Covered • Validate source</td></tr>
+
+  <tr><td>Employee Pass</td><td>Confirmed feature</td><td>Employee Access & Passes</td><td>Exact purpose vs normal site access; validity/approval</td><td class="warn">Covered • Define rule</td></tr>
+
+  <tr><td>Green Pass</td><td>Confirmed feature</td><td>Green Pass module + journey tracking</td><td>Eligibility, approver, validity, site scope</td><td class="warn">Covered • Define policy</td></tr>
+
+  <tr><td>Gate Pass</td><td>Confirmed feature + register process</td><td>Gate Pass request/approval/movement matching</td><td>Movement categories, approval matrix, emergency override</td><td class="warn">Covered • Define policy</td></tr>
+
+  <tr><td>Lunch 1–2 PM punch-out</td><td>Confirmed current input</td><td>Lunch / outside-premises monitoring</td><td>Whether rule is window, duration or both; grace; shifts; exemptions</td><td class="warn">Covered • Validate policy</td></tr>
+
+  <tr><td>Missing ID card</td><td>Confirmed feature</td><td>Temporary Access workflow</td><td>Identity-verification method, authorized-person list, validity</td><td class="warn">Covered • Validate control</td></tr>
+
+  <tr><td>Mobile Submit / HR reason</td><td>Confirmed feature</td><td>Mobile & HR Regularization</td><td>Eligible request types, approver, SLA, attachments</td><td class="warn">Covered • Validate workflow</td></tr>
+
+  <tr><td>Alcohol Check</td><td>Confirmed feature + current reference sheet</td><td>Safety & Alcohol Check</td><td>Approved EHS/HR thresholds, retest/action rules, device, privacy/retention</td><td class="warn">Covered • Policy required</td></tr>
+
+  <tr><td>Visitor Pass / register</td><td>Current visitor pass/register</td><td>Visitor Management</td><td>Mandatory fields, host approval, ID verification, retention</td><td class="ok">Covered</td></tr>
+
+  <tr><td>Visitor PPE / helmet quantity</td><td>Current visitor register</td><td>Configurable PPE issue/return</td><td>Which PPE types are issued and return rules</td><td class="ok">Covered</td></tr>
+
+  <tr><td>RGP</td><td>Confirmed feature</td><td>Material Gate - RGP & NRGP</td><td>Approval chain, material master, partial return, due-date rules</td><td class="warn">Covered • Define process</td></tr>
+
+  <tr><td>NRGP</td><td>Confirmed feature</td><td>Material Gate - RGP & NRGP</td><td>Approval chain, material master, valuation/document requirements</td><td class="warn">Covered • Define process</td></tr>
+
+  <tr><td>Contractor Management</td><td>Holistic factory scope</td><td>Separate Contractor module</td><td>Actual contractor master, work orders, induction/certification rules</td><td class="warn">Covered • Validate scope</td></tr>
+
+  <tr><td>Control Tower / real-time transparency</td><td>Business objective</td><td>Security Control Tower</td><td>Approved KPI definitions and refresh/SLA</td><td class="ok">Covered</td></tr>
+
+  <tr><td>Operational insights / improvement</td><td>Confirmed objective</td><td>Operational Insights + Executive Reports</td><td>Baselines, targets, governance cadence and action owners</td><td class="ok">Covered</td></tr>
+
+  </table></div>
+
+  <div class="grid2">
+
+   <div class="panel"><h2>B. Confirmed Requirements Still Needing Design Detail</h2><ol><li><b>RGP / NRGP end-to-end control:</b> material master, quantity/UOM, approvals, gate verification, partial/full returns, overdue handling, cancellation and audit.</li><li><b>Alcohol-check governance:</b> approved EHS/HR policy, test-device source, clearance states, retest workflow, restricted access, retention and escalation. The photographed BAC reference should not itself become the system policy.</li><li><b>Employee Pass definition:</b> clarify how Employee Pass differs from base employee identity/access and one-time Gate Pass.</li><li><b>Lunch rule:</b> confirm 1–2 PM applicability by workforce/shift and whether late return is measured by return time, duration, or both.</li><li><b>Missing ID:</b> define identity-proofing and authorized-person approval to avoid a manual bypass loophole.</li><li><b>Mobile HR Regularization:</b> define which original movement/Timewatch event must be linked and whether approval can alter interpretation only, not the source event.</li></ol></div>
+
+   <div class="panel"><h2>C. Optional / Future Capabilities — Do Not Treat as Current Scope</h2><table><tr><th>Capability</th><th>Why It May Matter</th><th>When to Add</th></tr><tr><td>Vehicle Gate Management</td><td>Useful if vehicle entry/exit becomes a separate operational requirement</td><td>Only after confirmed business scope</td></tr><tr><td>Weighbridge integration</td><td>Useful for material/logistics movement</td><td>Only if current/future weighbridge process is in scope</td></tr><tr><td>Permit-to-Work / area access</td><td>Can strengthen contractor/EHS control</td><td>Only after EHS confirms requirement and source system</td></tr><tr><td>Zone-level location</td><td>Needed if exact internal-area visibility is required</td><td>Requires access-control/zone sensors; Timewatch gate events alone are insufficient</td></tr></table><div class="note">These items are architecture extension points, not confirmed gaps in today's requested scope.</div></div>
+
+  </div>
+
+  <div class="panel"><h2>D. Cross-Module Relationship & Source-of-Truth Map</h2><table><tr><th>Business Object</th><th>Primary Source / Owner</th><th>Related Records</th><th>Must Feed</th></tr>
+
+  <tr><td>Employee</td><td>Authoritative employee master [TBD]</td><td>Employee Pass, Green Pass, Gate Pass, shift, missing-ID, HR regularization</td><td>Movement, muster, reporting</td></tr>
+
+  <tr><td>Timewatch event</td><td>Timewatch</td><td>Employee/contractor, site, device, direction, timestamp</td><td>Movement/journey, exception, audit</td></tr>
+
+  <tr><td>Movement / Journey</td><td>Gate Management</td><td>Authorization + source events + policy</td><td>Control Tower, exception, insights</td></tr>
+
+  <tr><td>Visitor</td><td>Visitor Management</td><td>Host, pass, badge, vehicle, PPE, IN/OUT</td><td>Inside count, overdue exit, muster, visitor history</td></tr>
+
+  <tr><td>Contractor</td><td>Contractor master [TBD]</td><td>Company, work order, safety/training, authorization, movement</td><td>Presence, exceptions, muster, reporting</td></tr>
+
+  <tr><td>RGP / NRGP</td><td>Material Gate</td><td>Material, requester, approver, responsible person, vehicle, gate event, return</td><td>Material dashboard, overdue exception, executive reporting</td></tr>
+
+  <tr><td>Safety clearance</td><td>EHS-authorized process</td><td>Person, test reference, clearance status, restricted details</td><td>Access decision, safety exception, restricted audit</td></tr>
+
+  <tr><td>Exception</td><td>Exception Engine</td><td>Movement/material/visitor/technical source record</td><td>Owner, SLA, root cause, risk, improvement action</td></tr>
+
+  <tr><td>Improvement Action</td><td>Governance owner</td><td>Risk, root cause, owner, due date, baseline</td><td>Post-change effectiveness and leadership reporting</td></tr>
+
+  </table></div>
+
+  <div class="panel"><h2>E. Controls Preventing Double Counting or Broken Traceability</h2><table><tr><th>Control</th><th>Required Behavior</th></tr>
+
+  <tr><td>One source event, many interpretations</td><td>Keep Timewatch event immutable; movement/regularization references the same event ID rather than copying/replacing it.</td></tr>
+
+  <tr><td>Employee Pass vs Green Pass vs Gate Pass</td><td>Authorization precedence must be explicit so one OUT event does not create multiple journeys/passes.</td></tr>
+
+  <tr><td>Technical outage vs person exception</td><td>Device/feed incident must suppress or downgrade affected employee-level alerts.</td></tr>
+
+  <tr><td>Visitor inside count</td><td>Derived from checked-in visit with no valid check-out; badge/PPE return is linked but does not independently alter presence.</td></tr>
+
+  <tr><td>RGP open quantity</td><td>Track line-level issued quantity minus accepted return quantity; support partial return without closing remaining balance.</td></tr>
+
+  <tr><td>Regularization</td><td>Create an adjustment/decision linked to original evidence; never silently replace source timestamps.</td></tr>
+
+  <tr><td>Executive metrics</td><td>Every KPI must drill to its population and use a documented denominator, timeframe and exclusions.</td></tr>
+
+  </table></div>
+
+  <div class="grid2"><div class="panel"><h2>F. Validation Before Build</h2><ul><li>Timewatch interface and actual event fields</li><li>Employee master and shift/roster source</li><li>Employee Pass definition and authorization precedence</li><li>Green Pass eligibility and validity</li><li>Gate Pass categories and approval matrix</li><li>Lunch rule for every relevant shift/workforce group</li><li>Missing-ID verification and authorized-person governance</li><li>Alcohol-check approved EHS/HR policy and privacy controls</li><li>Visitor mandatory fields, PPE catalogue and badge process</li><li>Contractor scope and safety controls</li><li>RGP/NRGP fields, material source, approval and return rules</li><li>Exception owners, SLA, escalation and closure evidence</li></ul></div><div class="panel"><h2>G. Delivery Readiness</h2><table><tr><th>Workstream</th><th>Output Needed</th><th>Status</th></tr><tr><td>As-Is validation</td><td>Confirm paper-register workflows and current approvals</td><td class="warn">Open</td></tr><tr><td>Business rules</td><td>Pass, lunch, visitor, RGP/NRGP, missing-ID rules</td><td class="warn">Open</td></tr><tr><td>Safety/EHS</td><td>Approved alcohol-check workflow and data access</td><td class="warn">Open</td></tr><tr><td>Integration</td><td>Timewatch + master-data interface specification</td><td class="warn">Open</td></tr><tr><td>Data governance</td><td>Retention, role access, audit and sensitive-data handling</td><td class="warn">Open</td></tr><tr><td>Pilot</td><td>Two-site scope, representative shifts, controls and success KPIs</td><td>Plan after above decisions</td></tr></table></div></div>
+
+ </section>
+
+ <section class="screen" data-name="Administration"><div class="grid2"><div class="panel"><h2>Sites & Routes</h2><table><tr><th>Site</th><th>Status</th></tr><tr><td>Site 1</td><td class="ok">Active</td></tr><tr><td>Site 2</td><td class="ok">Active</td></tr><tr><td>Site 3</td><td>Future</td></tr></table><h3>Route thresholds</h3><div class="formrow"><label>Site 1 → Site 2</label><input placeholder="Normal / Warning / Escalation"></div><div class="formrow"><label>Site 2 → Site 1</label><input placeholder="Normal / Warning / Escalation"></div></div><div class="panel"><h2>Shift & Movement Policy</h2><div class="formrow"><label>Workforce Group</label><select><option>Permanent Shop-floor Workers</option><option>Contract Workers</option><option>Managers</option></select></div><div class="formrow"><label>Meal Window</label><input value="12:00 - 14:30"></div><div class="formrow"><label>Permitted Duration</label><input placeholder="TBD minutes"></div><div class="formrow"><label>Escalation</label><select><option>Security HOD + Supervisor</option></select></div><button class="btn">Save Policy</button></div></div></section>
+
+ <div class="foot">Concept prototype only. Names, counts, thresholds, route times and policy values are illustrative placeholders.</div>
+
+</main>
+
+</div>
+
+<script>
+
+const names=['Security Control Tower','Worker Kiosk','Employee Access & Passes','Active Movements','Exceptions','Green Pass','Create Green Pass','Gate Pass','Mobile & HR Regularization','Approvals','Safety & Alcohol Check','Timewatch Health','Visitor Management','Contractor Management','Material Gate - RGP & NRGP','Emergency Muster','Operational Insights','Executive Reports','Detailed Analytics','Case 360 & Relationships','Solution Coverage & Gaps','Administration'];
+
+const nav=document.getElementById('nav');
+
+names.forEach((n,i)=>{const b=document.createElement('button');b.textContent=n;b.onclick=()=>show(n);if(i===0)b.classList.add('active');nav.appendChild(b)});
+
+function show(name){document.querySelectorAll('.screen').forEach(s=>s.classList.toggle('active',s.dataset.name===name));document.querySelectorAll('.nav button').forEach(b=>b.classList.toggle('active',b.textContent===name));document.getElementById('screenTitle').textContent=name;window.scrollTo({top:0,behavior:'smooth'});} 
+
+</script>
+
+</body></html>
+

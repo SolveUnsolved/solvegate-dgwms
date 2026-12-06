@@ -1,0 +1,132 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:padding="16dp"
+    android:background="#F5F7FA">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical">
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="VISITOR MANAGEMENT &amp; PPE ISSUANCE"
+            android:textSize="18sp"
+            android:textStyle="bold"
+            android:textColor="#17365D"
+            android:layout_marginBottom="12dp"/>
+
+        <!-- Visitor Registration Form -->
+        <com.google.android.material.card.MaterialCardView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="16dp"
+            app:cardCornerRadius="8dp"
+            app:cardElevation="2dp">
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:padding="16dp">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="New Visitor Check-in"
+                    android:textSize="16sp"
+                    android:textStyle="bold"
+                    android:textColor="#17365D"
+                    android:layout_marginBottom="12dp"/>
+
+                <EditText
+                    android:id="@+id/etVisitorName"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:hint="Visitor Name"
+                    android:layout_marginBottom="8dp"/>
+
+                <EditText
+                    android:id="@+id/etContactNo"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:hint="Contact Mobile"
+                    android:inputType="phone"
+                    android:layout_marginBottom="8dp"/>
+
+                <EditText
+                    android:id="@+id/etCompany"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:hint="Company / Organization"
+                    android:layout_marginBottom="8dp"/>
+
+                <EditText
+                    android:id="@+id/etHostEmpId"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:hint="Host Employee ID (e.g. E1005)"
+                    android:layout_marginBottom="8dp"/>
+
+                <EditText
+                    android:id="@+id/etBadgeNo"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:hint="Issued Badge No. (e.g. B-22)"
+                    android:layout_marginBottom="12dp"/>
+
+                <!-- PPE Checklist Grid -->
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Configurable PPE Issued"
+                    android:textStyle="bold"
+                    android:textColor="#17365D"
+                    android:layout_marginBottom="8dp"/>
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal"
+                    android:layout_marginBottom="12dp">
+                    <CheckBox android:id="@+id/cbHelmet" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:text="Helmet (1)"/>
+                    <CheckBox android:id="@+id/cbShoes" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:text="Shoes (1)"/>
+                    <CheckBox android:id="@+id/cbVest" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:text="Vest (1)"/>
+                </LinearLayout>
+
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/btnCheckinVisitor"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="CHECK IN VISITOR"
+                    android:backgroundTint="#2F75B5"/>
+
+            </LinearLayout>
+        </com.google.android.material.card.MaterialCardView>
+
+        <!-- Active Visitors Inside -->
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Visitors Currently Inside Premises"
+            android:textSize="16sp"
+            android:textStyle="bold"
+            android:textColor="#17365D"
+            android:layout_marginBottom="8dp"/>
+
+        <TextView
+            android:id="@+id/tvVisitorList"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:background="#FFFFFF"
+            android:padding="12dp"
+            android:fontFamily="monospace"
+            android:textSize="12sp"
+            android:textColor="#1F2937"
+            android:text="Loading active visitor log..."/>
+
+    </LinearLayout>
+</ScrollView>

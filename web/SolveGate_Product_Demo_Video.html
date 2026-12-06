@@ -1,0 +1,710 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>SolveGate™ Enterprise — Official Product Showcase</title>
+<style>
+:root {
+  --navy: #0f172a;
+  --navy-dark: #090d16;
+  --blue: #2563eb;
+  --blue-hover: #1d4ed8;
+  --lt-blue: #38bdf8;
+  --bg: #0b0f19;
+  --card: #1e293b;
+  --text: #f8fafc;
+  --muted: #94a3b8;
+  --green: #10b981;
+  --green-bg: #ecfdf5;
+  --green-border: #a7f3d0;
+  --red: #ef4444;
+  --red-bg: #fef2f2;
+  --red-border: #fca5a5;
+  --amber: #f59e0b;
+  --amber-bg: #fffbeb;
+}
+
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-height: 100vh;
+  padding: 24px 16px;
+}
+
+.header-banner { text-align: center; margin-bottom: 20px; }
+.header-banner h1 { margin: 0 0 6px; font-size: 24px; font-weight: 800; color: white; letter-spacing: -0.5px; }
+.header-banner p { margin: 0; color: var(--muted); font-size: 13px; font-weight: 500; }
+.pill-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 14px;
+  background: #1e293b;
+  color: var(--lt-blue);
+  border: 1px solid #334155;
+  border-radius: 999px;
+  font-weight: 700;
+  font-size: 11px;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+  margin-bottom: 10px;
+}
+
+/* 16:9 Video Player Container */
+.video-frame {
+  position: relative;
+  width: 100%;
+  max-width: 1040px;
+  aspect-ratio: 16 / 9;
+  background: #090d16;
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: 0 25px 50px -12px rgba(0,0,0,0.85), 0 0 0 1px rgba(255,255,255,0.12);
+  display: flex;
+  flex-direction: column;
+}
+
+/* Simulated App Screen Canvas inside Player */
+.screen-canvas {
+  flex: 1;
+  position: relative;
+  background: #f8fafc;
+  color: #0f172a;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Enterprise App Header inside Canvas */
+.app-header {
+  background: var(--navy);
+  color: white;
+  padding: 12px 20px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid #1e293b;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.2);
+}
+.app-brand { display: flex; align-items: center; gap: 10px; }
+.app-brand-title { font-size: 17px; font-weight: 800; letter-spacing: -0.3px; color: white; }
+.app-brand-sub { font-size: 11px; color: var(--muted); font-weight: 500; margin-top: 1px; }
+
+.rbac-badge {
+  background: rgba(56, 189, 248, 0.15);
+  border: 1px solid rgba(56, 189, 248, 0.35);
+  padding: 4px 12px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 700;
+  color: #38bdf8;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+/* App Main Content Layout */
+.app-body {
+  flex: 1;
+  padding: 16px 20px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  animation: fadeIn 0.35s ease-out;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(4px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.cards-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px;
+}
+.stat-card {
+  background: white;
+  padding: 12px 14px;
+  border-radius: 10px;
+  border: 1px solid #cbd5e1;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.04);
+}
+.stat-card .lbl { font-size: 10px; color: #64748b; font-weight: 700; text-transform: uppercase; letter-spacing: 0.3px; }
+.stat-card .val { font-size: 22px; font-weight: 800; color: var(--navy); margin-top: 3px; }
+
+.content-panel {
+  background: white;
+  border-radius: 10px;
+  border: 1px solid #cbd5e1;
+  padding: 14px 16px;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.04);
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+.content-panel h3 { margin: 0 0 4px; font-size: 14px; color: var(--navy); font-weight: 700; }
+.feature-desc-text { font-size: 11px; color: #64748b; margin-bottom: 12px; font-weight: 500; line-height: 1.4; }
+
+/* Table Styling inside Demo Canvas */
+table.demo-table { width: 100%; border-collapse: collapse; font-size: 11px; }
+table.demo-table th { background: #f1f5f9; color: var(--navy); text-align: left; padding: 8px 10px; font-weight: 700; border-bottom: 2px solid #cbd5e1; }
+table.demo-table td { padding: 8px 10px; border-bottom: 1px solid #e2e8f0; vertical-align: middle; }
+
+/* Notification Banner Overlay inside Demo Canvas */
+.demo-banner {
+  padding: 10px 14px;
+  border-radius: 8px;
+  font-weight: 700;
+  font-size: 11px;
+  margin-bottom: 10px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.demo-banner.green { background: #ecfdf5; color: #047857; border: 1px solid #a7f3d0; }
+.demo-banner.red { background: #fef2f2; color: #b91c1c; border: 1px solid #fca5a5; }
+
+/* Clean Subtitle Caption Bar */
+.caption-bar {
+  position: absolute;
+  bottom: 56px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: rgba(15, 23, 42, 0.94);
+  color: white;
+  padding: 10px 22px;
+  border-radius: 30px;
+  font-size: 12px;
+  font-weight: 600;
+  text-align: center;
+  border: 1px solid rgba(255,255,255,0.18);
+  box-shadow: 0 10px 25px rgba(0,0,0,0.5);
+  z-index: 8000;
+  max-width: 92%;
+  backdrop-filter: blur(8px);
+}
+
+/* Control Bar */
+.player-controls {
+  height: 48px;
+  background: #0f172a;
+  border-top: 1px solid #1e293b;
+  display: flex;
+  align-items: center;
+  padding: 0 16px;
+  gap: 12px;
+  z-index: 9000;
+}
+.btn-ctrl {
+  background: transparent;
+  border: 0;
+  color: white;
+  font-size: 13px;
+  cursor: pointer;
+  padding: 6px 12px;
+  border-radius: 6px;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  transition: background 0.15s ease;
+}
+.btn-ctrl:hover { background: rgba(255,255,255,0.1); }
+.progress-track { flex: 1; height: 6px; background: #334155; border-radius: 3px; position: relative; cursor: pointer; }
+.progress-fill { height: 100%; background: var(--blue); border-radius: 3px; width: 0%; transition: width 0.1s linear; }
+.time-display { font-size: 11px; font-weight: 700; color: var(--muted); font-family: monospace; }
+
+/* Embed Box */
+.embed-box {
+  width: 100%;
+  max-width: 1040px;
+  background: var(--card);
+  border: 1px solid #334155;
+  border-radius: 12px;
+  padding: 16px 20px;
+  margin-top: 20px;
+}
+.embed-box h3 { margin: 0 0 4px; font-size: 14px; color: white; font-weight: 700; }
+.embed-box p { margin: 0 0 10px; font-size: 12px; color: var(--muted); }
+textarea.embed-code {
+  width: 100%; height: 55px; background: #0f172a; border: 1px solid #334155; color: #38bdf8; font-family: monospace; font-size: 11px; padding: 10px; border-radius: 6px; resize: none;
+}
+</style>
+</head>
+<body>
+
+<div class="header-banner">
+  <div class="pill-badge">
+    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+    Enterprise Product Showcase
+  </div>
+  <h1>SolveGate™ Enterprise — Official Product Video</h1>
+  <p>Continuous Voiceover Audio • Role-Based Access Control (RBAC) • Full Enterprise Capabilities</p>
+</div>
+
+<!-- 16:9 Video Player Container -->
+<div class="video-frame">
+  <div class="screen-canvas" id="demoCanvas">
+
+    <!-- Top App Bar inside Demo -->
+    <div class="app-header">
+      <div class="app-brand">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#38bdf8" stroke-width="2.5"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+        <div>
+          <div class="app-brand-title">SolveGate™ Enterprise</div>
+          <div class="app-brand-sub">Smart Industrial Access & Gate Intelligence Platform</div>
+        </div>
+      </div>
+      <div style="display:flex;gap:8px;align-items:center;">
+        <span class="rbac-badge" id="rbacBadge">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+          <span id="rbacText">RBAC: System Overview</span>
+        </span>
+      </div>
+    </div>
+
+    <!-- Main Canvas Dynamic Body -->
+    <div class="app-body" id="appBody">
+      <!-- Dynamically filled by scenes -->
+    </div>
+
+    <!-- Voiceover Subtitle Caption Bar -->
+    <div class="caption-bar" id="captionText">SolveGate™ Enterprise — Click PLAY DEMO to Start Product Video</div>
+  </div>
+
+  <!-- Player Controls -->
+  <div class="player-controls">
+    <button class="btn-ctrl" id="btnPlay" onclick="togglePlay()">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" id="playIcon"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+      <span id="btnPlayText">PLAY DEMO</span>
+    </button>
+    <button class="btn-ctrl" id="btnAudio" onclick="toggleAudio()" title="Mute/Unmute Voiceover">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14M15.54 8.46a5 5 0 0 1 0 7.07"/></svg>
+      <span id="btnAudioText">Audio On</span>
+    </button>
+    <div class="progress-track" onclick="seek(event)">
+      <div class="progress-fill" id="progressFill"></div>
+    </div>
+    <div class="time-display" id="timeDisplay">0:00 / 1:32</div>
+    <button class="btn-ctrl" onclick="toggleFullscreen()" title="Fullscreen">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3"/></svg>
+    </button>
+  </div>
+</div>
+
+<!-- Embed Code Section -->
+<div class="embed-box">
+  <h3>Website Embed Snippet</h3>
+  <p>Copy and paste this snippet into your corporate landing page or portal:</p>
+  <textarea class="embed-code" readonly onclick="this.select()"><iframe src="https://solvegate.solveunsolved.com/SolveGate_Product_Demo_Video.html" width="100%" height="560" frameborder="0" allowfullscreen style="border-radius:16px;box-shadow:0 25px 50px -12px rgba(0,0,0,0.5);"></iframe></textarea>
+</div>
+
+<script>
+let isPlaying = false;
+let isMuted = false;
+let currentTime = 0;
+const totalTime = 92; // 92 seconds total
+let timer = null;
+let lastSpokenIndex = -1;
+
+const scenes = [
+  {
+    start: 0,
+    end: 8,
+    role: "RBAC: Enterprise Overview",
+    speech: "Welcome to SolveGate Enterprise, featuring role-based access control for multi-site industrial operations.",
+    caption: "Role-Based Access Control (RBAC) — Multi-Tenant Role Permissions & Site Scopes",
+    render: () => `
+      <div style="background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%); color:white; padding:28px 36px; border-radius:12px; text-align:center; margin:auto; max-width:620px; box-shadow:0 20px 40px rgba(0,0,0,0.4); border:1px solid rgba(255,255,255,0.1);">
+        <div style="display:inline-flex;align-items:center;gap:8px;background:rgba(56,189,248,0.12);border:1px solid rgba(56,189,248,0.3);padding:4px 14px;border-radius:999px;font-size:11px;font-weight:700;color:#38bdf8;margin-bottom:12px;">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+          ENTERPRISE PLATFORM SHOWCASE
+        </div>
+        <div style="font-size:28px;font-weight:800;margin-bottom:4px;letter-spacing:-0.5px;color:white;">SolveGate™ Enterprise</div>
+        <div style="font-size:13px;color:#94a3b8;font-weight:500;margin-bottom:16px;">Multi-Site Gate Intelligence & Workforce Clearance</div>
+
+        <div style="text-align:left;background:rgba(255,255,255,0.06);padding:14px 18px;border-radius:8px;font-size:11px;line-height:1.6;border:1px solid rgba(255,255,255,0.08);">
+          <div style="font-weight:700;color:#38bdf8;margin-bottom:6px;font-size:12px;display:flex;align-items:center;gap:6px;">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+            Role-Based Access Control (RBAC) Architecture:
+          </div>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:4px;">
+            <div><span style="color:#38bdf8;font-weight:700;">Ops Lead:</span> Multi-Site Control Tower</div>
+            <div><span style="color:#38bdf8;font-weight:700;">Security:</span> Green Pass & Express Visitor</div>
+            <div><span style="color:#38bdf8;font-weight:700;">Shift Lead:</span> Emergency Telephonic Overrides</div>
+            <div><span style="color:#38bdf8;font-weight:700;">EHS Officer:</span> Breathalyzer Fitness Matrix</div>
+            <div><span style="color:#38bdf8;font-weight:700;">Dispatch:</span> Material Pass (RGP/NRGP)</div>
+            <div><span style="color:#38bdf8;font-weight:700;">Admin:</span> White-Label Tenant Configurator</div>
+          </div>
+        </div>
+      </div>
+    `
+  },
+  {
+    start: 8,
+    end: 17,
+    role: "[DIR-901] Operations Lead",
+    speech: "For Operations Leads, the Control Tower monitors real-time plant headcount, overstay SLA alerts, and returns.",
+    caption: "Real-Time Control Tower ([DIR-901] Ops Lead) — Live Headcount & SLA Duration Audits",
+    render: () => `
+      <div class="cards-grid">
+        <div class="stat-card"><div class="lbl">Site 1 Headcount</div><div class="val">1,245</div></div>
+        <div class="stat-card"><div class="lbl">Site 2 Headcount</div><div class="val">684</div></div>
+        <div class="stat-card"><div class="lbl">In Transit</div><div class="val" style="color:var(--green);">18</div></div>
+        <div class="stat-card"><div class="lbl">SLA Overrun Alerts</div><div class="val" style="color:var(--amber);">8</div></div>
+      </div>
+      <div class="content-panel">
+        <h3>Real-Time Movement Ingestion & Overstay SLA Audits</h3>
+        <div class="feature-desc-text">Feature: Central executive dashboard tracking live plant headcounts across all site gates with automated duration overstay alerts.</div>
+        <table class="demo-table">
+          <thead><tr><th>Person ID</th><th>Category</th><th>Movement Scope</th><th>From -> To</th><th>OUT Time</th><th>SLA Duration Audit</th><th>Action</th></tr></thead>
+          <tbody>
+            <tr><td><b>E1027</b></td><td>Employee</td><td>Inter-site Transfer</td><td>Site 1 -> Site 2</td><td>13:12</td><td><span style="background:#ecfdf5;color:#047857;padding:3px 8px;border-radius:4px;font-weight:bold;">In Transit (8m)</span></td><td><button style="background:#047857;color:white;border:0;padding:4px 8px;border-radius:4px;font-weight:bold;cursor:pointer;">MARK RETURNED</button></td></tr>
+            <tr><td><b>E1142</b></td><td>Employee</td><td>Meal Break</td><td>Site 1 -> Site 1</td><td>12:38</td><td><span style="background:#fef2f2;color:#b91c1c;padding:3px 8px;border-radius:4px;font-weight:bold;">SLA Overrun (42m)</span></td><td><button style="background:#047857;color:white;border:0;padding:4px 8px;border-radius:4px;font-weight:bold;cursor:pointer;">MARK RETURNED</button></td></tr>
+            <tr><td><b>C2189</b></td><td>Contractor</td><td>Official Task</td><td>Site 2 -> Return</td><td>12:15</td><td><span style="background:#f1f5f9;color:#64748b;padding:3px 8px;border-radius:4px;">Completed</span></td><td><span style="color:#64748b;">Returned ✓</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+    `
+  },
+  {
+    start: 17,
+    end: 26,
+    role: "[SEC-101] Security Guard",
+    speech: "Security guards use Active Green Passes to auto-verify operational staff for zero-delay gate clearance.",
+    caption: "Active Green Pass Clearance ([SEC-101] Guard) — Zero-Delay Staff Clearance (GP1001)",
+    render: () => `
+      <div class="content-panel" style="max-width:680px;margin:0 auto;width:100%;">
+        <h3>Worker Ingestion Kiosk & Green Pass Clearance</h3>
+        <div class="feature-desc-text">Feature: Automated gate clearance for frequent staff with active multi-site green passes, eliminating manual supervisor sign-offs.</div>
+        <div class="demo-banner green">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+          ACTIVE GREEN PASS VERIFIED (GP1001) — Multi-Site Scope: Site 1, Site 2 (Valid 365 Days)
+        </div>
+        <div style="display:grid;grid-template-columns:140px 1fr;gap:10px;font-size:12px;align-items:center;">
+          <b>Scanned Person ID:</b> <input value="E1027" style="padding:6px 10px;border:1px solid #cbd5e1;border-radius:6px;font-weight:bold;">
+          <b>Worker Profile:</b> <b style="color:var(--navy);">Operational Staff (Automation Specialist)</b>
+          <b>Movement Type:</b> <select style="padding:6px 10px;border:1px solid #cbd5e1;border-radius:6px;"><option>INTER-SITE (SITE 1 -> SITE 2)</option></select>
+        </div>
+        <button style="margin-top:14px;padding:10px;background:var(--blue);color:white;border:0;border-radius:6px;font-weight:bold;font-size:13px;cursor:pointer;">RECORD MOVEMENT PUNCH</button>
+      </div>
+    `
+  },
+  {
+    start: 26,
+    end: 35,
+    role: "[SEC-101] Security Guard",
+    speech: "For express visitor entry, security checks pre-approval pass codes in under two seconds.",
+    caption: "Express Visitor Entry ([SEC-101] Guard) — 2-Second Pass Code Gate Check-In (VP-7041)",
+    render: () => `
+      <div class="content-panel" style="border:1px solid #93c5fd;background:#f0f9ff;">
+        <h3>Express Visitor Pass Code Verification</h3>
+        <div class="feature-desc-text">Feature: Fast-track gate check-in for expected visitors using pre-issued security pass tokens.</div>
+        <div style="display:flex;gap:8px;margin-bottom:12px;">
+          <input value="VP-7041" style="flex:1;padding:8px 12px;border:1px solid #cbd5e1;border-radius:6px;font-weight:bold;font-size:13px;">
+          <button style="padding:8px 16px;background:var(--navy);color:white;border:0;border-radius:6px;font-weight:bold;cursor:pointer;">VERIFY CODE</button>
+        </div>
+        <div style="background:white;padding:14px;border-radius:8px;border:1px solid #cbd5e1;display:flex;justify-content:space-between;align-items:center;">
+          <div>
+            <div style="font-size:14px;font-weight:bold;color:var(--navy);">Expected Visitor (Vendor Technical Specialist)</div>
+            <div style="font-size:11px;color:#64748b;margin-top:2px;">Contact: 9876500112 | Host Officer: E1005 (Plant Manager)</div>
+            <div style="font-size:11px;color:#047857;font-weight:bold;margin-top:3px;">Purpose: Equipment Servicing • Scheduled: Today (Token: VP-7041)</div>
+          </div>
+          <button style="padding:10px 18px;background:#047857;color:white;border:0;border-radius:6px;font-weight:bold;cursor:pointer;">EXPRESS CHECK-IN</button>
+        </div>
+      </div>
+    `
+  },
+  {
+    start: 35,
+    end: 44,
+    role: "[VISITOR] Smartphone Self-Reg",
+    speech: "Arriving visitors scan gate QR posters on their mobile phones for contactless self-registration.",
+    caption: "Smartphone QR Registration ([VISITOR] Self-Reg) — Gate Poster Onboarding (SELF-8021)",
+    render: () => `
+      <div class="content-panel" style="background:#f8fafc;border:2px dashed #94a3b8;">
+        <div style="display:flex;gap:20px;align-items:center;">
+          <div style="background:white;padding:12px;border-radius:10px;border:1px solid #cbd5e1;text-align:center;">
+            <svg width="75" height="75" viewBox="0 0 100 100">
+              <rect width="100" height="100" fill="white"/>
+              <path d="M10,10 h30 v30 h-30 z M15,15 h20 v20 h-20 z M22,22 h6 v6 h-6 z" fill="#0f172a"/>
+              <path d="M60,10 h30 v30 h-30 z M65,15 h20 v20 h-20 z M72,22 h6 v6 h-6 z" fill="#0f172a"/>
+              <path d="M10,60 h30 v30 h-30 z M15,65 h20 v20 h-20 z M22,72 h6 v6 h-6 z" fill="#0f172a"/>
+            </svg>
+            <div style="font-size:9px;font-weight:bold;color:var(--navy);margin-top:4px;">GATE 1 QR BANNER</div>
+          </div>
+          <div>
+            <h3 style="margin:0 0 4px;">Smartphone Visitor Self-Registration</h3>
+            <div class="feature-desc-text">Feature: Contactless smartphone onboarding allows arriving walk-ins to register on mobile devices, preventing gate entry congestion.</div>
+            <div class="demo-banner green" style="margin-top:6px;">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+              Mobile Self-Registration Pass Code Generated: SELF-8021
+            </div>
+          </div>
+        </div>
+      </div>
+    `
+  },
+  {
+    start: 44,
+    end: 53,
+    role: "[SEC-101] Security Guard",
+    speech: "Guards receive silent watchlist alerts for flagged entrants while displaying discrete capacity codes.",
+    caption: "Stealth Watchlist Defense ([SEC-101] Guard) — Silent Alert & Capacity Masking (ERR-SLOT-409)",
+    render: () => `
+      <div class="demo-banner red" style="padding:10px 14px;">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+        SILENT WATCHLIST BREACH ALERT: Flagged Individual (Mobile: 9988776655) | Visitor Display Code: ERR-SLOT-409
+      </div>
+      <div class="content-panel" style="border:1px solid #fca5a5;">
+        <h3>Silent Watchlist Breach Audit Log</h3>
+        <div class="feature-desc-text">Feature: Barred entrants trigger immediate covert alerts to plant security chiefs while displaying neutral system messages to prevent confrontation.</div>
+        <table class="demo-table">
+          <thead><tr><th>Attempt ID</th><th>Mobile Number</th><th>Entrant Profile</th><th>Timestamp</th><th>Gate ID</th><th>Covert Display Code</th><th>Security Flag Reason</th></tr></thead>
+          <tbody>
+            <tr><td><b>#101</b></td><td><b style="color:var(--red);">9988776655</b></td><td><b>Flagged Individual</b></td><td>10:15 AM</td><td>Site 1 - Gate 1</td><td><span style="background:#fef2f2;color:#b91c1c;padding:2px 6px;border-radius:4px;font-weight:bold;">ERR-SLOT-409</span></td><td style="color:var(--red);font-weight:bold;">EHS Policy Violation & Refused PPE Helmet</td></tr>
+          </tbody>
+        </table>
+      </div>
+    `
+  },
+  {
+    start: 53,
+    end: 61,
+    role: "[LDR-405] Shift Approver",
+    speech: "Shift leads activate telephonic call overrides during network outages for zero downtime.",
+    caption: "Telephonic Fallback Overrides ([LDR-405] Approver) — Zero Downtime Shift Approvals",
+    render: () => `
+      <div class="content-panel">
+        <h3>Pending Pass Approvals & Fallback Overrides</h3>
+        <div class="feature-desc-text">Feature: Multi-tiered approval workflow with phone-call fallback overrides ensuring 100% operational uptime during network outages.</div>
+        <table class="demo-table">
+          <thead><tr><th>Request ID</th><th>Person ID</th><th>Pass Type</th><th>Primary Approver</th><th>Delegate Approver</th><th>Action Options</th></tr></thead>
+          <tbody>
+            <tr><td><b>GP2001</b></td><td>E1142</td><td>Gate Pass</td><td>Department Manager</td><td>Shift In-Charge</td><td>
+              <button style="padding:4px 8px;background:var(--blue);color:white;border:0;border-radius:4px;font-weight:bold;cursor:pointer;">APPROVE</button>
+              <button style="padding:4px 8px;background:#d97706;color:white;border:0;border-radius:4px;font-weight:bold;cursor:pointer;">DELEGATE</button>
+              <button style="padding:4px 8px;background:#dc2626;color:white;border:0;border-radius:4px;font-weight:bold;cursor:pointer;">CALL OVERRIDE</button>
+            </td></tr>
+          </tbody>
+        </table>
+      </div>
+    `
+  },
+  {
+    start: 61,
+    end: 69,
+    role: "[DIS-202] Material Officer",
+    speech: "Material dispatch officers manage returnable equipment dispatches with one-click inventory logging.",
+    caption: "Material Pass RGP/NRGP ([DIS-202] Dispatch) — 1-Click Inventory Return Tracking",
+    render: () => `
+      <div class="content-panel">
+        <h3>Material Gate Passes (Returnable & Non-Returnable)</h3>
+        <div class="feature-desc-text">Feature: Material tracking for Returnable (RGP) and Non-Returnable (NRGP) goods with one-click return logging and inventory auditing.</div>
+        <table class="demo-table">
+          <thead><tr><th>Pass No</th><th>Pass Type</th><th>Material Item Description</th><th>Quantity</th><th>Dispatch Officer</th><th>Out Date</th><th>Return Status</th></tr></thead>
+          <tbody>
+            <tr><td><b>RGP-1028</b></td><td>RGP</td><td><b>Calibration Test Bench Instrument</b></td><td>1 Unit</td><td>Suresh Officer</td><td>04-Nov</td><td><button style="padding:4px 10px;background:#047857;color:white;border:0;border-radius:4px;font-weight:bold;cursor:pointer;">MARK RETURNED</button></td></tr>
+            <tr><td><b>NRGP-1045</b></td><td>NRGP</td><td><b>Scrap Steel Bundles</b></td><td>4 Tons</td><td>Dispatch Team</td><td>09-Nov</td><td><span style="color:#64748b;">Non-Returnable ✓</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+    `
+  },
+  {
+    start: 69,
+    end: 77,
+    role: "[EHS-302] EHS Inspector",
+    speech: "EHS safety inspectors enforce mandatory breathalyzer clearance matrices before gate entry.",
+    caption: "EHS Alcohol Safety Clearance ([EHS-302] Inspector) — Breathalyzer Fitness Matrix",
+    render: () => `
+      <div class="content-panel" style="max-width:660px;margin:0 auto;width:100%;">
+        <h3>EHS Breathalyzer Fitness Policy Clearance</h3>
+        <div class="feature-desc-text">Feature: Environmental Health & Safety (EHS) alcohol screening enforcing mandatory breathalyzer tolerance thresholds prior to plant clearance.</div>
+        <div style="display:grid;grid-template-columns:140px 1fr;gap:10px;font-size:12px;align-items:center;">
+          <b>Measured BAC (%):</b> <input value="0.015" style="padding:6px 10px;border:1px solid #cbd5e1;border-radius:6px;font-weight:bold;color:var(--amber);">
+          <b>BAC Level (mg/100ml):</b> <b>11-19 mg/100 ml</b>
+          <b>Fitness Status:</b> <span style="background:#fffbeb;color:#b45309;border:1px solid #fde68a;padding:4px 10px;border-radius:4px;font-weight:bold;display:inline-block;">Caution — Mandatory Retest in 30 Min</span>
+        </div>
+      </div>
+    `
+  },
+  {
+    start: 77,
+    end: 85,
+    role: "[ADM-001] System Administrator",
+    speech: "System administrators configure white-label subscriber themes, corporate branding, and site colors.",
+    caption: "White-Label Customizer ([ADM-001] Admin) — Corporate Theme & Branding Configurator",
+    render: () => `
+      <div class="content-panel" style="border:1px solid #93c5fd;background:#f0f9ff;">
+        <h3>White-Label Enterprise Tenant Customizer</h3>
+        <div class="feature-desc-text">Feature: Multi-tenant configuration suite enabling subscriber white-labeling, custom brand themes, and corporate identity integration.</div>
+        <div style="display:grid;grid-template-columns:140px 1fr;gap:10px;font-size:12px;align-items:center;">
+          <b>Enterprise Subscriber:</b> <input value="Subscriber Industrial Plant" style="padding:6px 10px;border:1px solid #cbd5e1;border-radius:6px;font-weight:bold;">
+          <b>Product Edition:</b> <input value="SolveGate™ Enterprise SaaS" style="padding:6px 10px;border:1px solid #cbd5e1;border-radius:6px;font-weight:bold;">
+          <b>Brand Color Palette:</b> <div style="display:flex;gap:10px;"><input type="color" value="#0f172a"><input type="color" value="#2563eb"></div>
+        </div>
+      </div>
+    `
+  },
+  {
+    start: 85,
+    end: 92,
+    role: "Schedule Live Platform Demo",
+    speech: "Transform your plant gate operations. Schedule a live demo at solveunsolved.com.",
+    caption: "Schedule a Live Platform Demo at solveunsolved.com",
+    render: () => `
+      <div style="background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%); color:white; padding:36px; border-radius:12px; text-align:center; margin:auto; max-width:580px; box-shadow:0 20px 40px rgba(0,0,0,0.4); border:1px solid rgba(255,255,255,0.1);">
+        <div style="font-size:30px;font-weight:800;margin-bottom:6px;letter-spacing:-0.5px;color:white;">SolveGate™ Enterprise</div>
+        <div style="font-size:14px;color:#38bdf8;font-weight:600;margin-bottom:18px;">Smart Industrial Access & Gate Intelligence Platform</div>
+        <div style="background:rgba(255,255,255,0.1);padding:14px 20px;border-radius:8px;font-size:15px;font-weight:700;color:white;border:1px solid rgba(255,255,255,0.15);">
+          Schedule a Live Platform Demo at solveunsolved.com
+        </div>
+      </div>
+    `
+  }
+];
+
+function getNaturalVoice() {
+  if (!('speechSynthesis' in window)) return null;
+  const voices = window.speechSynthesis.getVoices();
+  if (!voices || voices.length === 0) return null;
+
+  const preferred = voices.find(v => v.lang.startsWith('en') && (
+    v.name.includes('Natural') ||
+    v.name.includes('Neural') ||
+    v.name.includes('Online (Natural)') ||
+    v.name.includes('Google') ||
+    v.name.includes('Samantha') ||
+    v.name.includes('Daniel') ||
+    v.name.includes('David') ||
+    v.name.includes('Zira')
+  ));
+
+  return preferred || voices.find(v => v.lang.startsWith('en')) || voices[0];
+}
+
+function speak(text) {
+  if (isMuted || !('speechSynthesis' in window)) return;
+
+  // Clear previous SpeechSynthesis queues safely
+  if (window.speechSynthesis.speaking) {
+    window.speechSynthesis.cancel();
+  }
+
+  setTimeout(() => {
+    if (isMuted || !isPlaying) return;
+    const utterance = new SpeechSynthesisUtterance(text);
+    utterance.rate = 1.05; // Energetic, clear executive narration rate
+    utterance.pitch = 1.0;
+
+    const selectedVoice = getNaturalVoice();
+    if (selectedVoice) utterance.voice = selectedVoice;
+
+    window.speechSynthesis.speak(utterance);
+  }, 30);
+}
+
+function toggleAudio() {
+  isMuted = !isMuted;
+  document.getElementById('btnAudioText').textContent = isMuted ? 'Muted' : 'Audio On';
+  if (isMuted) {
+    if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+  } else if (isPlaying) {
+    const activeSceneIndex = scenes.findIndex(sc => currentTime >= sc.start && currentTime < sc.end);
+    if (activeSceneIndex !== -1) {
+      speak(scenes[activeSceneIndex].speech);
+    }
+  }
+}
+
+function togglePlay() {
+  isPlaying = !isPlaying;
+  document.getElementById('btnPlayText').textContent = isPlaying ? 'PAUSE' : 'PLAY DEMO';
+
+  if (isPlaying) {
+    if (currentTime >= totalTime) {
+      currentTime = 0;
+      lastSpokenIndex = -1;
+    }
+    setTimeout(() => {
+      if (isPlaying) {
+        timer = setInterval(tick, 1000);
+        updateUI();
+      }
+    }, 150);
+  } else {
+    clearInterval(timer);
+    if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+  }
+}
+
+function tick() {
+  currentTime++;
+  if (currentTime >= totalTime) {
+    currentTime = totalTime;
+    togglePlay();
+  }
+  updateUI();
+}
+
+function updateUI() {
+  const pct = (currentTime / totalTime) * 100;
+  document.getElementById('progressFill').style.width = pct + '%';
+
+  const m = Math.floor(currentTime / 60);
+  const s = String(currentTime % 60).padStart(2, '0');
+  document.getElementById('timeDisplay').textContent = `${m}:${s} / 1:32`;
+
+  // Active scene lookup
+  const activeSceneIndex = scenes.findIndex(sc => currentTime >= sc.start && currentTime < sc.end);
+  if (activeSceneIndex !== -1) {
+    const sc = scenes[activeSceneIndex];
+    document.getElementById('captionText').textContent = sc.caption;
+    document.getElementById('rbacText').textContent = sc.role;
+    document.getElementById('appBody').innerHTML = sc.render();
+
+    // Trigger Speech Voiceover seamlessly on scene change
+    if (activeSceneIndex !== lastSpokenIndex) {
+      lastSpokenIndex = activeSceneIndex;
+      speak(sc.speech);
+    }
+  }
+}
+
+function seek(e) {
+  const rect = e.currentTarget.getBoundingClientRect();
+  const clickX = e.clientX - rect.left;
+  const pct = clickX / rect.width;
+  currentTime = Math.floor(pct * totalTime);
+  lastSpokenIndex = -1;
+  if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+  updateUI();
+}
+
+function toggleFullscreen() {
+  const elem = document.querySelector('.video-frame');
+  if (!document.fullscreenElement) {
+    elem.requestFullscreen().catch(err => {});
+  } else {
+    document.exitFullscreen();
+  }
+}
+
+// Initial setup
+if ('speechSynthesis' in window) {
+  window.speechSynthesis.onvoiceschanged = () => { if (isPlaying) updateUI(); };
+}
+updateUI();
+</script>
+</body>
+</html>

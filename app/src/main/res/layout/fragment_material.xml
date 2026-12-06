@@ -1,0 +1,158 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:padding="16dp"
+    android:background="#F5F7FA">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical">
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="MATERIAL GATE PASS (RGP &amp; NRGP)"
+            android:textSize="18sp"
+            android:textStyle="bold"
+            android:textColor="#17365D"
+            android:layout_marginBottom="12dp"/>
+
+        <com.google.android.material.card.MaterialCardView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="16dp"
+            app:cardCornerRadius="8dp"
+            app:cardElevation="2dp">
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:padding="16dp">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Create Material Pass"
+                    android:textSize="16sp"
+                    android:textStyle="bold"
+                    android:textColor="#17365D"
+                    android:layout_marginBottom="12dp"/>
+
+                <RadioGroup
+                    android:id="@+id/rgMaterialType"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal"
+                    android:layout_marginBottom="8dp">
+                    <RadioButton android:id="@+id/rbRgp" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="RGP (Returnable)" android:checked="true"/>
+                    <RadioButton android:id="@+id/rbNrgp" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="NRGP (Non-Returnable)" android:layout_marginStart="16dp"/>
+                </RadioGroup>
+
+                <EditText
+                    android:id="@+id/etRequester"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:hint="Requester Name"
+                    android:layout_marginBottom="8dp"/>
+
+                <EditText
+                    android:id="@+id/etMaterialDesc"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:hint="Material Description &amp; Code"
+                    android:layout_marginBottom="8dp"/>
+
+                <EditText
+                    android:id="@+id/etQuantity"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:hint="Quantity &amp; UOM"
+                    android:layout_marginBottom="8dp"/>
+
+                <EditText
+                    android:id="@+id/etResponsiblePerson"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:hint="Responsible Person Carrying Material"
+                    android:layout_marginBottom="8dp"/>
+
+                <EditText
+                    android:id="@+id/etVehicleNo"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:hint="Vehicle No. (e.g. JH-01-AB-1234)"
+                    android:layout_marginBottom="12dp"/>
+
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/btnCreateMaterialPass"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="CREATE MATERIAL GATE PASS"
+                    android:backgroundTint="#2F75B5"/>
+
+            </LinearLayout>
+        </com.google.android.material.card.MaterialCardView>
+
+        <com.google.android.material.card.MaterialCardView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="16dp"
+            app:cardCornerRadius="8dp"
+            app:cardElevation="2dp">
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:padding="16dp">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Process Material Return Check-In"
+                    android:textSize="16sp"
+                    android:textStyle="bold"
+                    android:textColor="#17365D"
+                    android:layout_marginBottom="8dp"/>
+
+                <EditText
+                    android:id="@+id/etReturnPassNo"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:hint="Enter Material Pass No. (e.g. RGP-1028)"
+                    android:layout_marginBottom="8dp"/>
+
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/btnReturnMaterialPass"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="MARK MATERIAL RETURNED 📦"
+                    android:backgroundTint="#385723"/>
+
+            </LinearLayout>
+        </com.google.android.material.card.MaterialCardView>
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Open &amp; Overdue Material Gate Passes"
+            android:textSize="16sp"
+            android:textStyle="bold"
+            android:textColor="#17365D"
+            android:layout_marginBottom="8dp"/>
+
+        <TextView
+            android:id="@+id/tvMaterialList"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:background="#FFFFFF"
+            android:padding="12dp"
+            android:fontFamily="monospace"
+            android:textSize="12sp"
+            android:textColor="#1F2937"
+            android:text="Loading material pass records..."/>
+
+    </LinearLayout>
+</ScrollView>
