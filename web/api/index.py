@@ -1126,9 +1126,9 @@ class handler(BaseHTTPRequestHandler):
                 conn.close()
                 self.send_json({"status": "SUCCESS", "message": f"User account '{user_id}' removed successfully"})
 
-        else:
-            conn.close()
-            self.send_json({"error": "Endpoint not found"}, status=404)
+            else:
+                conn.close()
+                self.send_json({"error": "Endpoint not found"}, status=404)
 
         except Exception as e:
             conn.rollback()
