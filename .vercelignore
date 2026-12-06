@@ -1,0 +1,10 @@
+# Ignore Android app source code and Gradle files on Vercel
+app/
+gradle/
+gradlew
+gradlew.bat
+build.gradle.kts
+settings.gradle.kts
+gradle.properties
+local.properties
+Docs/
