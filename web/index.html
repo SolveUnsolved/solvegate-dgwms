@@ -53,58 +53,111 @@ input,select,textarea{padding:9px 12px;border:1px solid #cbd5e1;border-radius:7p
 .role-option:hover,.role-option.selected{border-color:var(--blue);background:#f0f7ff;box-shadow:0 2px 8px rgba(47,117,181,0.2);}
 .role-option .rtitle{font-weight:700;color:var(--navy);font-size:14px}
 .role-option .rsub{font-size:11px;color:var(--muted)}
+
+.role-chip-btn{background:white;border:1px solid #cbd5e1;border-radius:6px;padding:6px 8px;text-align:left;font-size:11px;font-weight:700;color:var(--navy);cursor:pointer;transition:all 0.15s ease;}
+.role-chip-btn:hover{border-color:var(--blue);background:#f0f7ff;}
+.role-chip-btn small{display:block;font-weight:normal;color:var(--muted);font-size:10px;}
+
+/* Responsive Mobile & Tablet Design */
+@media (max-width: 900px) {
+  .shell { display: flex; flex-direction: column; min-height: 100vh; }
+  .side { position: relative; height: auto; padding: 12px 14px; border-bottom: 1px solid rgba(255,255,255,0.15); }
+  .user-badge-side { margin-bottom: 10px; padding: 8px 10px; }
+  .nav { display: flex; overflow-x: auto; gap: 6px; padding-bottom: 4px; -webkit-overflow-scrolling: touch; scrollbar-width: none; }
+  .nav::-webkit-scrollbar { display: none; }
+  .nav button { width: auto; white-space: nowrap; margin: 0; padding: 8px 12px; font-size: 12px; flex-shrink: 0; justify-content: center; }
+  .main { padding: 12px 12px 30px; }
+  .top { flex-direction: column; align-items: flex-start; gap: 10px; padding: 12px 14px; }
+  .top-actions { width: 100%; justify-content: space-between; flex-wrap: wrap; gap: 8px; }
+  .cards { grid-template-columns: repeat(2, 1fr); gap: 8px; margin: 10px 0; }
+  .card { padding: 10px 12px; }
+  .card .v { font-size: 20px; }
+  .card .k { font-size: 10px; }
+  .panel { padding: 12px; margin: 10px 0; overflow-x: auto; -webkit-overflow-scrolling: touch; }
+  .panel h2 { font-size: 15px; margin-bottom: 10px; }
+  .formrow { display: flex; flex-direction: column; align-items: stretch; gap: 4px; margin: 10px 0; }
+  .formrow label { font-size: 12px; font-weight: 700; color: var(--navy); }
+  input, select, textarea { width: 100% !important; min-height: 42px; font-size: 14px; }
+  .btn { min-height: 42px; display: inline-flex; align-items: center; justify-content: center; text-align: center; }
+  .vsub-btn { white-space: nowrap; flex-shrink: 0; padding: 8px 12px; font-size: 12px; }
+  div[style*="display:flex;gap:8px;margin-bottom:16px"] { overflow-x: auto; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
+  .login-card { width: 94%; max-width: 440px; padding: 20px 16px !important; margin: 10px; max-height: 90vh; overflow-y: auto; }
+  .login-card h2 { font-size: 20px !important; }
+  table { min-width: 580px; }
+  #devToolsWidget { right: 10px; bottom: 10px; }
+  #devToolsPanel { width: calc(100vw - 24px); max-width: 300px; right: 0; }
+  #searchInput { width: 100% !important; margin-top: 8px; }
+  div[style*="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;"] { flex-direction: column; align-items: stretch; gap: 8px; }
+}
+
+@media (max-width: 480px) {
+  .cards { grid-template-columns: repeat(2, 1fr); gap: 6px; }
+  .card .v { font-size: 18px; }
+  .title h1 { font-size: 18px; }
+  .top-actions { flex-direction: row; gap: 6px; }
+  .pill { font-size: 10px; padding: 4px 8px; }
+  .btn-logout { font-size: 11px; padding: 5px 8px; }
+}
 </style>
 </head>
 <body>
 
 <!-- Login Modal -->
 <div id="loginModal" class="modal-overlay">
-  <div class="login-card">
-    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
-      <h2 style="margin:0;" id="loginTitle">SolveGate™ Enterprise</h2>
-      <span class="pill" style="font-size:10px;background:#eef5fb;color:var(--navy);">SolveUnsolved LLP</span>
-    </div>
-    <p style="margin:0 0 16px;color:var(--muted);font-size:12px;" id="loginSub">Select a user role account to test Role-Based Access Control (RBAC):</p>
-
-    <div class="role-select-box">
-      <div class="role-option selected" id="opt-SEC-101" onclick="selectRoleAccount('SEC-101', this)">
-        <div><div class="rtitle">Suresh Guard</div><div class="rsub">Role: Security Guard • Gate 1 Main</div></div>
-        <span class="status ok">SEC-101</span>
-      </div>
-
-      <div class="role-option" id="opt-SEC-201" onclick="selectRoleAccount('SEC-201', this)">
-        <div><div class="rtitle">Vikram In-Charge</div><div class="rsub">Role: Shift In-Charge • Gate Operations</div></div>
-        <span class="status ok">SEC-201</span>
-      </div>
-
-      <div class="role-option" id="opt-MGR-301" onclick="selectRoleAccount('MGR-301', this)">
-        <div><div class="rtitle">Amit Varma HOD</div><div class="rsub">Role: Department Manager • Pass Approvals</div></div>
-        <span class="status ok">MGR-301</span>
-      </div>
-
-      <div class="role-option" id="opt-EHS-401" onclick="selectRoleAccount('EHS-401', this)">
-        <div><div class="rtitle">Priya Safety</div><div class="rsub">Role: EHS Safety Officer • Alcohol Audits</div></div>
-        <span class="status ok">EHS-401</span>
-      </div>
-
-      <div class="role-option" id="opt-ADM-001" onclick="selectRoleAccount('ADM-001', this)">
-        <div><div class="rtitle">System Admin</div><div class="rsub">Role: System Administrator • Full Governance</div></div>
-        <span class="status ok">ADM-001</span>
-      </div>
+  <div class="login-card" style="max-width:440px;padding:36px 32px;">
+    <div style="text-align:center;margin-bottom:24px;">
+      <div style="font-size:36px;margin-bottom:4px;">🛡️</div>
+      <h2 style="margin:0 0 4px;color:var(--navy);font-size:24px;font-weight:800;" id="loginTitle">SolveGate™ Enterprise</h2>
+      <p style="margin:0;color:var(--muted);font-size:13px;" id="loginSub">Enterprise Gate Access & Movement Control Portal</p>
     </div>
 
-    <!-- Security Password / PIN Verification Box -->
-    <div style="background:#f8fafc;padding:12px;border-radius:10px;border:1px solid #cbd5e1;margin-top:10px;margin-bottom:12px;">
-      <div class="formrow" style="margin:0 0 6px 0;">
-        <label style="font-weight:bold;color:var(--navy);font-size:12px;">Security PIN / Password *</label>
-        <input type="password" id="loginPassword" value="1234" placeholder="Enter PIN" style="font-weight:bold;letter-spacing:2px;padding:8px 12px;">
+    <!-- Production Login Form -->
+    <form onsubmit="event.preventDefault(); performLogin();">
+      <div style="margin-bottom:16px;">
+        <label for="loginUsername" style="display:block;font-weight:700;color:var(--navy);font-size:12px;margin-bottom:6px;">User ID / Enterprise Identity *</label>
+        <div style="position:relative;">
+          <input type="text" id="loginUsername" placeholder="e.g. SEC-101, MGR-301, or ADM-001" value="SEC-101" required style="width:100%;padding:11px 14px;border-radius:8px;border:1px solid #cbd5e1;font-weight:600;font-size:14px;outline:none;" oninput="onUsernameInputChanged()">
+        </div>
       </div>
-      <div style="font-size:11px;color:var(--muted);line-height:1.3;">
-        🔑 <b>Demo Credentials:</b> Enter PIN <b style="color:var(--navy);">1234</b> for Staff/Guards or <b style="color:var(--navy);">admin123</b> for System Admin (`ADM-001`).
+
+      <div style="margin-bottom:20px;">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
+          <label for="loginPassword" style="font-weight:700;color:var(--navy);font-size:12px;">Password / Security PIN *</label>
+          <a href="#" onclick="alert('Contact your System Administrator (ADM-001) to reset your Security PIN.'); return false;" style="font-size:11px;color:var(--blue);text-decoration:none;font-weight:600;">Forgot PIN?</a>
+        </div>
+        <div style="position:relative;display:flex;align-items:center;">
+          <input type="password" id="loginPassword" value="1234" placeholder="Enter Security Password/PIN" required style="width:100%;padding:11px 14px;border-radius:8px;border:1px solid #cbd5e1;font-weight:bold;letter-spacing:1px;font-size:14px;">
+          <button type="button" onclick="togglePasswordVisibility()" style="position:absolute;right:10px;background:none;border:none;cursor:pointer;font-size:14px;color:var(--muted);" title="Toggle password visibility">👁️</button>
+        </div>
+      </div>
+
+      <button type="submit" class="btn" style="width:100%;padding:13px;font-size:15px;background:var(--navy);border-radius:9px;font-weight:700;box-shadow:0 4px 12px rgba(23,54,93,0.25);">SIGN IN TO PORTAL 🔒</button>
+
+      <div style="margin-top:16px;text-align:center;">
+        <button type="button" class="btn-reset" onclick="alert('Enterprise SSO Connection Initialized (SAML 2.0 / OAuth2)... Connecting to Corporate Identity Provider.')" style="width:100%;padding:10px;font-size:12px;background:#f8fafc;border:1px solid #cbd5e1;color:#334155;border-radius:8px;font-weight:600;">
+          🏢 Sign In with Corporate SSO (Azure AD / Okta)
+        </button>
+      </div>
+    </form>
+
+    <!-- Collapsible Demo & Evaluation Persona Switcher (Disabled for BFCL Production PoC) -->
+    <div style="display:none !important;margin-top:24px;border-top:1px dashed #cbd5e1;padding-top:14px;">
+      <div style="display:flex;justify-content:space-between;align-items:center;cursor:pointer;" onclick="toggleDemoPersonaDrawer()">
+        <span style="font-size:11px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:0.5px;">⚡ Sandbox / Demo Quick Switcher</span>
+        <span id="demoDrawerArrow" style="font-size:11px;color:var(--muted);font-weight:bold;">[ Show ▾ ]</span>
+      </div>
+
+      <div id="demoPersonaDrawer" style="display:none;margin-top:12px;background:#f8fafc;padding:10px;border-radius:8px;border:1px solid #e2e8f0;">
+        <div style="font-size:10px;color:var(--muted);margin-bottom:8px;">Click persona to quick-fill credentials for testing:</div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;">
+          <button type="button" class="role-chip-btn" onclick="quickFillPersona('SEC-101', '1234')">🛡️ Suresh Guard<br><small>SEC-101 (PIN: 1234)</small></button>
+          <button type="button" class="role-chip-btn" onclick="quickFillPersona('SEC-201', '1234')">👮 Vikram In-Charge<br><small>SEC-201 (PIN: 1234)</small></button>
+          <button type="button" class="role-chip-btn" onclick="quickFillPersona('MGR-301', '1234')">👔 Amit HOD<br><small>MGR-301 (PIN: 1234)</small></button>
+          <button type="button" class="role-chip-btn" onclick="quickFillPersona('EHS-401', '1234')">🦺 Priya Safety<br><small>EHS-401 (PIN: 1234)</small></button>
+          <button type="button" class="role-chip-btn" style="grid-column: span 2;" onclick="quickFillPersona('ADM-001', 'admin123')">⚙️ System Admin<br><small>ADM-001 (PIN: admin123)</small></button>
+        </div>
       </div>
     </div>
-
-    <button class="btn" style="width:100%;padding:12px;font-size:15px;background:var(--blue);" onclick="performLogin()">LOGIN TO PORTAL 🚀</button>
   </div>
 </div>
 
@@ -275,20 +328,36 @@ input,select,textarea{padding:9px 12px;border:1px solid #cbd5e1;border-radius:7p
  <div class="top">
    <div class="title"><h1 id="screenTitle">Security Control Tower</h1><p id="topSubtitle">BFCL Factory Operations • Real-Time Gate System</p></div>
    <div class="top-actions">
-     <!-- Configurable Subscriber Switcher Widget -->
-     <div style="display:flex;align-items:center;gap:6px;background:#f8fafc;padding:4px 8px;border-radius:8px;border:1px solid #cbd5e1;font-size:11px;font-weight:bold;">
-       <span>🎨 Subscriber:</span>
-       <select id="tenantSelect" style="padding:4px 8px;font-size:11px;border:1px solid #cbd5e1;border-radius:6px;font-weight:bold;color:var(--navy);" onchange="switchTenantBranding(this.value)">
+     <div class="pill" id="licensePill" style="background:#fff3cd;color:#856404;font-size:11px;">POC Active (15 Days)</div>
+     <div class="pill" id="statusPill">Backend: Connected ●</div>
+     <button class="btn-logout" onclick="openLoginModal()" title="Sign Out or Switch Active Account">Switch User 🔄</button>
+   </div>
+ </div>
+
+ <!-- Floating Dev & Demo Tools Drawer Widget (Disabled for BFCL PoC) -->
+ <div id="devToolsWidget" style="display:none !important;position:fixed;bottom:16px;right:16px;z-index:9990;">
+   <button id="devToolsBtn" onclick="toggleDevToolsPanel()" style="background:var(--navy);color:white;border:none;padding:8px 14px;border-radius:999px;font-size:12px;font-weight:700;box-shadow:0 4px 14px rgba(0,0,0,0.25);cursor:pointer;display:flex;align-items:center;gap:6px;">
+     🛠️ Dev & Demo Suite <span style="font-size:10px;opacity:0.8;">▾</span>
+   </button>
+   <div id="devToolsPanel" style="display:none;position:absolute;bottom:42px;right:0;width:310px;background:white;border:1px solid #cbd5e1;border-radius:12px;padding:16px;box-shadow:0 10px 25px rgba(0,0,0,0.25);font-size:12px;">
+     <div style="font-weight:700;color:var(--navy);margin-bottom:10px;display:flex;justify-content:space-between;align-items:center;">
+       <span>🛠️ Developer & Demo Suite</span>
+       <button onclick="toggleDevToolsPanel()" style="background:none;border:none;cursor:pointer;font-size:14px;color:var(--muted);font-weight:bold;">✕</button>
+     </div>
+
+     <div style="margin-bottom:12px;">
+       <label style="font-weight:700;color:var(--muted);font-size:10px;display:block;margin-bottom:4px;text-transform:uppercase;">Tenant Branding Switcher</label>
+       <select id="tenantSelect" style="width:100%;padding:7px;font-size:11px;border:1px solid #cbd5e1;border-radius:6px;font-weight:bold;color:var(--navy);" onchange="switchTenantBranding(this.value)">
          <option value="BFCL">Bihar Foundry & Castings Ltd (BFCL)</option>
          <option value="TATA_STEEL">Tata Steel Industrial Division</option>
          <option value="SOLVEUNSOLVED">SolveUnsolved SaaS Platform (Default)</option>
        </select>
      </div>
-     <div class="pill" id="licensePill" style="background:#fff3cd;color:#856404;font-size:11px;">POC Active (15 Days)</div>
-     <div class="pill" id="statusPill">Backend: Connected ●</div>
-     <button class="btn" style="padding:6px 12px;font-size:11px;background:#385723;" onclick="playAutoDemoTour()" title="Record Hands-Free Website Video Demo">🎬 Record Demo Tour 🎥</button>
-     <button class="btn-reset" onclick="clearPocData()" title="Clear local testing data">Clear Test Data 🧹</button>
-     <button class="btn-logout" onclick="openLoginModal()">Switch Role 🔄</button>
+
+     <div style="display:flex;flex-direction:column;gap:8px;">
+       <button class="btn" style="padding:9px;font-size:11px;background:#385723;" onclick="playAutoDemoTour()">🎬 Record Auto Demo Tour 🎥</button>
+       <button class="btn-reset" style="padding:9px;font-size:11px;" onclick="clearPocData()">Clear Test Data 🧹</button>
+     </div>
    </div>
  </div>
 
@@ -1182,16 +1251,45 @@ let selectedUserId = "SEC-101";
 let pendingOverridePassId = null;
 let currentPreApprovedObj = null;
 
-function selectRoleAccount(userId, element) {
-  selectedUserId = userId;
-  document.querySelectorAll('.role-option').forEach(el => el.classList.remove('selected'));
-  const target = element || document.getElementById('opt-' + userId);
-  if (target) target.classList.add('selected');
+function togglePasswordVisibility() {
+  const pwd = document.getElementById('loginPassword');
+  if (pwd) {
+    pwd.type = pwd.type === 'password' ? 'text' : 'password';
+  }
+}
 
-  // Auto-fill suggested demo PIN based on account
-  const pwdInput = document.getElementById('loginPassword');
-  if (pwdInput) {
-    pwdInput.value = (userId === 'ADM-001') ? 'admin123' : '1234';
+function toggleDemoPersonaDrawer() {
+  const drawer = document.getElementById('demoPersonaDrawer');
+  const arrow = document.getElementById('demoDrawerArrow');
+  if (drawer && arrow) {
+    const isHidden = drawer.style.display === 'none';
+    drawer.style.display = isHidden ? 'block' : 'none';
+    arrow.textContent = isHidden ? '[ Hide ▴ ]' : '[ Show ▾ ]';
+  }
+}
+
+function quickFillPersona(userId, pin) {
+  const uInput = document.getElementById('loginUsername');
+  const pInput = document.getElementById('loginPassword');
+  if (uInput) uInput.value = userId;
+  if (pInput) pInput.value = pin;
+  selectedUserId = userId;
+}
+
+function onUsernameInputChanged() {
+  const uInput = document.getElementById('loginUsername');
+  if (uInput) {
+    const val = uInput.value.trim().toUpperCase();
+    if (USER_ACCOUNTS[val]) {
+      selectedUserId = val;
+    }
+  }
+}
+
+function toggleDevToolsPanel() {
+  const panel = document.getElementById('devToolsPanel');
+  if (panel) {
+    panel.style.display = (panel.style.display === 'none' || !panel.style.display) ? 'block' : 'none';
   }
 }
 
@@ -1204,11 +1302,9 @@ function dismissLicenseModal() {
 function openLoginModal() {
   if (currentUser && currentUser.userId) {
     selectedUserId = currentUser.userId;
+    const uInput = document.getElementById('loginUsername');
+    if (uInput) uInput.value = currentUser.userId;
   }
-  document.querySelectorAll('.role-option').forEach(el => el.classList.remove('selected'));
-  const target = document.getElementById('opt-' + selectedUserId);
-  if (target) target.classList.add('selected');
-
   document.querySelectorAll('.modal-overlay').forEach(m => {
     if (m.id !== 'loginModal') m.style.display = 'none';
   });
@@ -1218,15 +1314,45 @@ function openLoginModal() {
 }
 
 function performLogin() {
-  const targetUser = USER_ACCOUNTS[selectedUserId] || USER_ACCOUNTS["SEC-101"];
+  const uInput = document.getElementById('loginUsername');
+  const typedUserId = uInput ? uInput.value.trim().toUpperCase() : selectedUserId;
+
+  if (!typedUserId) {
+    alert('Please enter your User ID or Enterprise Identity.');
+    return;
+  }
+
+  let targetUser = USER_ACCOUNTS[typedUserId];
+
+  if (!targetUser) {
+    const localUsers = getLocalRecords("dgwms_poc_users");
+    const foundLocal = localUsers.find(u => (u.userId || '').toUpperCase() === typedUserId);
+    if (foundLocal) {
+      targetUser = {
+        userId: foundLocal.userId,
+        name: foundLocal.name,
+        role: foundLocal.role,
+        scope: foundLocal.scope,
+        status: foundLocal.status || "Active",
+        allowedTabs: getRoleAllowedTabs(foundLocal.role)
+      };
+      USER_ACCOUNTS[typedUserId] = targetUser;
+    }
+  }
+
+  if (!targetUser) {
+    alert(`⛔ Authentication Failed: User ID '${typedUserId}' not recognized.\n\n(Supported IDs: SEC-101, SEC-201, MGR-301, EHS-401, ADM-001)`);
+    return;
+  }
+
   if (targetUser.status === 'Suspended' || targetUser.status === 'Deactivated') {
-    alert(`⛔ Access Denied: User account '${selectedUserId}' (${targetUser.name}) has been SUSPENDED by System Administrator.`);
+    alert(`⛔ Access Denied: User account '${typedUserId}' (${targetUser.name}) has been SUSPENDED by System Administrator.`);
     return;
   }
 
   // Validate Security PIN / Password
   const pwdInput = document.getElementById('loginPassword') ? document.getElementById('loginPassword').value.trim() : '';
-  const validPwd = (selectedUserId === 'ADM-001') ? 'admin123' : '1234';
+  const validPwd = (typedUserId === 'ADM-001') ? 'admin123' : '1234';
 
   if (!pwdInput) {
     alert('Please enter your Security Password / PIN.');
@@ -1234,10 +1360,11 @@ function performLogin() {
   }
 
   if (pwdInput !== validPwd && pwdInput !== '1234' && pwdInput !== 'admin123') {
-    alert(`⛔ Authentication Failed: Invalid Password / PIN for user '${selectedUserId}'.\n\n(Demo PIN: 1234 for Staff/Guards or admin123 for System Admin)`);
+    alert(`⛔ Authentication Failed: Invalid Password / PIN for user '${typedUserId}'.\n\n(Default PIN: 1234 for Staff/Guards or admin123 for System Admin)`);
     return;
   }
 
+  selectedUserId = typedUserId;
   currentUser = targetUser;
   currentUser.allowedTabs = getRoleAllowedTabs(currentUser.role);
   if (!currentUser.allowedTabs || currentUser.allowedTabs.length === 0) {
@@ -1269,12 +1396,17 @@ function performLogin() {
   if (vsubPre) vsubPre.style.display = (currentUser.role === 'Security Guard') ? 'none' : 'block';
   if (vsubWatch) vsubWatch.style.display = (currentUser.role === 'Security Guard') ? 'none' : 'block';
 
-  if (currentUser.allowedTabs.includes('visitors')) {
-    switchVisitorSubtab('express');
-  }
+  // Context-aware persona landing page
+  const defaultLandings = {
+    "Security Guard": "visitors",
+    "Security Shift In-Charge": "tower",
+    "Department Manager": "passes",
+    "EHS Safety Officer": "bac",
+    "System Administrator": "tower"
+  };
 
-  const firstTab = (currentUser.allowedTabs && currentUser.allowedTabs.length > 0) ? currentUser.allowedTabs[0] : "tower";
-  switchTab(firstTab);
+  const roleLanding = defaultLandings[currentUser.role] || ((currentUser.allowedTabs && currentUser.allowedTabs.length > 0) ? currentUser.allowedTabs[0] : "tower");
+  switchTab(roleLanding);
   showAlert(`Welcome ${currentUser.name} (${currentUser.role})`);
 }
 
@@ -1948,7 +2080,11 @@ async function loadSummary(){
     const localAttempts = getLocalRecords("dgwms_poc_watchlist_attempts");
 
     const movementsMap = new Map();
-    const getMovKey = m => ((m.person_id || m.personId || m.id || '') + '_' + (m.out || m.out_time || '')).toUpperCase();
+    const getMovKey = m => {
+      const pid = (m.person_id || m.personId || m.id || '').toString().trim().toUpperCase();
+      const outTime = (m.out || m.out_time || m.outTime || '').toString().trim();
+      return pid ? (pid + '_' + outTime) : Math.random().toString();
+    };
 
     serverMovements.forEach(sm => movementsMap.set(getMovKey(sm), sm));
     localMovements.forEach(lm => {
@@ -1960,7 +2096,18 @@ async function loadSummary(){
         movementsMap.set(k, lm);
       }
     });
-    const movements = Array.from(movementsMap.values());
+
+    const movements = Array.from(movementsMap.values()).map(m => ({
+      id: m.person_id || m.personId || m.id || 'E1000',
+      category: m.category || 'Employee',
+      movement: m.movement || m.movement_type || m.movementType || 'Inter-site',
+      from: m.from || m.source_site || m.sourceSite || 'Site 1',
+      to: m.to || m.dest_site || m.destSite || 'Site 2',
+      out: m.out || m.out_time || m.outTime || 'Just now',
+      elapsed: m.elapsed || '1 min',
+      status: m.status || 'Normal'
+    }));
+
     const visitors = [...localVisitors, ...serverVisitors.filter(sv => !localVisitors.some(lv => lv.id === sv.id))];
 
     const passesMap = new Map();
@@ -1985,13 +2132,16 @@ async function loadSummary(){
     const watchlist = [...localWatchlist, ...serverWatchlist.filter(sw => !localWatchlist.some(lw => lw.contact === sw.contact))];
     const attempts = [...localAttempts, ...serverAttempts.filter(sa => !localAttempts.some(la => la.id === sa.id))];
 
-    const activeInTransit = movements.filter(m => m.movement === 'Inter-site' && m.status !== 'Completed').length;
+    const strEq = (a, b) => String(a || '').toLowerCase().trim() === String(b || '').toLowerCase().trim();
 
-    const activeOutsideMovements = movements.filter(m => m.status !== 'Completed' && ['Meal break', 'Official', 'Personal', 'Personal Exit', 'Medical / Emergency', 'Emergency'].includes(m.movement)).length;
-    const activeVisitorsInside = visitors.filter(v => v.status === 'Inside').length;
+    const activeInTransit = movements.filter(m => strEq(m.movement, 'inter-site') && !strEq(m.status, 'completed')).length;
+    const activeOutsideMovements = movements.filter(m => !strEq(m.status, 'completed') && ['meal break', 'meal', 'official', 'personal', 'personal exit', 'medical / emergency', 'emergency'].some(s => strEq(m.movement, s))).length;
+    const activeVisitorsInside = visitors.filter(v => strEq(v.status, 'inside')).length;
     const totalOutside = activeOutsideMovements + activeVisitorsInside;
 
-    const totalOpenRgp = materials.filter(mt => mt.status === 'Open' || mt.status === 'PARTIAL_RETURN').length;
+    const totalOpenRgp = materials.filter(mt => strEq(mt.status, 'open') || strEq(mt.status, 'partial_return')).length;
+
+    let activeOverruns = 0;
 
     document.getElementById('valSite1').textContent = site1.toLocaleString();
     document.getElementById('valSite2').textContent = site2.toLocaleString();
@@ -2003,62 +2153,75 @@ async function loadSummary(){
 
     // Render Movements Table with 1-Click Return Button, Elapsed Time & SLA Overrun Audit Status
     let mHtml = '';
-    let activeOverruns = 0;
-    movements.forEach(m => {
-      const isDone = m.status === 'Completed';
-      const elapsedMins = getElapsedMinutes(m.out, m.elapsed);
-      const movType = (m.movement || '').toLowerCase();
+    if (movements.length === 0) {
+      mHtml = `<tr><td colspan="9" style="text-align:center;color:var(--muted);padding:20px;font-style:italic;">No active or recent worker movement records logged. Record a movement punch on Worker Kiosk tab to ingest live stream.</td></tr>`;
+    } else {
+      movements.forEach(m => {
+        const isDone = strEq(m.status, 'completed');
+        const elapsedMins = getElapsedMinutes(m.out, m.elapsed);
+        const movType = (m.movement || '').toLowerCase();
 
-      let slaLimit = 60;
-      let overrunName = "Duty Overrun";
-      let normalLabel = "In Progress";
+        let slaLimit = 60;
+        let overrunName = "Duty Overrun";
+        let normalLabel = "In Progress";
 
-      if (movType.includes('meal') || movType.includes('lunch')) {
-        slaLimit = 30;
-        overrunName = "Lunch Overrun";
-        normalLabel = "In Progress (Meal)";
-      } else if (movType.includes('inter') || movType.includes('transit')) {
-        slaLimit = 20;
-        overrunName = "Transit Overrun";
-        normalLabel = "In Transit";
-      } else if (movType.includes('personal')) {
-        slaLimit = 30;
-        overrunName = "Personal Overrun";
-        normalLabel = "Out (Personal)";
-      }
-
-      const hadOverrun = elapsedMins > slaLimit || (m.status && m.status.toLowerCase().includes('warning'));
-
-      let elapsedDisplay = '';
-      let statusHtml = '';
-
-      if (isDone) {
-        const displayDur = m.elapsed || formatDuration(elapsedMins);
-        if (hadOverrun) {
-          elapsedDisplay = `<b style="color:#9c5700;">${displayDur} <span style="font-size:10px;color:var(--red);">(SLA: ${slaLimit}m Breached)</span></b>`;
-          statusHtml = `<span class="pill" style="background:#fff3cd;color:#9c5700;border:1px solid #ffebaa;font-weight:700;">Completed (${overrunName}) ⚠️</span>`;
-        } else {
-          elapsedDisplay = `<span style="color:#64748b;">${displayDur}</span>`;
-          statusHtml = `<span class="status ok">Completed ✓</span>`;
+        if (movType.includes('meal') || movType.includes('lunch')) {
+          slaLimit = 30;
+          overrunName = "Lunch Overrun";
+          normalLabel = "In Progress (Meal)";
+        } else if (movType.includes('inter') || movType.includes('transit')) {
+          slaLimit = 20;
+          overrunName = "Transit Overrun";
+          normalLabel = "In Transit";
+        } else if (movType.includes('personal')) {
+          slaLimit = 30;
+          overrunName = "Personal Overrun";
+          normalLabel = "Out (Personal)";
         }
-      } else {
-        const displayDur = formatDuration(elapsedMins);
-        if (hadOverrun) {
-          activeOverruns++;
-          elapsedDisplay = `<b style="color:var(--red);">${displayDur} <span style="font-size:10px;color:#991b1b;">(SLA: ${slaLimit}m)</span></b>`;
-          statusHtml = `<span class="pill" style="background:#fce8e6;color:var(--red);font-weight:800;">⚠️ ${overrunName}</span>`;
+
+        const hadOverrun = elapsedMins > slaLimit || (m.status && m.status.toLowerCase().includes('warning'));
+
+        let elapsedDisplay = '';
+        let statusHtml = '';
+
+        if (isDone) {
+          const displayDur = m.elapsed || formatDuration(elapsedMins);
+          if (hadOverrun) {
+            elapsedDisplay = `<b style="color:#9c5700;">${escapeHtml(displayDur)} <span style="font-size:10px;color:var(--red);">(SLA: ${slaLimit}m Breached)</span></b>`;
+            statusHtml = `<span class="pill" style="background:#fff3cd;color:#9c5700;border:1px solid #ffebaa;font-weight:700;">Completed (${overrunName}) ⚠️</span>`;
+          } else {
+            elapsedDisplay = `<span style="color:#64748b;">${escapeHtml(displayDur)}</span>`;
+            statusHtml = `<span class="status ok">Completed ✓</span>`;
+          }
         } else {
-          elapsedDisplay = `<b>${displayDur}</b>`;
-          statusHtml = `<span class="status warn" style="background:#fff3cd;color:#856404;padding:3px 8px;border-radius:6px;font-size:11px;font-weight:bold;">${normalLabel}</span>`;
+          const displayDur = formatDuration(elapsedMins);
+          if (hadOverrun) {
+            activeOverruns++;
+            elapsedDisplay = `<b style="color:var(--red);">${escapeHtml(displayDur)} <span style="font-size:10px;color:#991b1b;">(SLA: ${slaLimit}m)</span></b>`;
+            statusHtml = `<span class="pill" style="background:#fce8e6;color:var(--red);font-weight:800;">⚠️ ${overrunName}</span>`;
+          } else {
+            elapsedDisplay = `<b>${escapeHtml(displayDur)}</b>`;
+            statusHtml = `<span class="status warn" style="background:#fff3cd;color:#856404;padding:3px 8px;border-radius:6px;font-size:11px;font-weight:bold;">${normalLabel}</span>`;
+          }
         }
-      }
 
-      const actionBtn = isDone
-        ? `<span style="color:#64748b;font-size:11px;">Returned</span>`
-        : `<button class="btn" style="padding:4px 8px;font-size:10px;background:#385723;" onclick="markMovementReturned('${m.id}')">MARK RETURNED 🏁</button>`;
+        const actionBtn = isDone
+          ? `<span style="color:#64748b;font-size:11px;">Returned</span>`
+          : `<button class="btn" style="padding:4px 8px;font-size:10px;background:#385723;" onclick="markMovementReturned('${escapeHtml(m.id)}')">MARK RETURNED 🏁</button>`;
 
-      mHtml += `<tr><td><b>${escapeHtml(m.id)}</b></td><td>${escapeHtml(m.category||'Employee')}</td><td><b>${escapeHtml(m.movement)}</b></td><td>${escapeHtml(m.from)}</td><td>${escapeHtml(m.to)}</td><td>${escapeHtml(m.out)}</td><td>${elapsedDisplay}</td><td>${statusHtml}</td><td>${actionBtn}</td></tr>`;
-    });
+        mHtml += `<tr>
+          <td><b>${escapeHtml(m.id)}</b></td>
+          <td>${escapeHtml(m.category)}</td>
+          <td><b>${escapeHtml(m.movement)}</b></td>
+          <td>${escapeHtml(m.from)}</td>
+          <td>${escapeHtml(m.to)}</td>
+          <td>${escapeHtml(m.out)}</td>
+          <td>${elapsedDisplay}</td>
+          <td>${statusHtml}</td>
+          <td>${actionBtn}</td>
+        </tr>`;
+      });
+    }
     document.getElementById('tableMovements').innerHTML = mHtml;
     document.getElementById('valWarnings').textContent = Math.max(warnings, activeOverruns).toString();
 
@@ -2347,33 +2510,79 @@ function recordBacTest() {
   showAlert(`Safety Check Recorded for ${personId}: ${status} (${action})`);
 }
 
+let lastPunchTimes = {};
+
 async function submitPunch(){
-  const personId = document.getElementById('kioskPersonId').value;
+  const personId = document.getElementById('kioskPersonId').value.trim().toUpperCase();
   const movementType = document.getElementById('kioskType').value;
   const sourceSite = document.getElementById('kioskSource').value;
   const destSite = document.getElementById('kioskDest').value;
 
-  const newPunch = {
-    id: personId,
-    category: "Employee",
-    movement: movementType,
-    from: sourceSite,
-    to: destSite,
-    out: new Date().toLocaleTimeString([], {hour:'2-digit', minute:'2-digit'}),
-    status: "Normal"
-  };
+  if (!personId) {
+    alert('Please enter a Person ID');
+    return;
+  }
+
+  const nowMs = Date.now();
+  if (lastPunchTimes[personId] && (nowMs - lastPunchTimes[personId]) < 10000) {
+    showAlert(`⚠️ Duplicate punch suppressed for ${personId} (Punched <10s ago)`);
+    return;
+  }
+  lastPunchTimes[personId] = nowMs;
+
+  const timeNowStr = new Date().toLocaleTimeString([], {hour:'2-digit', minute:'2-digit'});
+
+  const localMovements = getLocalRecords("dgwms_poc_movements");
+  const openMatch = localMovements.find(m =>
+    (m.id || m.personId || '').toString().trim().toUpperCase() === personId &&
+    String(m.status || '').toLowerCase() !== 'completed'
+  );
+
+  if (openMatch) {
+    const elapsedMins = getElapsedMinutes(openMatch.out, openMatch.elapsed);
+    openMatch.status = "Completed";
+    openMatch.elapsed = `${elapsedMins > 0 ? elapsedMins + ' min ' : ''}(Completed at ${timeNowStr})`;
+    localStorage.setItem("dgwms_poc_movements_" + (currentTenantId || "BFCL"), JSON.stringify(localMovements));
+    showAlert(`✓ Journey Completed & Reconciled for ${personId} (Returned from ${openMatch.movement || movementType})`);
+  } else {
+    const newPunch = {
+      id: personId,
+      personId: personId,
+      category: "Employee",
+      movement: movementType,
+      from: sourceSite,
+      to: destSite,
+      out: timeNowStr,
+      elapsed: "1 min",
+      status: "Normal"
+    };
+    saveLocalRecord("dgwms_poc_movements", newPunch);
+    showAlert(`✓ Punch recorded for ${personId} (${movementType}) - IN TRANSIT`);
+  }
 
   try {
-    await fetch('/api/v1/ingestion/punch', {
+    const res = await fetch('/api/v1/ingestion/punch', {
       method: 'POST',
       headers: {'Content-Type': 'application/json'},
       body: JSON.stringify({tenantId: currentTenantId, personId, movementType, sourceSite, destSite})
     });
+    if (res.ok) {
+      const data = await res.json();
+      if (data.record && data.record.status === 'Completed') {
+        const serverLocal = getLocalRecords("dgwms_poc_movements");
+        const match = serverLocal.find(m =>
+          (m.id || m.personId || '').toString().trim().toUpperCase() === personId &&
+          String(m.status || '').toLowerCase() !== 'completed'
+        );
+        if (match) {
+          match.status = 'Completed';
+          localStorage.setItem("dgwms_poc_movements_" + (currentTenantId || "BFCL"), JSON.stringify(serverLocal));
+        }
+      }
+    }
   } catch(e) {}
 
-  saveLocalRecord("dgwms_poc_movements", newPunch);
-  showAlert(`Punch recorded for ${personId} (${movementType})`);
-  loadSummary();
+  await loadSummary();
   switchTab('tower');
 }
 
